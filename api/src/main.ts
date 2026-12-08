@@ -1,0 +1,24 @@
+import { NestFactory } from '@nestjs/core';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import type { INestApplication } from '@nestjs/common';
+import { AppModule } from './app.module.js';
+
+// Publie la documentation Swagger de l'API sur /docs.
+function setupSwagger(app: INestApplication) {
+  const config = new DocumentBuilder()
+    .setTitle("API Pass'Dys")
+    .setVersion('0.0.1')
+    .build();
+  const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup('docs', app, document);
+}
+
+// Crée l'application NestJS et la démarre sur le port configuré.
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  if (process.env.NODE_ENV !== 'production') {
+    setupSwagger(app);
+  }
+  await app.listen(process.env.PORT ?? 3000);
+}
+await bootstrap();

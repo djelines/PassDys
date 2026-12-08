@@ -1,0 +1,268 @@
+[
+  {
+    "note": "Quotidien : sac pour une épreuve.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "tache": "préparer mon sac pour le brevet blanc",
+      "fiches": [],
+      "deja": []
+    },
+    "sortie": {
+      "etapes": [
+        "Vérifier l'heure et la salle de l'épreuve",
+        "Mettre le carnet de correspondance dans le sac",
+        "Prendre deux stylos et un crayon",
+        "Ajouter la règle, la gomme et la calculatrice",
+        "Mettre une bouteille d'eau dans le sac",
+        "Poser le sac près de la porte"
+      ]
+    }
+  },
+  {
+    "note": "Quotidien : aller à un rendez-vous.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "tache": "aller à mon rendez-vous chez le dentiste",
+      "fiches": [],
+      "deja": []
+    },
+    "sortie": {
+      "etapes": [
+        "Noter l'heure du rendez-vous dans l'agenda",
+        "Vérifier l'adresse du cabinet",
+        "Calculer l'heure de départ",
+        "Programmer une alarme une heure avant",
+        "Mettre la carte Vitale dans le sac",
+        "Partir à l'heure prévue"
+      ]
+    }
+  },
+  {
+    "note": "Quotidien, parent : ranger des papiers ; une étape est déjà dans la liste et n'est pas répétée.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "tache": "ranger les papiers de Léa",
+      "fiches": [],
+      "deja": [
+        "Acheter un classeur et des intercalaires"
+      ]
+    },
+    "sortie": {
+      "etapes": [
+        "Rassembler tous les papiers sur une table",
+        "Faire trois tas : école, santé, administratif",
+        "Écrire un titre sur chaque intercalaire",
+        "Mettre chaque tas dans une partie du classeur",
+        "Ranger le classeur toujours au même endroit"
+      ]
+    }
+  },
+  {
+    "note": "Quotidien : le matin avant le collège, 7 étapes au plus.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "tache": "me préparer le matin avant le collège",
+      "fiches": [],
+      "deja": []
+    },
+    "sortie": {
+      "etapes": [
+        "Sortir du lit à la première alarme",
+        "Prendre le petit déjeuner",
+        "Mettre les vêtements préparés la veille",
+        "Brosser ses dents",
+        "Vérifier l'emploi du temps du jour",
+        "Prendre le sac et les clés",
+        "Partir à l'heure pour le bus"
+      ]
+    }
+  },
+  {
+    "note": "Quotidien : faire les courses.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "tache": "faire les courses pour la semaine",
+      "fiches": [],
+      "deja": []
+    },
+    "sortie": {
+      "etapes": [
+        "Regarder ce qui manque dans le frigo",
+        "Écrire la liste des courses",
+        "Prendre des sacs et la carte bancaire",
+        "Aller au magasin",
+        "Acheter les produits de la liste",
+        "Ranger les courses en rentrant"
+      ]
+    }
+  },
+  {
+    "note": "Quotidien, travail : préparer une réunion.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "tache": "préparer ma réunion de lundi",
+      "fiches": [],
+      "deja": []
+    },
+    "sortie": {
+      "etapes": [
+        "Relire le mail d'invitation à la réunion",
+        "Noter les sujets à aborder",
+        "Écrire ses idées sous chaque sujet",
+        "Ouvrir les documents utiles",
+        "Mettre un rappel dix minutes avant"
+      ]
+    }
+  },
+  {
+    "note": "Démarche MDPH : étapes et pièces de la fiche, numéros de formulaire exacts.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "tache": "Préparer le dossier MDPH de Léa",
+      "fiches": [
+        "05-dossier-mdph.md"
+      ],
+      "deja": []
+    },
+    "sortie": {
+      "etapes": [
+        "Remplir le formulaire Cerfa n° 15692*01",
+        "Faire remplir le certificat médical par le médecin",
+        "Photocopier une pièce d'identité recto verso",
+        "Photocopier un justificatif de domicile",
+        "Déposer le dossier à la MDPH du domicile",
+        "Vérifier les pièces manquantes sur l'accusé de réception"
+      ]
+    }
+  },
+  {
+    "note": "Démarche PAP avec deja non vide : l'étape déjà présente n'est pas reprise. Rien sur « qui constate le trouble » (section À vérifier).",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "tache": "Demander un PAP pour Léa",
+      "fiches": [
+        "01-pap.md"
+      ],
+      "deja": [
+        "Parler du PAP au professeur principal"
+      ]
+    },
+    "sortie": {
+      "etapes": [
+        "Donner son accord au chef d'établissement",
+        "Rassembler les bilans déjà faits",
+        "Attendre l'avis du médecin de l'Éducation nationale",
+        "Relire le PAP envoyé à la famille",
+        "Donner son accord sur le PAP",
+        "Suivre les aménagements avec le professeur principal"
+      ]
+    }
+  },
+  {
+    "note": "Démarche aménagements d'examens dans le supérieur : service handicap, médecin, pièces sous pli confidentiel, décision de l'établissement.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "tache": "Demander des aménagements pour mes examens",
+      "fiches": [
+        "04-amenagements-superieur.md"
+      ],
+      "deja": []
+    },
+    "sortie": {
+      "etapes": [
+        "Contacter le service handicap avant la rentrée",
+        "Noter la date limite fixée par l'établissement",
+        "Évaluer ses besoins avec le service handicap",
+        "Préparer ses documents médicaux sous enveloppe fermée",
+        "Consulter le médecin désigné pour donner un avis",
+        "Lire la décision notifiée dans le plan d'accompagnement"
+      ]
+    }
+  },
+  {
+    "note": "Démarche RQTH : formulaire et pièces exacts de la fiche.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "tache": "Demander la RQTH",
+      "fiches": [
+        "07-rqth.md"
+      ],
+      "deja": []
+    },
+    "sortie": {
+      "etapes": [
+        "Remplir le formulaire Cerfa 15692*01",
+        "Demander le certificat médical Cerfa 15695*01",
+        "Photocopier une pièce d'identité valide",
+        "Joindre un justificatif de domicile",
+        "Envoyer le dossier à la MDPH du département",
+        "Lire la durée sur le courrier de décision"
+      ]
+    }
+  },
+  {
+    "note": "Démarche aménagement de poste : médecin du travail, référent handicap, Cap emploi, refus motivé par écrit. Aucun exemple d'aménagement dys (section À vérifier).",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "tache": "Demander l'aménagement de mon poste",
+      "fiches": [
+        "08-amenagement-de-poste.md"
+      ],
+      "deja": []
+    },
+    "sortie": {
+      "etapes": [
+        "Demander un rendez-vous au médecin du travail",
+        "Lire les propositions écrites du médecin",
+        "Vérifier si l'entreprise a un référent handicap",
+        "Demander l'aide de Cap emploi si besoin",
+        "Demander les raisons écrites en cas de refus"
+      ]
+    }
+  },
+  {
+    "note": "Démarche PCO, parent d'un enfant de moins de 12 ans : délais recopiés (15 jours, 3 mois).",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "tache": "Entrer dans le parcours PCO pour mon fils de 8 ans",
+      "fiches": [
+        "22-pco-forfait-intervention-precoce.md"
+      ],
+      "deja": []
+    },
+    "sortie": {
+      "etapes": [
+        "Parler de ses inquiétudes au médecin traitant",
+        "Faire remplir le livret de repérage au médecin",
+        "Attendre la vérification de la PCO (15 jours)",
+        "Aller au premier rendez-vous dans les 3 mois",
+        "Participer à la rencontre de synthèse",
+        "Participer au bilan de fin d'année"
+      ]
+    }
+  }
+]

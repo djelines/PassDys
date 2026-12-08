@@ -1,0 +1,700 @@
+[
+  {
+    "note": "Remboursement d'orthophonie à 60 % (fiche 10), profil parent : vouvoiement. Léa a moins de 18 ans, donc pas de franchise (fiche 10).",
+    "extraction": {
+      "entree": {
+        "profil": "parent",
+        "etape": "Parent",
+        "prenom": "Amadou",
+        "enonce": "Léa a 4 séances d'orthophonie à 32,50 € la séance. L'Assurance maladie rembourse 60 %. Combien je paie, sans compter la mutuelle ?"
+      },
+      "sortie": {
+        "question": "Combien je paie, sans compter la mutuelle ?",
+        "operations": [
+          {
+            "nom": "prix des 4 séances",
+            "expression": "4 * 32.50"
+          },
+          {
+            "nom": "part remboursée",
+            "expression": "prix_des_4_seances * 0.60"
+          },
+          {
+            "nom": "reste à payer",
+            "expression": "prix_des_4_seances - part_remboursee"
+          }
+        ]
+      }
+    },
+    "explication": {
+      "entree": {
+        "profil": "parent",
+        "etape": "Parent",
+        "prenom": "Amadou",
+        "enonce": "Léa a 4 séances d'orthophonie à 32,50 € la séance. L'Assurance maladie rembourse 60 %. Combien je paie, sans compter la mutuelle ?",
+        "question": "Combien je paie, sans compter la mutuelle ?",
+        "operations": [
+          {
+            "nom": "prix des 4 séances",
+            "expression": "4 * 32.50",
+            "resultat": 130
+          },
+          {
+            "nom": "part remboursée",
+            "expression": "prix_des_4_seances * 0.60",
+            "resultat": 78
+          },
+          {
+            "nom": "reste à payer",
+            "expression": "prix_des_4_seances - part_remboursee",
+            "resultat": 52
+          }
+        ]
+      },
+      "sortie": {
+        "etapes": [
+          {
+            "titre": "Le prix des 4 séances",
+            "calcul": "4 × 32,50 €",
+            "resultat": "130,00 €"
+          },
+          {
+            "titre": "La part remboursée",
+            "calcul": "130,00 € × 0,60",
+            "resultat": "78,00 €"
+          },
+          {
+            "titre": "Ce que vous payez",
+            "calcul": "130,00 € − 78,00 €",
+            "resultat": "52,00 €"
+          }
+        ],
+        "dessin": {
+          "parts": 10,
+          "colorees": 6,
+          "legende": [
+            "60 % remboursés",
+            "40 % pour vous"
+          ]
+        },
+        "a_dire": "Quatre fois trente-deux euros cinquante, ça fait cent trente euros. L'Assurance maladie en rembourse soixante pour cent : soixante-dix-huit euros. Il vous reste cinquante-deux euros à payer."
+      }
+    }
+  },
+  {
+    "note": "Tiers temps sur une durée en heures et minutes : on passe par les minutes, puis on revient aux heures. Fraction, donc un dessin.",
+    "extraction": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Études supérieures",
+        "prenom": "Adam",
+        "enonce": "Mon partiel dure 1 h 30. J'ai droit au tiers temps. Combien de temps j'aurai en tout ?"
+      },
+      "sortie": {
+        "question": "Combien de temps j'aurai en tout ?",
+        "operations": [
+          {
+            "nom": "durée en minutes",
+            "expression": "60 + 30"
+          },
+          {
+            "nom": "temps en plus",
+            "expression": "duree_en_minutes / 3"
+          },
+          {
+            "nom": "temps total",
+            "expression": "duree_en_minutes + temps_en_plus"
+          },
+          {
+            "nom": "temps total en heures",
+            "expression": "temps_total / 60"
+          }
+        ]
+      }
+    },
+    "explication": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Études supérieures",
+        "prenom": "Adam",
+        "enonce": "Mon partiel dure 1 h 30. J'ai droit au tiers temps. Combien de temps j'aurai en tout ?",
+        "question": "Combien de temps j'aurai en tout ?",
+        "operations": [
+          {
+            "nom": "durée en minutes",
+            "expression": "60 + 30",
+            "resultat": 90
+          },
+          {
+            "nom": "temps en plus",
+            "expression": "duree_en_minutes / 3",
+            "resultat": 30
+          },
+          {
+            "nom": "temps total",
+            "expression": "duree_en_minutes + temps_en_plus",
+            "resultat": 120
+          },
+          {
+            "nom": "temps total en heures",
+            "expression": "temps_total / 60",
+            "resultat": 2
+          }
+        ]
+      },
+      "sortie": {
+        "etapes": [
+          {
+            "titre": "La durée en minutes",
+            "calcul": "60 min + 30 min",
+            "resultat": "90 min"
+          },
+          {
+            "titre": "Le tiers temps",
+            "calcul": "90 min ÷ 3",
+            "resultat": "30 min"
+          },
+          {
+            "titre": "Le temps en tout",
+            "calcul": "90 min + 30 min",
+            "resultat": "120 min"
+          },
+          {
+            "titre": "En heures",
+            "calcul": "120 min ÷ 60",
+            "resultat": "2 h"
+          }
+        ],
+        "dessin": {
+          "parts": 4,
+          "colorees": 3,
+          "legende": [
+            "1 h 30 de partiel",
+            "30 min en plus"
+          ]
+        },
+        "a_dire": "Une heure trente, c'est quatre-vingt-dix minutes. Le tiers de quatre-vingt-dix minutes, c'est trente minutes. Quatre-vingt-dix plus trente, ça fait cent vingt minutes. Cent vingt minutes, c'est deux heures. Tu auras deux heures en tout."
+      }
+    }
+  },
+  {
+    "note": "Partage d'une somme, avec une étape de vérification. La légende ne contient que des nombres calculés par le serveur.",
+    "extraction": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Salarié",
+        "prenom": "Sofia",
+        "enonce": "On offre un cadeau de départ à une collègue. Il coûte 58 €. On est 4 à payer. Combien chacun donne ?"
+      },
+      "sortie": {
+        "question": "Combien chacun donne ?",
+        "operations": [
+          {
+            "nom": "part de chacun",
+            "expression": "58 / 4"
+          },
+          {
+            "nom": "vérification",
+            "expression": "part_de_chacun * 4"
+          }
+        ]
+      }
+    },
+    "explication": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Salarié",
+        "prenom": "Sofia",
+        "enonce": "On offre un cadeau de départ à une collègue. Il coûte 58 €. On est 4 à payer. Combien chacun donne ?",
+        "question": "Combien chacun donne ?",
+        "operations": [
+          {
+            "nom": "part de chacun",
+            "expression": "58 / 4",
+            "resultat": 14.5
+          },
+          {
+            "nom": "vérification",
+            "expression": "part_de_chacun * 4",
+            "resultat": 58
+          }
+        ]
+      },
+      "sortie": {
+        "etapes": [
+          {
+            "titre": "La part de chacun",
+            "calcul": "58 € ÷ 4",
+            "resultat": "14,50 €"
+          },
+          {
+            "titre": "On vérifie",
+            "calcul": "14,50 € × 4",
+            "resultat": "58,00 €"
+          }
+        ],
+        "dessin": {
+          "parts": 4,
+          "colorees": 1,
+          "legende": [
+            "Ta part : 14,50 €",
+            "Les parts des trois autres"
+          ]
+        },
+        "a_dire": "Cinquante-huit euros divisés par quatre, ça fait quatorze euros cinquante. Chacun donne quatorze euros cinquante. On vérifie : quatorze euros cinquante fois quatre, ça fait cinquante-huit euros."
+      }
+    }
+  },
+  {
+    "note": "Monnaie rendue : une addition puis une soustraction. Ni pourcentage, ni fraction, ni partage : dessin à null.",
+    "extraction": {
+      "entree": {
+        "profil": "enfant",
+        "etape": "Collège",
+        "prenom": "Léa",
+        "enonce": "J'achète un cahier à 3,40 € et un stylo à 1,85 €. Je paie avec un billet de 10 €. Combien on me rend ?"
+      },
+      "sortie": {
+        "question": "Combien on me rend ?",
+        "operations": [
+          {
+            "nom": "total des achats",
+            "expression": "3.40 + 1.85"
+          },
+          {
+            "nom": "monnaie rendue",
+            "expression": "10 - total_des_achats"
+          }
+        ]
+      }
+    },
+    "explication": {
+      "entree": {
+        "profil": "enfant",
+        "etape": "Collège",
+        "prenom": "Léa",
+        "enonce": "J'achète un cahier à 3,40 € et un stylo à 1,85 €. Je paie avec un billet de 10 €. Combien on me rend ?",
+        "question": "Combien on me rend ?",
+        "operations": [
+          {
+            "nom": "total des achats",
+            "expression": "3.40 + 1.85",
+            "resultat": 5.25
+          },
+          {
+            "nom": "monnaie rendue",
+            "expression": "10 - total_des_achats",
+            "resultat": 4.75
+          }
+        ]
+      },
+      "sortie": {
+        "etapes": [
+          {
+            "titre": "Le prix des achats",
+            "calcul": "3,40 € + 1,85 €",
+            "resultat": "5,25 €"
+          },
+          {
+            "titre": "La monnaie rendue",
+            "calcul": "10,00 € − 5,25 €",
+            "resultat": "4,75 €"
+          }
+        ],
+        "dessin": null,
+        "a_dire": "Trois euros quarante plus un euro quatre-vingt-cinq, ça fait cinq euros vingt-cinq. Dix euros moins cinq euros vingt-cinq, ça fait quatre euros soixante-quinze. On te rend quatre euros soixante-quinze."
+      }
+    }
+  },
+  {
+    "note": "Recette de cuisine pour plus de personnes : on passe par la quantité pour une personne. Profil parent : vouvoiement. Pas de dessin.",
+    "extraction": {
+      "entree": {
+        "profil": "parent",
+        "etape": "Parent",
+        "prenom": "Amadou",
+        "enonce": "Ma recette de crêpes est pour 4 personnes : 250 g de farine et 50 cl de lait. Nous serons 6. Combien de farine et de lait faut-il ?"
+      },
+      "sortie": {
+        "question": "Combien de farine et de lait faut-il pour 6 personnes ?",
+        "operations": [
+          {
+            "nom": "farine pour 1 personne",
+            "expression": "250 / 4"
+          },
+          {
+            "nom": "farine pour 6 personnes",
+            "expression": "farine_pour_1_personne * 6"
+          },
+          {
+            "nom": "lait pour 1 personne",
+            "expression": "50 / 4"
+          },
+          {
+            "nom": "lait pour 6 personnes",
+            "expression": "lait_pour_1_personne * 6"
+          }
+        ]
+      }
+    },
+    "explication": {
+      "entree": {
+        "profil": "parent",
+        "etape": "Parent",
+        "prenom": "Amadou",
+        "enonce": "Ma recette de crêpes est pour 4 personnes : 250 g de farine et 50 cl de lait. Nous serons 6. Combien de farine et de lait faut-il ?",
+        "question": "Combien de farine et de lait faut-il pour 6 personnes ?",
+        "operations": [
+          {
+            "nom": "farine pour 1 personne",
+            "expression": "250 / 4",
+            "resultat": 62.5
+          },
+          {
+            "nom": "farine pour 6 personnes",
+            "expression": "farine_pour_1_personne * 6",
+            "resultat": 375
+          },
+          {
+            "nom": "lait pour 1 personne",
+            "expression": "50 / 4",
+            "resultat": 12.5
+          },
+          {
+            "nom": "lait pour 6 personnes",
+            "expression": "lait_pour_1_personne * 6",
+            "resultat": 75
+          }
+        ]
+      },
+      "sortie": {
+        "etapes": [
+          {
+            "titre": "La farine pour 1 personne",
+            "calcul": "250 g ÷ 4",
+            "resultat": "62,5 g"
+          },
+          {
+            "titre": "La farine pour 6 personnes",
+            "calcul": "62,5 g × 6",
+            "resultat": "375 g"
+          },
+          {
+            "titre": "Le lait pour 1 personne",
+            "calcul": "50 cl ÷ 4",
+            "resultat": "12,5 cl"
+          },
+          {
+            "titre": "Le lait pour 6 personnes",
+            "calcul": "12,5 cl × 6",
+            "resultat": "75 cl"
+          }
+        ],
+        "dessin": null,
+        "a_dire": "Deux cent cinquante grammes divisés par quatre, ça fait soixante-deux grammes et demi. Fois six, ça fait trois cent soixante-quinze grammes de farine. Cinquante centilitres divisés par quatre, ça fait douze centilitres et demi. Fois six, ça fait soixante-quinze centilitres de lait. Il vous faut donc trois cent soixante-quinze grammes de farine. Il vous faut aussi soixante-quinze centilitres de lait."
+      }
+    }
+  },
+  {
+    "note": "Pourcentage de réduction : le montant de la réduction, puis le prix à payer. Dessin sur 10 parts.",
+    "extraction": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Études supérieures",
+        "prenom": "Adam",
+        "enonce": "Un casque coûte 79 €. Il est à moins 30 %. Combien je vais le payer ?"
+      },
+      "sortie": {
+        "question": "Combien je vais payer le casque ?",
+        "operations": [
+          {
+            "nom": "montant de la réduction",
+            "expression": "79 * 0.30"
+          },
+          {
+            "nom": "prix après réduction",
+            "expression": "79 - montant_de_la_reduction"
+          }
+        ]
+      }
+    },
+    "explication": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Études supérieures",
+        "prenom": "Adam",
+        "enonce": "Un casque coûte 79 €. Il est à moins 30 %. Combien je vais le payer ?",
+        "question": "Combien je vais payer le casque ?",
+        "operations": [
+          {
+            "nom": "montant de la réduction",
+            "expression": "79 * 0.30",
+            "resultat": 23.7
+          },
+          {
+            "nom": "prix après réduction",
+            "expression": "79 - montant_de_la_reduction",
+            "resultat": 55.3
+          }
+        ]
+      },
+      "sortie": {
+        "etapes": [
+          {
+            "titre": "La réduction",
+            "calcul": "79,00 € × 0,30",
+            "resultat": "23,70 €"
+          },
+          {
+            "titre": "Le prix à payer",
+            "calcul": "79,00 € − 23,70 €",
+            "resultat": "55,30 €"
+          }
+        ],
+        "dessin": {
+          "parts": 10,
+          "colorees": 3,
+          "legende": [
+            "30 % de réduction",
+            "70 % à payer"
+          ]
+        },
+        "a_dire": "Trente pour cent de soixante-dix-neuf euros, ça fait vingt-trois euros soixante-dix. Soixante-dix-neuf euros moins vingt-trois euros soixante-dix, ça fait cinquante-cinq euros trente. Tu paies cinquante-cinq euros trente."
+      }
+    }
+  },
+  {
+    "note": "Conversion de durée : des minutes en heures et minutes. Le serveur calcule les heures pleines (floor) et les minutes qui restent ; Lio ne fait aucune division lui-même.",
+    "extraction": {
+      "entree": {
+        "profil": "enfant",
+        "etape": "Collège",
+        "prenom": "Léa",
+        "enonce": "J'ai 3 chapitres à réviser. Chacun me prend 45 minutes. Ça fait combien d'heures ?"
+      },
+      "sortie": {
+        "question": "Ça fait combien d'heures ?",
+        "operations": [
+          {
+            "nom": "temps total",
+            "expression": "3 * 45"
+          },
+          {
+            "nom": "heures pleines",
+            "expression": "floor(temps_total / 60)"
+          },
+          {
+            "nom": "minutes qui restent",
+            "expression": "temps_total - heures_pleines * 60"
+          }
+        ]
+      }
+    },
+    "explication": {
+      "entree": {
+        "profil": "enfant",
+        "etape": "Collège",
+        "prenom": "Léa",
+        "enonce": "J'ai 3 chapitres à réviser. Chacun me prend 45 minutes. Ça fait combien d'heures ?",
+        "question": "Ça fait combien d'heures ?",
+        "operations": [
+          {
+            "nom": "temps total",
+            "expression": "3 * 45",
+            "resultat": 135
+          },
+          {
+            "nom": "heures pleines",
+            "expression": "floor(temps_total / 60)",
+            "resultat": 2
+          },
+          {
+            "nom": "minutes qui restent",
+            "expression": "temps_total - heures_pleines * 60",
+            "resultat": 15
+          }
+        ]
+      },
+      "sortie": {
+        "etapes": [
+          {
+            "titre": "Le temps total",
+            "calcul": "3 × 45 min",
+            "resultat": "135 min"
+          },
+          {
+            "titre": "Les heures pleines",
+            "calcul": "Combien de fois 60 min dans 135 min ?",
+            "resultat": "2 h"
+          },
+          {
+            "titre": "Les minutes qui restent",
+            "calcul": "135 min − 2 × 60 min",
+            "resultat": "15 min"
+          }
+        ],
+        "dessin": null,
+        "a_dire": "Trois fois quarante-cinq minutes, ça fait cent trente-cinq minutes. Dans cent trente-cinq minutes, il y a deux fois soixante minutes : deux heures. Il reste quinze minutes. Ça fait deux heures et quinze minutes."
+      }
+    }
+  },
+  {
+    "note": "Énoncé dicté, avec des hésitations (« euh », « genre ») : Lio garde seulement les nombres utiles. Partage, donc un dessin.",
+    "extraction": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Études supérieures",
+        "prenom": "Adam",
+        "enonce": "euh alors on a pris deux pizzas à 12,40 euros et genre une grande boisson à 3,70 euros, on partage à trois, ça fait combien chacun"
+      },
+      "sortie": {
+        "question": "Combien chacun paie ?",
+        "operations": [
+          {
+            "nom": "prix des pizzas",
+            "expression": "2 * 12.40"
+          },
+          {
+            "nom": "total",
+            "expression": "prix_des_pizzas + 3.70"
+          },
+          {
+            "nom": "part de chacun",
+            "expression": "total / 3"
+          }
+        ]
+      }
+    },
+    "explication": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Études supérieures",
+        "prenom": "Adam",
+        "enonce": "euh alors on a pris deux pizzas à 12,40 euros et genre une grande boisson à 3,70 euros, on partage à trois, ça fait combien chacun",
+        "question": "Combien chacun paie ?",
+        "operations": [
+          {
+            "nom": "prix des pizzas",
+            "expression": "2 * 12.40",
+            "resultat": 24.8
+          },
+          {
+            "nom": "total",
+            "expression": "prix_des_pizzas + 3.70",
+            "resultat": 28.5
+          },
+          {
+            "nom": "part de chacun",
+            "expression": "total / 3",
+            "resultat": 9.5
+          }
+        ]
+      },
+      "sortie": {
+        "etapes": [
+          {
+            "titre": "Le prix des pizzas",
+            "calcul": "2 × 12,40 €",
+            "resultat": "24,80 €"
+          },
+          {
+            "titre": "Le total",
+            "calcul": "24,80 € + 3,70 €",
+            "resultat": "28,50 €"
+          },
+          {
+            "titre": "La part de chacun",
+            "calcul": "28,50 € ÷ 3",
+            "resultat": "9,50 €"
+          }
+        ],
+        "dessin": {
+          "parts": 3,
+          "colorees": 1,
+          "legende": [
+            "Ta part : 9,50 €",
+            "Les parts des deux autres"
+          ]
+        },
+        "a_dire": "Deux fois douze euros quarante, ça fait vingt-quatre euros quatre-vingts. Plus trois euros soixante-dix, ça fait vingt-huit euros cinquante. Divisé par trois, ça fait neuf euros cinquante chacun."
+      }
+    }
+  },
+  {
+    "note": "Énoncé avec un nombre inutile (l'abonnement de sport) : Lio ne l'utilise pas. Le serveur doit arrondir au centime (36 × 1,90 donne 68,39999… en virgule flottante).",
+    "extraction": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Salarié",
+        "prenom": "Sofia",
+        "enonce": "Ce mois-ci, je travaille 18 jours. Je prends le bus aller et retour. Un ticket coûte 1,90 €. Mon abonnement de sport coûte 25 €. Combien je dépense en bus ?"
+      },
+      "sortie": {
+        "question": "Combien je dépense en bus ce mois-ci ?",
+        "operations": [
+          {
+            "nom": "nombre de trajets",
+            "expression": "18 * 2"
+          },
+          {
+            "nom": "dépense en bus",
+            "expression": "nombre_de_trajets * 1.90"
+          }
+        ]
+      }
+    },
+    "explication": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Salarié",
+        "prenom": "Sofia",
+        "enonce": "Ce mois-ci, je travaille 18 jours. Je prends le bus aller et retour. Un ticket coûte 1,90 €. Mon abonnement de sport coûte 25 €. Combien je dépense en bus ?",
+        "question": "Combien je dépense en bus ce mois-ci ?",
+        "operations": [
+          {
+            "nom": "nombre de trajets",
+            "expression": "18 * 2",
+            "resultat": 36
+          },
+          {
+            "nom": "dépense en bus",
+            "expression": "nombre_de_trajets * 1.90",
+            "resultat": 68.4
+          }
+        ]
+      },
+      "sortie": {
+        "etapes": [
+          {
+            "titre": "Le nombre de trajets",
+            "calcul": "18 jours × 2",
+            "resultat": "36 trajets"
+          },
+          {
+            "titre": "La dépense en bus",
+            "calcul": "36 × 1,90 €",
+            "resultat": "68,40 €"
+          }
+        ],
+        "dessin": null,
+        "a_dire": "Dix-huit jours, avec un aller et un retour, ça fait trente-six trajets. Trente-six fois un euro quatre-vingt-dix, ça fait soixante-huit euros quarante. L'abonnement de sport ne compte pas ici."
+      }
+    }
+  },
+  {
+    "note": "Énoncé incomplet : le prix manque. operations vide et une seule question pour demander ce qui manque. Pas de deuxième appel tant que la personne n'a pas répondu : explication vaut null.",
+    "extraction": {
+      "entree": {
+        "profil": "adulte",
+        "etape": "Études supérieures",
+        "prenom": "Adam",
+        "enonce": "J'achète des livres pour la fac. Il y a 5 % de réduction. Combien je vais payer ?"
+      },
+      "sortie": {
+        "question": "Quel est le prix des livres, avant la réduction ?",
+        "operations": []
+      }
+    },
+    "explication": null
+  }
+]

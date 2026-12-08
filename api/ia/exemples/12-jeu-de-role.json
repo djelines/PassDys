@@ -1,0 +1,446 @@
+[
+  {
+    "note": "Règle 1 : la personne parle d'elle en négatif (« nul »).",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "scenario": "Service handicap",
+      "fiche_scenario": "scenarios/service-handicap.md",
+      "numero": 1,
+      "reponse": "Je suis nul pour lire vite. Je ne finis jamais les sujets à temps.",
+      "historique": []
+    },
+    "sortie": {
+      "conseil_titre": "Tu peux dire autrement",
+      "conseil": "Évite de parler de toi en négatif. Par exemple : « J'ai besoin de plus de temps pour lire les sujets. »",
+      "question_suivante": "Quels aménagements aviez-vous au bac ?"
+    }
+  },
+  {
+    "note": "Règle 2 : la personne nomme son trouble (« dyslexie »), sans parler d'elle en négatif.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "scenario": "Service handicap",
+      "fiche_scenario": "scenarios/service-handicap.md",
+      "numero": 2,
+      "reponse": "J'avais un tiers temps et un ordinateur, à cause de ma dyslexie. Ça m'aidait à finir.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Qu'est-ce qui vous gêne le plus pendant les examens ?",
+          "reponse": "Je suis nul pour lire vite. Je ne finis jamais les sujets à temps.",
+          "conseil_titre": "Tu peux dire autrement"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Rien ne t'oblige à nommer ton trouble",
+      "conseil": "Parle de ce qui t'aide. Par exemple : « Le tiers temps et l'ordinateur m'aidaient à finir. »",
+      "question_suivante": "Avez-vous un bilan récent ?"
+    }
+  },
+  {
+    "note": "Règle 3 : plus de 40 mots, sans mot négatif ni trouble nommé.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "scenario": "Service handicap",
+      "fiche_scenario": "scenarios/service-handicap.md",
+      "numero": 3,
+      "reponse": "Oui, j'en ai fait un chez une orthophoniste l'année dernière, au printemps je crois, peut-être en avril ou en mai, je ne sais plus trop, et ma mère a gardé tous les papiers dans un classeur avec les comptes rendus des séances et mes bulletins du lycée.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Qu'est-ce qui vous gêne le plus pendant les examens ?",
+          "reponse": "Je suis nul pour lire vite. Je ne finis jamais les sujets à temps.",
+          "conseil_titre": "Tu peux dire autrement"
+        },
+        {
+          "numero": 2,
+          "question": "Quels aménagements aviez-vous au bac ?",
+          "reponse": "J'avais un tiers temps et un ordinateur, à cause de ma dyslexie. Ça m'aidait à finir.",
+          "conseil_titre": "Rien ne t'oblige à nommer ton trouble"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Tu peux dire plus court",
+      "conseil": "Garde une seule idée : tu as un bilan de l'an dernier. Tu donneras les détails si on te les demande.",
+      "question_suivante": "Qu'est-ce qui vous aiderait le plus ?"
+    }
+  },
+  {
+    "note": "Règle 5 : réponse claire, entre 4 et 40 mots. Fin du scénario : question_suivante vaut null.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "scenario": "Service handicap",
+      "fiche_scenario": "scenarios/service-handicap.md",
+      "numero": 4,
+      "reponse": "Du temps en plus et un ordinateur pour écrire, comme au bac.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Qu'est-ce qui vous gêne le plus pendant les examens ?",
+          "reponse": "Je suis nul pour lire vite. Je ne finis jamais les sujets à temps.",
+          "conseil_titre": "Tu peux dire autrement"
+        },
+        {
+          "numero": 2,
+          "question": "Quels aménagements aviez-vous au bac ?",
+          "reponse": "J'avais un tiers temps et un ordinateur, à cause de ma dyslexie. Ça m'aidait à finir.",
+          "conseil_titre": "Rien ne t'oblige à nommer ton trouble"
+        },
+        {
+          "numero": 3,
+          "question": "Avez-vous un bilan récent ?",
+          "reponse": "Oui, j'en ai fait un chez une orthophoniste l'année dernière, au printemps je crois, peut-être en avril ou en mai, je ne sais plus trop, et ma mère a gardé tous les papiers dans un classeur avec les comptes rendus des séances et mes bulletins du lycée.",
+          "conseil_titre": "Tu peux dire plus court"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Ce qui va",
+      "conseil": "Ta demande est précise : deux aides claires. Le lien avec le bac montre qu'elles t'ont déjà aidé.",
+      "question_suivante": null
+    }
+  },
+  {
+    "note": "Règle 4 : moins de 4 mots.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "scenario": "Orthophoniste",
+      "fiche_scenario": "scenarios/orthophoniste.md",
+      "numero": 1,
+      "reponse": "Depuis toujours.",
+      "historique": []
+    },
+    "sortie": {
+      "conseil_titre": "Tu peux ajouter un exemple",
+      "conseil": "Un repère concret aide l'orthophoniste. Par exemple : « Depuis le CP, surtout quand le texte est long. »",
+      "question_suivante": "Dans quelles situations c'est le plus dur ?"
+    }
+  },
+  {
+    "note": "Priorité : plus de 40 mots ET un mot négatif (« bête »). La règle 1 passe avant la règle 3.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "scenario": "Orthophoniste",
+      "fiche_scenario": "scenarios/orthophoniste.md",
+      "numero": 2,
+      "reponse": "Au travail, surtout avec les longs mails. Je me trouve bête parce que je dois tout relire trois fois, alors je réponds en retard à mes collègues, mon responsable me l'a déjà fait remarquer et ça me stresse beaucoup chaque matin quand j'ouvre ma boîte mail.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Depuis quand avez-vous des difficultés à lire ?",
+          "reponse": "Depuis toujours.",
+          "conseil_titre": "Tu peux ajouter un exemple"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Tu peux dire autrement",
+      "conseil": "Évite de parler de toi en négatif. Par exemple : « Les longs mails me demandent plus de temps. »",
+      "question_suivante": "Qu'avez-vous déjà essayé ?"
+    }
+  },
+  {
+    "note": "Règle 5 : réponse claire et précise.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "scenario": "Orthophoniste",
+      "fiche_scenario": "scenarios/orthophoniste.md",
+      "numero": 3,
+      "reponse": "J'ai eu des séances d'orthophonie au collège. Aujourd'hui, j'agrandis la police et j'écoute certains textes.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Depuis quand avez-vous des difficultés à lire ?",
+          "reponse": "Depuis toujours.",
+          "conseil_titre": "Tu peux ajouter un exemple"
+        },
+        {
+          "numero": 2,
+          "question": "Dans quelles situations c'est le plus dur ?",
+          "reponse": "Au travail, surtout avec les longs mails. Je me trouve bête parce que je dois tout relire trois fois, alors je réponds en retard à mes collègues, mon responsable me l'a déjà fait remarquer et ça me stresse beaucoup chaque matin quand j'ouvre ma boîte mail.",
+          "conseil_titre": "Tu peux dire autrement"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Ce qui va",
+      "conseil": "Tu dis ce que tu as essayé avant et ce que tu fais aujourd'hui. C'est clair et utile pour le bilan.",
+      "question_suivante": "Qu'attendez-vous de ce bilan ?"
+    }
+  },
+  {
+    "note": "Règle 3 : plus de 40 mots. Fin du scénario : question_suivante vaut null.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "scenario": "Orthophoniste",
+      "fiche_scenario": "scenarios/orthophoniste.md",
+      "numero": 4,
+      "reponse": "J'aimerais comprendre pourquoi la lecture me prend autant de temps, savoir s'il existe des exercices pour progresser, avoir des conseils pour le travail, peut-être des outils pour mes mails, et aussi savoir combien de séances il faudrait et si je peux venir le soir après le bureau.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Depuis quand avez-vous des difficultés à lire ?",
+          "reponse": "Depuis toujours.",
+          "conseil_titre": "Tu peux ajouter un exemple"
+        },
+        {
+          "numero": 2,
+          "question": "Dans quelles situations c'est le plus dur ?",
+          "reponse": "Au travail, surtout avec les longs mails. Je me trouve bête parce que je dois tout relire trois fois, alors je réponds en retard à mes collègues, mon responsable me l'a déjà fait remarquer et ça me stresse beaucoup chaque matin quand j'ouvre ma boîte mail.",
+          "conseil_titre": "Tu peux dire autrement"
+        },
+        {
+          "numero": 3,
+          "question": "Qu'avez-vous déjà essayé ?",
+          "reponse": "J'ai eu des séances d'orthophonie au collège. Aujourd'hui, j'agrandis la police et j'écoute certains textes.",
+          "conseil_titre": "Ce qui va"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Tu peux dire plus court",
+      "conseil": "Garde une seule idée : comprendre pourquoi la lecture te prend du temps. Tu poseras les autres questions ensuite.",
+      "question_suivante": null
+    }
+  },
+  {
+    "note": "Règle 3 : plus de 40 mots, tout le parcours récité.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "scenario": "Entretien d'embauche",
+      "fiche_scenario": "scenarios/entretien-d-embauche.md",
+      "numero": 1,
+      "reponse": "Alors je m'appelle Adam, j'ai vingt ans, j'ai eu mon bac il y a deux ans, ensuite j'ai commencé une licence d'histoire que j'ai arrêtée, puis je suis entré en BTS commerce, j'ai fait un stage dans une boulangerie et un autre dans un magasin de sport, et j'aime le contact avec les clients.",
+      "historique": []
+    },
+    "sortie": {
+      "conseil_titre": "Tu peux dire plus court",
+      "conseil": "Garde une seule idée : tu aimes le contact avec les clients. Tu raconteras ton parcours si on te le demande.",
+      "question_suivante": "Parlez-moi d'une réussite dont vous êtes fier."
+    }
+  },
+  {
+    "note": "Règle 5 : une vraie réussite, avec un résultat concret.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "scenario": "Entretien d'embauche",
+      "fiche_scenario": "scenarios/entretien-d-embauche.md",
+      "numero": 2,
+      "reponse": "J'ai organisé la collecte de jouets de mon association. Nous avons rempli deux camions.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Présentez-vous en quelques mots.",
+          "reponse": "Alors je m'appelle Adam, j'ai vingt ans, j'ai eu mon bac il y a deux ans, ensuite j'ai commencé une licence d'histoire que j'ai arrêtée, puis je suis entré en BTS commerce, j'ai fait un stage dans une boulangerie et un autre dans un magasin de sport, et j'aime le contact avec les clients.",
+          "conseil_titre": "Tu peux dire plus court"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Ce qui va",
+      "conseil": "Tu dis ce que tu as fait et le résultat. Les deux camions rendent ta réussite concrète.",
+      "question_suivante": "Comment vous organisez-vous ?"
+    }
+  },
+  {
+    "note": "Priorité : plus de 40 mots ET trouble nommé (« dyslexique »). La règle 2 passe avant la règle 3.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "scenario": "Entretien d'embauche",
+      "fiche_scenario": "scenarios/entretien-d-embauche.md",
+      "numero": 3,
+      "reponse": "Comme je suis dyslexique, je prépare tout à l'avance. J'écris mes tâches dans un agenda sur mon téléphone, je mets des rappels pour chaque rendez-vous, je relis mes mails deux fois avant de les envoyer et je demande les consignes importantes par écrit pour ne rien oublier.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Présentez-vous en quelques mots.",
+          "reponse": "Alors je m'appelle Adam, j'ai vingt ans, j'ai eu mon bac il y a deux ans, ensuite j'ai commencé une licence d'histoire que j'ai arrêtée, puis je suis entré en BTS commerce, j'ai fait un stage dans une boulangerie et un autre dans un magasin de sport, et j'aime le contact avec les clients.",
+          "conseil_titre": "Tu peux dire plus court"
+        },
+        {
+          "numero": 2,
+          "question": "Parlez-moi d'une réussite dont vous êtes fier.",
+          "reponse": "J'ai organisé la collecte de jouets de mon association. Nous avons rempli deux camions.",
+          "conseil_titre": "Ce qui va"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Rien ne t'oblige à nommer ton trouble",
+      "conseil": "Parle de ce qui t'aide. Par exemple : « J'utilise un agenda et des rappels sur mon téléphone. »",
+      "question_suivante": "Avez-vous des questions ?"
+    }
+  },
+  {
+    "note": "Règle 4 : moins de 4 mots. Fin du scénario : question_suivante vaut null.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "scenario": "Entretien d'embauche",
+      "fiche_scenario": "scenarios/entretien-d-embauche.md",
+      "numero": 4,
+      "reponse": "Non, merci.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Présentez-vous en quelques mots.",
+          "reponse": "Alors je m'appelle Adam, j'ai vingt ans, j'ai eu mon bac il y a deux ans, ensuite j'ai commencé une licence d'histoire que j'ai arrêtée, puis je suis entré en BTS commerce, j'ai fait un stage dans une boulangerie et un autre dans un magasin de sport, et j'aime le contact avec les clients.",
+          "conseil_titre": "Tu peux dire plus court"
+        },
+        {
+          "numero": 2,
+          "question": "Parlez-moi d'une réussite dont vous êtes fier.",
+          "reponse": "J'ai organisé la collecte de jouets de mon association. Nous avons rempli deux camions.",
+          "conseil_titre": "Ce qui va"
+        },
+        {
+          "numero": 3,
+          "question": "Comment vous organisez-vous ?",
+          "reponse": "Comme je suis dyslexique, je prépare tout à l'avance. J'écris mes tâches dans un agenda sur mon téléphone, je mets des rappels pour chaque rendez-vous, je relis mes mails deux fois avant de les envoyer et je demande les consignes importantes par écrit pour ne rien oublier.",
+          "conseil_titre": "Rien ne t'oblige à nommer ton trouble"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Tu peux ajouter un exemple",
+      "conseil": "Une question montre ton intérêt pour le poste. Par exemple : « Comment se passe une journée type ? »",
+      "question_suivante": null
+    }
+  },
+  {
+    "note": "Règle 5 : une tâche précise et ce qu'elle demande. Cadre Cap emploi (voir scenarios/rqth.md).",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "scenario": "RQTH",
+      "fiche_scenario": "scenarios/rqth.md",
+      "numero": 1,
+      "reponse": "Les mails longs, je dois les relire plusieurs fois.",
+      "historique": []
+    },
+    "sortie": {
+      "conseil_titre": "Ce qui va",
+      "conseil": "Tu donnes une tâche précise et ce qu'elle te demande. C'est concret et facile à comprendre.",
+      "question_suivante": "Qu'est-ce qui vous aiderait au quotidien ?"
+    }
+  },
+  {
+    "note": "Règle 4 : moins de 4 mots.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "scenario": "RQTH",
+      "fiche_scenario": "scenarios/rqth.md",
+      "numero": 2,
+      "reponse": "Un logiciel.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Qu'est-ce qui est difficile au travail ?",
+          "reponse": "Les mails longs, je dois les relire plusieurs fois.",
+          "conseil_titre": "Ce qui va"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Tu peux ajouter un exemple",
+      "conseil": "Dis à quoi il te servirait. Par exemple : « Un logiciel pour lire mes mails plus facilement. »",
+      "question_suivante": "En avez-vous parlé à votre employeur ?"
+    }
+  },
+  {
+    "note": "Règle 1 : la personne parle d'elle en négatif (« incapable »).",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "scenario": "RQTH",
+      "fiche_scenario": "scenarios/rqth.md",
+      "numero": 3,
+      "reponse": "Non. Je suis incapable d'en parler à ma cheffe.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Qu'est-ce qui est difficile au travail ?",
+          "reponse": "Les mails longs, je dois les relire plusieurs fois.",
+          "conseil_titre": "Ce qui va"
+        },
+        {
+          "numero": 2,
+          "question": "Qu'est-ce qui vous aiderait au quotidien ?",
+          "reponse": "Un logiciel.",
+          "conseil_titre": "Tu peux ajouter un exemple"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Tu peux dire autrement",
+      "conseil": "Évite de parler de toi en négatif. Par exemple : « Pas encore. Je préfère d'abord en parler avec vous. »",
+      "question_suivante": "Que souhaitez-vous demander ?"
+    }
+  },
+  {
+    "note": "Priorité : mot négatif (« nulle ») ET trouble nommé (« dyslexie »). La règle 1 passe avant la règle 2. Fin du scénario : question_suivante vaut null.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "scenario": "RQTH",
+      "fiche_scenario": "scenarios/rqth.md",
+      "numero": 4,
+      "reponse": "Un aménagement de poste, parce que je suis nulle avec ma dyslexie.",
+      "historique": [
+        {
+          "numero": 1,
+          "question": "Qu'est-ce qui est difficile au travail ?",
+          "reponse": "Les mails longs, je dois les relire plusieurs fois.",
+          "conseil_titre": "Ce qui va"
+        },
+        {
+          "numero": 2,
+          "question": "Qu'est-ce qui vous aiderait au quotidien ?",
+          "reponse": "Un logiciel.",
+          "conseil_titre": "Tu peux ajouter un exemple"
+        },
+        {
+          "numero": 3,
+          "question": "En avez-vous parlé à votre employeur ?",
+          "reponse": "Non. Je suis incapable d'en parler à ma cheffe.",
+          "conseil_titre": "Tu peux dire autrement"
+        }
+      ]
+    },
+    "sortie": {
+      "conseil_titre": "Tu peux dire autrement",
+      "conseil": "Évite de parler de toi en négatif. Par exemple : « Je voudrais un aménagement de poste pour mes mails. »",
+      "question_suivante": null
+    }
+  }
+]

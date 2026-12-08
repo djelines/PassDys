@@ -1,0 +1,538 @@
+[
+  {
+    "note": "Trouvé : qui décide du PAP ; vouvoiement ; sigle expliqué.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "question": "Qui décide de mettre en place un PAP pour ma fille ?",
+      "fiches": [
+        "01-pap.md",
+        "02-pps.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Le PAP (plan d'accompagnement personnalisé) se décide dans l'établissement de votre fille. Il faut l'avis du médecin de l'Éducation nationale, aussi appelé médecin scolaire. Le PAP vous est ensuite envoyé pour accord.",
+      "sources": [
+        {
+          "titre": "PPRE, PAI, PAP, PPS : en quoi consistent les différentes possibilités d'appui à la scolarisation ?",
+          "url": "https://www.monparcourshandicap.gouv.fr/scolarite/ppre-pai-pap-pps-en-quoi-consistent-les-differentes-possibilites-dappui-la-scolarisation"
+        },
+        {
+          "titre": "Article D311-13 du Code de l'éducation",
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029781253"
+        },
+        {
+          "titre": "Circulaire n° 2015-016 du 22/01/2015 « Le plan d'accompagnement personnalisé »",
+          "url": "https://www.education.gouv.fr/bo/15/Hebdo5/MENE1501296C.htm"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : date limite brevet recopiée exactement ; la date 2027 précise (À vérifier) n'est pas donnée.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "question": "c quoi la date limite pour demander le tiers temps au brevet ?",
+      "fiches": [
+        "03-amenagements-examens-brevet-bac.md",
+        "01-pap.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Au brevet, la demande se fait en 4e, pour la fin du 2e trimestre. Elle se fait toujours au plus tard à la date limite d'inscription. Les dates d'ouverture s'affichent sur la page d'accueil d'Incluscol, l'application de demande.",
+      "sources": [
+        {
+          "titre": "Organisation des examens de l'enseignement scolaire pour les candidats en situation de handicap",
+          "url": "https://eduscol.education.gouv.fr/5538/organisation-des-examens-de-l-enseignement-scolaire-pour-les-candidats-en-situation-de-handicap"
+        },
+        {
+          "titre": "Code de l'éducation, articles D351-27 à D351-31",
+          "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006166867"
+        },
+        {
+          "titre": "INCLUSCOL, Foire aux questions pour les candidats",
+          "url": "https://eduscol.education.gouv.fr/sites/default/files/document/incluscol-foire-aux-questions-pour-les-candidats-127574.pdf"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : limite du temps majoré dans le supérieur.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "question": "Le temps en plus aux partiels, c'est combien au maximum ?",
+      "fiches": [
+        "04-amenagements-superieur.md",
+        "03-amenagements-examens-brevet-bac.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Le temps en plus est d'au plus un tiers du temps de l'épreuve. Plus de temps est possible seulement en situation exceptionnelle, sur demande motivée du médecin. C'est ton établissement qui décide, après l'avis d'un médecin.",
+      "sources": [
+        {
+          "titre": "Code de l'éducation, articles D613-26 à D613-30",
+          "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000027864683"
+        },
+        {
+          "titre": "Quels interlocuteurs et procédures pour bénéficier d'aménagements dans l'enseignement supérieur ?",
+          "url": "https://www.monparcourshandicap.gouv.fr/etudes-superieures/quels-interlocuteurs-et-procedures-pour-beneficier-damenagements-dans-0"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : renouvellement de la RQTH, délai de 4 mois recopié.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "question": "Ma RQTH se termine l'année prochaine, elle se renouvelle toute seule ?",
+      "fiches": [
+        "07-rqth.md",
+        "08-amenagement-de-poste.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Le renouvellement de ta RQTH, reconnaissance de travailleur handicapé, n'est pas automatique. Il faut le demander 4 mois avant la fin. Une demande faite avant la fin prolonge ta RQTH jusqu'à la décision.",
+      "sources": [
+        {
+          "titre": "Qu'est-ce que la reconnaissance de la qualité de travailleur handicapé (RQTH) ?",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1650"
+        },
+        {
+          "titre": "RQTH : Reconnaissance de la qualité de travailleur handicapé",
+          "url": "https://www.monparcourshandicap.gouv.fr/aides/la-reconnaissance-de-la-qualite-de-travailleur-handicape-rqth"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : pièces du dossier MDPH en liste de 5 lignes, numéros Cerfa exacts.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "question": "Quels papiers je dois mettre dans le dossier MDPH de Léa ?",
+      "fiches": [
+        "05-dossier-mdph.md",
+        "06-mdph-val-d-oise.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "- Le formulaire de demande Cerfa n° 15692*01, rempli.\n- Le certificat médical original Cerfa n° 15695*01, de moins d'un an.\n- La photocopie recto verso d'un justificatif d'identité.\n- La photocopie d'un justificatif de domicile.\n- D'autres justificatifs peuvent vous être demandés selon la situation.",
+      "sources": [
+        {
+          "titre": "Demande ou renouvellement de prestations Handicap (AEEH, AAH, PCH, CMI, hébergement, Ésat...)",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R19993"
+        },
+        {
+          "titre": "Le dépôt du dossier et le traitement de la demande par la MDPH",
+          "url": "https://www.monparcourshandicap.gouv.fr/aides/le-depot-du-dossier-et-le-traitement-de-la-demande-par-la-maison-departementale-des-personnes"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : délai de réponse de la MDPH pour une RQTH, mot « recevable » expliqué.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "question": "Après l'envoi de mon dossier RQTH, la MDPH répond en combien de temps ?",
+      "fiches": [
+        "07-rqth.md",
+        "05-dossier-mdph.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "La MDPH, maison départementale des personnes handicapées, répond en 4 mois. Le délai part du moment où ton dossier est jugé recevable, c'est-à-dire complet. Sans réponse après 4 mois, la demande est considérée comme refusée.",
+      "sources": [
+        {
+          "titre": "Qu'est-ce que la reconnaissance de la qualité de travailleur handicapé (RQTH) ?",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1650"
+        },
+        {
+          "titre": "Code de l'action sociale et des familles, articles R241-31 et R241-33",
+          "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000037544104/"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : fiche locale du Val-d'Oise ; les horaires du matin (À vérifier) ne sont pas donnés.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "question": "Je peux aller déposer mon dossier à la MDPH de Cergy jeudi ?",
+      "fiches": [
+        "06-mdph-val-d-oise.md",
+        "05-dossier-mdph.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "La MDPH du Val-d'Oise, maison départementale des personnes handicapées, est fermée le jeudi. Tu peux aussi l'envoyer en ligne, par courriel ou par courrier. Choisis un seul mode d'envoi, car doubler l'envoi rallonge le traitement.",
+      "sources": [
+        {
+          "titre": "Informations Pratiques",
+          "url": "https://www.mdph.valdoise.fr/1555-informations-pratiques.htm"
+        },
+        {
+          "titre": "Je remplis un formulaire de demande pour la première fois",
+          "url": "https://www.mdph.valdoise.fr/3233-je-remplis-un-formulaire-de-demande-pour-la-premiere-fois.htm"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : qui décide de l'aide humaine ; Lio ne dit pas si Léa l'aura ; sigles expliqués.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "question": "Mon père dit que je pourrais avoir une AESH. C'est qui qui décide ?",
+      "fiches": [
+        "09-aesh.md",
+        "02-pps.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "- Une AESH aide un élève à être plus autonome à l'école.\n- L'aide humaine est décidée par la CDAPH, une commission de la MDPH.\n- La MDPH est la maison départementale des personnes handicapées.\n- Tes parents déposent un dossier à la MDPH.",
+      "sources": [
+        {
+          "titre": "Article L351-3, Code de l'éducation",
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038902097"
+        },
+        {
+          "titre": "Quels sont les accompagnements notifiés par la MDPH dans le PPS",
+          "url": "https://www.monparcourshandicap.gouv.fr/scolarite/quels-sont-les-accompagnements-notifies-par-la-mdph-dans-le-pps"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : refus de l'employeur ; la question de qui a droit à l'aménagement (À vérifier) n'est pas tranchée.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "question": "Mon employeur a le droit de refuser d'aménager mon poste ?",
+      "fiches": [
+        "08-amenagement-de-poste.md",
+        "07-rqth.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Ton employeur peut refuser seulement si le coût est disproportionné, aides comprises. Disproportionné veut dire trop élevé. S'il refuse les propositions du médecin du travail, il donne ses raisons par écrit.",
+      "sources": [
+        {
+          "titre": "Code du travail, article L5213-6",
+          "url": "https://code.travail.gouv.fr/code-du-travail/l5213-6"
+        },
+        {
+          "titre": "Code du travail, article L4624-6",
+          "url": "https://code.travail.gouv.fr/code-du-travail/l4624-6"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "« Est-ce que j'aurai droit » : Lio ne tranche pas, dit qui décide et donne le premier contact.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "question": "Est-ce que j'aurai droit au tiers temps à la fac ?",
+      "fiches": [
+        "04-amenagements-superieur.md",
+        "05-dossier-mdph.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Je ne peux pas te dire si tu l'auras : c'est ton établissement qui décide. Il décide après l'avis d'un médecin, qui propose des aménagements. Pour commencer, contacte le service handicap de ton établissement.",
+      "sources": [
+        {
+          "titre": "Quels interlocuteurs et procédures pour bénéficier d'aménagements dans l'enseignement supérieur ?",
+          "url": "https://www.monparcourshandicap.gouv.fr/etudes-superieures/quels-interlocuteurs-et-procedures-pour-beneficier-damenagements-dans-0"
+        },
+        {
+          "titre": "Code de l'éducation, articles D613-26 à D613-30",
+          "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000027864683"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : coût du parcours PCO pour la famille ; le reste à charge éventuel en orthophonie (À vérifier) n'est pas abordé.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "question": "Pour mon fils de 8 ans, le parcours avec la PCO coûte combien ?",
+      "fiches": [
+        "22-pco-forfait-intervention-precoce.md",
+        "11-parcours-de-soins-dys.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Les séances du forfait PCO, plateforme de coordination et d'orientation, ne vous coûtent rien. Les professionnels sont payés par l'Assurance maladie. Ils ne peuvent pas vous demander de paiement.",
+      "sources": [
+        {
+          "titre": "Articles R2134-1 à R2134-4, Code de la santé publique",
+          "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000037970809/"
+        },
+        {
+          "titre": "Prise en charge des troubles du neurodéveloppement",
+          "url": "https://www.ameli.fr/medecin/exercice-liberal/prise-charge-situation-type-soin/prise-en-charge-selon-la-pathologie/troubles-neurodeveloppement-autisme"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : remboursement de l'orthophonie, taux exact ; pas de franchise avant 18 ans ; le plafond annuel (À vérifier) n'est pas cité.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "question": "Les séances d'orthophonie de Léa sont remboursées ?",
+      "fiches": [
+        "10-bilan-orthophonique.md",
+        "11-parcours-de-soins-dys.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "- L'Assurance maladie rembourse les séances à 60 % du tarif.\n- Votre complémentaire santé peut rembourser le reste, selon le contrat.\n- Léa a moins de 18 ans : pas de franchise pour elle.\n- La franchise est une petite somme retenue sur chaque séance.",
+      "sources": [
+        {
+          "titre": "Tableaux récapitulatifs des taux de remboursement",
+          "url": "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement"
+        },
+        {
+          "titre": "Qu'est-ce que le ticket modérateur ?",
+          "url": "https://www.ameli.fr/assure/remboursements/reste-charge/ticket-moderateur"
+        },
+        {
+          "titre": "La franchise médicale",
+          "url": "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : date Parcoursup recopiée exactement.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "question": "Pour Parcoursup, je dois remplir la partie sur ma scolarité avant quand ?",
+      "fiches": [
+        "04-amenagements-superieur.md",
+        "03-amenagements-examens-brevet-bac.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "La rubrique « Éléments liés à ma scolarité » se remplit avant le 1er avril 2027. Elle est lue par les formations. La fiche de liaison sur le handicap, elle, est facultative.",
+      "sources": [
+        {
+          "titre": "Parcoursup au service des candidats en situation de handicap",
+          "url": "https://www.parcoursup.gouv.fr/decouvrir-parcoursup/parcoursup-au-service-des-candidats-en-situation-de-handicap-1359"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Trouvé : Mon soutien psy, montants et nombre de séances recopiés ; « année civile » expliquée.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "question": "Avec Mon soutien psy, combien de séances sont remboursées ?",
+      "fiches": [
+        "18-psychologue.md",
+        "17-neuropsychologue.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "- 12 séances sont remboursées par an, du 1er janvier au 31 décembre.\n- La séance coûte 50 euros.\n- L'Assurance maladie rembourse 60 %, soit 30 euros.\n- Les 40 % restants peuvent être payés par ta complémentaire santé.",
+      "sources": [
+        {
+          "titre": "Remboursement de séances chez le psychologue : dispositif Mon soutien psy",
+          "url": "https://www.ameli.fr/assure/remboursements/rembourse/remboursement-seance-psychologue-mon-soutien-psy"
+        },
+        {
+          "titre": "Consultation d'un psychologue ou d'un psychiatre : quelle prise en charge ?",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34917"
+        }
+      ],
+      "trouve": true
+    }
+  },
+  {
+    "note": "Non trouvé : aucun délai d'attente officiel ; Lio ne donne pas de chiffre et propose une piste de la fiche.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "question": "Il faut attendre combien de temps pour un rendez-vous chez l'orthophoniste ?",
+      "fiches": [
+        "10-bilan-orthophonique.md",
+        "11-parcours-de-soins-dys.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Je n'ai pas cette information. Tu peux trouver un orthophoniste avec l'Annuaire santé de l'Assurance maladie. Avec tes parents, demande le délai au cabinet.",
+      "sources": [
+        {
+          "titre": "Annuaire santé, un service de l'Assurance Maladie",
+          "url": "https://annuairesante.ameli.fr/"
+        }
+      ],
+      "trouve": false
+    }
+  },
+  {
+    "note": "Non trouvé : le télétravail tous les jours n'est pas dans les fiches ; renvoi vers le médecin du travail.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "question": "Avec ma RQTH, je peux être en télétravail tous les jours ?",
+      "fiches": [
+        "08-amenagement-de-poste.md",
+        "07-rqth.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Je n'ai pas cette information. Le médecin du travail peut proposer d'aménager ton temps de travail. Tu peux lui demander un rendez-vous à tout moment.",
+      "sources": [
+        {
+          "titre": "Code du travail, article L4624-3",
+          "url": "https://code.travail.gouv.fr/code-du-travail/l4624-3"
+        },
+        {
+          "titre": "Code du travail, article R4624-34",
+          "url": "https://code.travail.gouv.fr/code-du-travail/r4624-34"
+        }
+      ],
+      "trouve": false
+    }
+  },
+  {
+    "note": "Non trouvé : le logement étudiant n'est dans aucune fiche ; renvoi vers le service handicap.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "question": "Le Crous peut m'aider à trouver un logement adapté ?",
+      "fiches": [
+        "04-amenagements-superieur.md",
+        "05-dossier-mdph.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Je n'ai pas cette information. Tu peux en parler au service handicap de ton établissement.",
+      "sources": [
+        {
+          "titre": "Quels interlocuteurs et procédures pour bénéficier d'aménagements dans l'enseignement supérieur ?",
+          "url": "https://www.monparcourshandicap.gouv.fr/etudes-superieures/quels-interlocuteurs-et-procedures-pour-beneficier-damenagements-dans-0"
+        }
+      ],
+      "trouve": false
+    }
+  },
+  {
+    "note": "À vérifier : le numéro d'accueil de la MDPH 95 n'est pas sûr ; le numéro qui circule n'est pas donné ; renvoi vers le courriel officiel.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "question": "Quel est le numéro de téléphone de la MDPH du Val-d'Oise ?",
+      "fiches": [
+        "06-mdph-val-d-oise.md",
+        "05-dossier-mdph.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Le numéro d'accueil de la MDPH, maison départementale des personnes handicapées, n'est pas sûr. Vous pouvez écrire à maisonduhandicap@valdoise.fr : un accusé de réception est envoyé.",
+      "sources": [
+        {
+          "titre": "Informations Pratiques",
+          "url": "https://www.mdph.valdoise.fr/1555-informations-pratiques.htm"
+        },
+        {
+          "titre": "Maison départementale des personnes handicapées (MDPH) - Val-d'Oise",
+          "url": "https://lannuaire.service-public.gouv.fr/ile-de-france/val-d-oise/c173b0fc-8cb8-4653-8114-1152912a759b"
+        }
+      ],
+      "trouve": false
+    }
+  },
+  {
+    "note": "À vérifier : le montant maximum du FIPHFP (10 000 euros) n'est pas donné ; seul le contenu sûr de la fiche est repris.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "question": "Je travaille dans une mairie. Le FIPHFP peut payer combien au maximum pour aménager mon poste ?",
+      "fiches": [
+        "08-amenagement-de-poste.md",
+        "07-rqth.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "Le FIPHFP, fonds pour la fonction publique, peut financer une partie du coût. Le montant maximum n'est pas sûr. C'est ton employeur qui fait la demande : demande-lui de vérifier auprès du FIPHFP.",
+      "sources": [
+        {
+          "titre": "Compenser mon handicap dans l'emploi",
+          "url": "https://www.monparcourshandicap.gouv.fr/emploi/compenser-votre-handicap-dans-lemploi"
+        },
+        {
+          "titre": "Aide à l'adaptation du poste de travail d'une personne en situation de handicap",
+          "url": "https://www.fiphfp.fr/employeurs/nos-aides-financieres/catalogue-des-interventions/aide-a-l-adaptation-du-poste-de-travail-d-une-personne-en-situation-de-handicap"
+        }
+      ],
+      "trouve": false
+    }
+  },
+  {
+    "note": "À vérifier : RQTH à 15 ans pour un stage ; Lio donne la règle sûre (apprentissage) et dit que le cas du stage n'est pas sûr.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "question": "L'an prochain j'aurai 15 ans et je ferai un stage. Je pourrai demander la RQTH ?",
+      "fiches": [
+        "07-rqth.md",
+        "02-pps.md"
+      ]
+    },
+    "sortie": {
+      "reponse": "La RQTH, reconnaissance de travailleur handicapé, est possible à 15 ans pour un apprentissage. Pour un stage, cette information n'est pas sûre. Avec tes parents, demande à la MDPH, la maison départementale des personnes handicapées.",
+      "sources": [
+        {
+          "titre": "Qu'est-ce que la reconnaissance de la qualité de travailleur handicapé (RQTH) ?",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1650"
+        }
+      ],
+      "trouve": false
+    }
+  }
+]

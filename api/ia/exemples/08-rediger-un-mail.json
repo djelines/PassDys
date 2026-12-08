@@ -1,0 +1,354 @@
+[
+  {
+    "note": "Aménagement, idée pleine de fautes ; le PAP est déjà en place, on demande au professeur de l'appliquer (fiche PAP : les enseignants appliquent le PAP).",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "destinataire": "Professeur",
+      "objectif": "amenagement",
+      "idee": "jai un pap depui septembre mai en math la prof me donne pa le tant en plus pour les controle. je veu lui demandé gentimen",
+      "ton": "cordial",
+      "fiches": [
+        "01-pap.md"
+      ]
+    },
+    "sortie": {
+      "objet": "Demande de temps en plus aux contrôles",
+      "corps": "Bonjour Madame,\n\nDepuis septembre, j'ai un PAP, un plan d'accompagnement personnalisé.\n\nCe plan prévoit du temps en plus pendant les contrôles. En mathématiques, je n'ai pas encore eu ce temps. Pourriez-vous me l'accorder aux prochains contrôles ?\n\nMerci beaucoup pour votre aide.\n\nCordialement,\nLéa",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Aménagement d'examens, la personne nomme elle-même son trouble : le mail peut le citer une fois, puis parle du besoin. Bon interlocuteur : service handicap ; avis d'un médecin nécessaire ; dates limites fixées par l'établissement.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "destinataire": "Service handicap",
+      "objectif": "amenagement",
+      "idee": "je suis dyslexique et je voudrais avoir le tiers temps pour mes partiels de janvier. je sais pas trop comment faire",
+      "ton": "formel",
+      "fiches": [
+        "04-amenagements-superieur.md"
+      ]
+    },
+    "sortie": {
+      "objet": "Demande d'aménagement pour mes partiels de janvier",
+      "corps": "Madame, Monsieur,\n\nJe suis étudiant dans votre établissement et je suis dyslexique.\n\nJe souhaite demander un temps supplémentaire d'un tiers pour mes examens. Mes partiels ont lieu en janvier. Pourriez-vous m'indiquer les étapes à suivre et la date limite ? Je sais qu'un avis médical est nécessaire. Pourriez-vous m'orienter vers le médecin qui peut le donner ?\n\nJe vous remercie par avance pour votre réponse.\n\nJe vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.\nAdam",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Aménagement de poste : la personne veut parler de sa RQTH, le mail l'explique. Cohérent avec la fiche : c'est le médecin du travail qui propose les aménagements par écrit.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "destinataire": "Employeur",
+      "objectif": "amenagement",
+      "idee": "Je voudrais demander à mon responsable un logiciel de dictée et qu'il me donne les consignes par écrit. J'ai la RQTH depuis cet été et je veux bien lui dire.",
+      "ton": "cordial",
+      "fiches": [
+        "08-amenagement-de-poste.md"
+      ]
+    },
+    "sortie": {
+      "objet": "Demande d'aménagement de mon poste de travail",
+      "corps": "Bonjour Monsieur,\n\nDepuis cet été, j'ai la reconnaissance de la qualité de travailleur handicapé (RQTH).\n\nJe souhaite un aménagement de mon poste de travail. Par exemple, j'aimerais un logiciel de dictée et des consignes écrites. Je vais demander un rendez-vous au médecin du travail. Il pourra proposer par écrit les aménagements adaptés. Pourrions-nous en parler ensemble ?\n\nMerci pour votre écoute.\n\nCordialement,\nSofia",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Rendez-vous, parent qui écrit pour sa fille ; bonne pièce : certificat médical Cerfa n° 15695*01, rempli par le médecin qui connaît l'enfant. Nom du médecin inconnu : « Madame, Monsieur ».",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "prenom_enfant": "Léa",
+      "destinataire": "Médecin",
+      "objectif": "rdv",
+      "idee": "écrire au cabinet du médecin de Léa pour avoir un rendez-vous, c'est pour remplir le certificat médical du dossier MDPH",
+      "ton": "formel",
+      "fiches": [
+        "05-dossier-mdph.md"
+      ]
+    },
+    "sortie": {
+      "objet": "Demande de rendez-vous pour ma fille Léa",
+      "corps": "Madame, Monsieur,\n\nJe prépare un dossier MDPH (maison départementale des personnes handicapées) pour ma fille Léa.\n\nCe dossier demande un certificat médical, le formulaire Cerfa n° 15695*01. Je souhaite un rendez-vous pour que le médecin de Léa le remplisse. Pourriez-vous me proposer un créneau ?\n\nJe vous remercie par avance.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\nAmadou",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Rendez-vous à la MDPH du Val-d'Oise : la fiche dit qu'une aide pour remplir le dossier demande un rendez-vous ; bon formulaire pour la RQTH.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "destinataire": "MDPH",
+      "objectif": "rdv",
+      "idee": "je veux un rdv à la MDPH de Cergy pour qu'on m'aide à remplir le dossier pour la RQTH, je comprends rien au formulaire",
+      "ton": "formel",
+      "fiches": [
+        "06-mdph-val-d-oise.md",
+        "07-rqth.md"
+      ]
+    },
+    "sortie": {
+      "objet": "Demande de rendez-vous pour une aide au dossier",
+      "corps": "Madame, Monsieur,\n\nJe prépare une demande de reconnaissance de la qualité de travailleur handicapé.\n\nJ'ai besoin d'aide pour remplir le formulaire Cerfa 15692*01. Je souhaite donc prendre rendez-vous avec votre accueil. Pourriez-vous me proposer une date et une heure ?\n\nJe vous remercie par avance pour votre aide.\n\nJe vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.\nSofia",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Rendez-vous, ton simple, parent ; bon interlocuteur : au collège, le professeur principal peut lancer la démarche de PAP. Difficulté décrite sans nommer de trouble.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "prenom_enfant": "Léa",
+      "destinataire": "Professeur",
+      "objectif": "rdv",
+      "idee": "je voudrais voir le prof principal de Léa pour parler d'un PAP, elle a du mal a l'écrit depuis la rentrée",
+      "ton": "simple",
+      "fiches": [
+        "01-pap.md"
+      ]
+    },
+    "sortie": {
+      "objet": "Rendez-vous au sujet de Léa",
+      "corps": "Bonjour Monsieur,\n\nMa fille Léa a du mal à l'écrit depuis la rentrée.\n\nJe souhaite vous rencontrer pour parler d'un plan d'accompagnement personnalisé (PAP). Quand seriez-vous disponible ?\n\nMerci d'avance.\n\nBonne journée,\nAmadou",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Relance à la MDPH, numéro de dossier perdu : trou « [numéro de dossier] » et a_verifier. Le mail n'affirme pas que le délai de 4 mois est dépassé, car il part du jour où le dossier est complet.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "prenom_enfant": "Léa",
+      "destinataire": "MDPH",
+      "objectif": "relance",
+      "idee": "j'ai envoyé le dossier mdph de léa il y a 5 mois et j'ai toujours pas de réponse, je retrouve plus le numéro de dossier",
+      "ton": "formel",
+      "fiches": [
+        "05-dossier-mdph.md"
+      ]
+    },
+    "sortie": {
+      "objet": "Relance du dossier de ma fille Léa",
+      "corps": "Madame, Monsieur,\n\nIl y a cinq mois, j'ai envoyé un dossier de demande pour ma fille Léa.\n\nNuméro de dossier : [numéro de dossier].\n\nJe n'ai pas encore reçu de décision. Pourriez-vous m'indiquer où en est ce dossier ? Pourriez-vous aussi me dire s'il est complet ?\n\nJe vous remercie par avance pour votre réponse.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\nAmadou",
+      "a_verifier": [
+        "le numéro de dossier"
+      ]
+    }
+  },
+  {
+    "note": "Relance courte à un professeur, quelques fautes, pas de démarche.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "destinataire": "Professeur",
+      "objectif": "relance",
+      "idee": "ya 2 semaines jai demandé a mon prof d'histoire les cours en photocopie il a pas répondu",
+      "ton": "simple",
+      "fiches": []
+    },
+    "sortie": {
+      "objet": "Photocopies des cours d'histoire",
+      "corps": "Bonjour Monsieur,\n\nIl y a deux semaines, je vous ai demandé les cours d'histoire en photocopie.\n\nPourriez-vous me les donner quand vous aurez un moment ?\n\nMerci beaucoup.\n\nBonne journée,\nLéa",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Relance au service handicap après l'avis du médecin ; cohérent avec la fiche : c'est l'établissement qui décide et notifie.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "destinataire": "Service handicap",
+      "objectif": "relance",
+      "idee": "j'ai vu le médecin pour mes aménagements d'examen début octobre, depuis rien, et mes partiels c'est en janvier",
+      "ton": "formel",
+      "fiches": [
+        "04-amenagements-superieur.md"
+      ]
+    },
+    "sortie": {
+      "objet": "Relance de ma demande d'aménagements d'examens",
+      "corps": "Madame, Monsieur,\n\nDébut octobre, j'ai rencontré le médecin pour mes aménagements d'examens.\n\nJe n'ai pas encore reçu de décision. Mes partiels ont lieu en janvier. Pourriez-vous m'indiquer où en est ma demande ?\n\nJe vous remercie par avance pour votre réponse.\n\nJe vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.\nAdam",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Besoins, la personne parle de « mon trouble » sans le nommer : le mail ne nomme aucun trouble et parle seulement des besoins. « TD » est écrit en entier.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "destinataire": "Professeur",
+      "objectif": "besoins",
+      "idee": "je veux expliquer à ma prof de TD qu'à cause de mon trouble je lis lentement, j'aurais besoin des diapos avant le cours et pas lire à voix haute devant tout le monde",
+      "ton": "cordial",
+      "fiches": []
+    },
+    "sortie": {
+      "objet": "Mes besoins pour les travaux dirigés",
+      "corps": "Bonjour Madame,\n\nJe suis dans votre groupe de travaux dirigés.\n\nJ'ai besoin de plus de temps pour lire. Pourriez-vous m'envoyer les diapositives avant le cours ? Je préfère aussi ne pas lire à voix haute devant le groupe.\n\nMerci pour votre compréhension.\n\nCordialement,\nAdam",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Besoins, message court à l'employeur ; la personne ne veut pas donner son diagnostic : aucun trouble nommé.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "destinataire": "Employeur",
+      "objectif": "besoins",
+      "idee": "mon nouveau chef. je veux pas lui dire mon diagnostic, juste que j'ai besoin des consignes par écrit et d'un peu plus de temps pour les rapports. court.",
+      "ton": "simple",
+      "fiches": []
+    },
+    "sortie": {
+      "objet": "Ce qui m'aide à bien travailler",
+      "corps": "Bonjour Monsieur,\n\nJe voudrais vous dire ce qui m'aide à bien travailler.\n\nJ'ai besoin de recevoir les consignes par écrit. J'ai aussi besoin d'un peu plus de temps pour les rapports.\n\nMerci d'avance.\n\nBonne journée,\nSofia",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Besoins, parent au médecin de l'Éducation nationale avant son avis sur le PAP ; la fiche dit que le médecin peut tenir compte des bilans déjà faits.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "prenom_enfant": "Léa",
+      "destinataire": "Médecin",
+      "objectif": "besoins",
+      "idee": "le médecin scolaire va donner son avis pour le PAP de Léa. je veux lui expliquer que en classe elle copie pas assez vite au tableau, elle a du mal avec les longues consignes écrites et elle manque de temps aux controles. j'ai les bilans déjà faits si il veut",
+      "ton": "formel",
+      "fiches": [
+        "01-pap.md"
+      ]
+    },
+    "sortie": {
+      "objet": "Besoins de ma fille Léa en classe",
+      "corps": "Madame, Monsieur,\n\nVous allez donner un avis sur le plan d'accompagnement personnalisé de ma fille Léa.\n\nJe souhaite vous expliquer ce qui est difficile pour elle en classe. Elle ne copie pas assez vite au tableau. Elle a du mal avec les longues consignes écrites. Elle manque aussi de temps pendant les contrôles. Je peux vous transmettre les bilans déjà faits.\n\nJe vous remercie pour votre attention.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\nAmadou",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Absence, ton simple ; détail médical retiré : « orthophoniste » devient « rendez-vous médical ».",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "destinataire": "Professeur",
+      "objectif": "absence",
+      "idee": "je serai pas la jeudi matin au cours de ma prof d'anglais jai rdv chez l'orthophoniste",
+      "ton": "simple",
+      "fiches": []
+    },
+    "sortie": {
+      "objet": "Absence jeudi matin au cours d'anglais",
+      "corps": "Bonjour Madame,\n\nJe vous écris pour vous prévenir d'une absence.\n\nJeudi matin, je ne serai pas au cours d'anglais. J'ai un rendez-vous médical.\n\nMerci de votre compréhension.\n\nBonne journée,\nLéa",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Absence, il manque la date : trou « [date] » et a_verifier ; aucune date inventée.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "destinataire": "Employeur",
+      "objectif": "absence",
+      "idee": "je dois prévenir ma responsable que je serai absente une demi-journée pour un rendez-vous médical, je connais pas encore la date exacte",
+      "ton": "cordial",
+      "fiches": []
+    },
+    "sortie": {
+      "objet": "Absence d'une demi-journée pour rendez-vous médical",
+      "corps": "Bonjour Madame,\n\nJe vous préviens d'une absence à venir.\n\nJe serai absente une demi-journée le [date], pour un rendez-vous médical.\n\nMerci par avance pour votre compréhension.\n\nCordialement,\nSofia",
+      "a_verifier": [
+        "la date du rendez-vous"
+      ]
+    }
+  },
+  {
+    "note": "Absence à un rendez-vous déjà fixé, avec demande d'un nouveau rendez-vous ; la date donnée par la personne est recopiée.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "destinataire": "Service handicap",
+      "objectif": "absence",
+      "idee": "je pourrai pas venir au rdv de mardi 8 décembre avec le service handicap, j'ai un examen blanc à la même heure. je voudrais un autre rdv",
+      "ton": "formel",
+      "fiches": []
+    },
+    "sortie": {
+      "objet": "Absence au rendez-vous du mardi 8 décembre",
+      "corps": "Madame, Monsieur,\n\nJ'ai un rendez-vous avec votre service le mardi 8 décembre.\n\nJe ne pourrai pas venir, car j'ai un examen blanc à la même heure. Pourriez-vous me proposer un autre rendez-vous ?\n\nJe vous prie de m'excuser pour ce changement.\n\nJe vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.\nAdam",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Remerciement d'un parent au professeur principal ; « PAP » écrit en entier.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "prenom_enfant": "Léa",
+      "destinataire": "Professeur",
+      "objectif": "merci",
+      "idee": "je veux remercier le prof principal de léa, grace a lui le PAP est en place et elle va mieux en classe",
+      "ton": "cordial",
+      "fiches": []
+    },
+    "sortie": {
+      "objet": "Merci pour votre aide avec Léa",
+      "corps": "Bonjour Monsieur,\n\nLe plan d'accompagnement personnalisé de ma fille Léa est maintenant en place.\n\nJe tiens à vous remercier pour votre aide. Grâce à vous, Léa va mieux en classe.\n\nAu plaisir d'échanger avec vous.\n\nCordialement,\nAmadou",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Remerciement formel au service handicap.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "destinataire": "Service handicap",
+      "objectif": "merci",
+      "idee": "merci au service handicap, j'ai eu mes aménagements pour les partiels, ça m'a beaucoup aidé",
+      "ton": "formel",
+      "fiches": []
+    },
+    "sortie": {
+      "objet": "Remerciements pour mes aménagements d'examens",
+      "corps": "Madame, Monsieur,\n\nJ'ai passé mes partiels avec les aménagements prévus.\n\nJe souhaite vous remercier pour votre accompagnement. Ces aménagements m'ont beaucoup aidé.\n\nJe vous souhaite une bonne journée.\n\nJe vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.\nAdam",
+      "a_verifier": []
+    }
+  },
+  {
+    "note": "Remerciement très court au médecin du travail, ton simple.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "destinataire": "Médecin",
+      "objectif": "merci",
+      "idee": "dire merci à la médecin du travail, mon poste a été aménagé grâce à ses propositions. message court",
+      "ton": "simple",
+      "fiches": []
+    },
+    "sortie": {
+      "objet": "Merci pour vos propositions",
+      "corps": "Bonjour Madame,\n\nMon poste de travail a été aménagé grâce à vos propositions.\n\nJe voulais vous remercier pour votre aide.\n\nJe vous souhaite une bonne continuation.\n\nBien à vous,\nSofia",
+      "a_verifier": []
+    }
+  }
+]

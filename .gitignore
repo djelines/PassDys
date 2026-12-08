@@ -1,0 +1,28 @@
+# Dépendances
+node_modules
+
+# Fichiers générés
+dist
+web/build
+.svelte-kit
+*.tsbuildinfo
+coverage
+vite.config.ts.timestamp-*
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Fichiers de travail locaux
+CLAUDE.md
+CONTEXTE.md
+.claude
+
+# Éditeur et système
+.vscode
+.idea
+.DS_Store

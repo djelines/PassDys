@@ -1,0 +1,77 @@
+[
+  {
+    "note": "devoirs ; écriture phonétique typique de la dysorthographie",
+    "entree": { "profil": "enfant", "etape": "Collège", "prenom": "Léa", "message": "jai un devoire de mat que je conpren pa" },
+    "sortie": { "compris": "J'ai un devoir de maths que je ne comprends pas.", "reponse": "On lit la consigne ensemble, une étape à la fois.", "outil": "devoirs" }
+  },
+  {
+    "note": "mails ; message dicté sans ponctuation ; piège : le tiers temps est cité, mais la demande est d'écrire au professeur",
+    "entree": { "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "message": "il faut que j'écrive à mon prof de droit pour lui dire que j'ai pas eu mon tiers temps au partiel" },
+    "sortie": { "compris": "Je dois écrire à mon professeur de droit. Je n'ai pas eu mon tiers temps au partiel.", "reponse": "On écrit ce mail ensemble, phrase par phrase.", "outil": "mails" }
+  },
+  {
+    "note": "lire ; fautes nombreuses",
+    "entree": { "profil": "adulte", "etape": "Salarié", "prenom": "Sofia", "message": "jai resu une letre de la mutuel je conpren rien" },
+    "sortie": { "compris": "J'ai reçu une lettre de la mutuelle. Je n'y comprends rien.", "reponse": "Prends la lettre en photo, je t'aide à la lire.", "outil": "lire" }
+  },
+  {
+    "note": "calculer ; message dicté sans ponctuation ; Lio ne donne pas le résultat ici",
+    "entree": { "profil": "adulte", "etape": "Salarié", "prenom": "Sofia", "message": "le train coûte 42 euros et on me rembourse la moitié ça me fait combien" },
+    "sortie": { "compris": "Le train coûte 42 euros et on m'en rembourse la moitié. Combien ça me coûte ?", "reponse": "On fait le calcul ensemble, étape par étape.", "outil": "calculer" }
+  },
+  {
+    "note": "organiser ; fautes",
+    "entree": { "profil": "enfant", "etape": "Collège", "prenom": "Léa", "message": "demain jai piscine et joubli tout le tan mon sac" },
+    "sortie": { "compris": "Demain j'ai piscine et j'oublie tout le temps mon sac.", "reponse": "On prépare la liste de ton sac ensemble.", "outil": "organiser" }
+  },
+  {
+    "note": "reformuler : dire une idée clairement avant de parler, pas écrire",
+    "entree": { "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "message": "je veux dire a ma coloc que le bruit le soir me derange mais je sais pas comment le dire" },
+    "sortie": { "compris": "Je veux dire à ma colocataire que le bruit le soir me dérange. Je ne sais pas comment le dire.", "reponse": "On met ton idée en mots clairs avant que tu lui parles.", "outil": "reformuler" }
+  },
+  {
+    "note": "ecrire : corriger un texte ; fautes",
+    "entree": { "profil": "adulte", "etape": "Salarié", "prenom": "Sofia", "message": "tu peu corigé mon text pour le conte rendu de la reunion" },
+    "sortie": { "compris": "Tu peux corriger mon texte pour le compte rendu de la réunion ?", "reponse": "On corrige ton texte ensemble, sans changer tes idées.", "outil": "ecrire" }
+  },
+  {
+    "note": "entrainer ; message dicté sans ponctuation",
+    "entree": { "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "message": "j'ai un entretien pour un stage vendredi je stresse trop je voudrais m'entraîner avant" },
+    "sortie": { "compris": "J'ai un entretien pour un stage vendredi. Je stresse beaucoup, je voudrais m'entraîner avant.", "reponse": "On répète l'entretien ensemble, une question à la fois.", "outil": "entrainer" }
+  },
+  {
+    "note": "demarches ; parent : vouvoiement ; fautes ; l'abréviation PAP est expliquée",
+    "entree": { "profil": "parent", "etape": "Parent", "prenom": "Amadou", "message": "bonjour coment on fé pour demandé un PAP pour ma fille" },
+    "sortie": { "compris": "Bonjour, comment demander un PAP pour ma fille ?", "reponse": "Je vous explique la démarche du PAP, plan d'accompagnement personnalisé, étape par étape.", "outil": "demarches" }
+  },
+  {
+    "note": "coffre : retrouver un document ; fautes",
+    "entree": { "profil": "adulte", "etape": "Salarié", "prenom": "Sofia", "message": "ou jai mi mon atestation de securiter social" },
+    "sortie": { "compris": "Où j'ai mis mon attestation de sécurité sociale ?", "reponse": "On cherche ce document ensemble dans ton coffre.", "outil": "coffre" }
+  },
+  {
+    "note": "lieux : trouver un soignant près de chez soi ; Lio ne demande pas l'adresse",
+    "entree": { "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "message": "je cherche un ortofoniste pas loin de chez moi a cergy" },
+    "sortie": { "compris": "Je cherche un orthophoniste pas loin de chez moi, à Cergy.", "reponse": "On cherche ensemble un orthophoniste près de Cergy.", "outil": "lieux" }
+  },
+  {
+    "note": "demande floue : outil null et réponse imposée",
+    "entree": { "profil": "enfant", "etape": "Collège", "prenom": "Léa", "message": "jsp le truc la cé nul" },
+    "sortie": { "compris": "Je ne sais pas, le truc, là, c'est nul.", "reponse": "Je n'ai pas tout compris. Tu peux le dire autrement ?", "outil": null }
+  },
+  {
+    "note": "deux demandes dans un message dicté : Lio choisit la première (écrire au chef), pas le calcul",
+    "entree": { "profil": "adulte", "etape": "Salarié", "prenom": "Sofia", "message": "je dois écrire à mon chef pour demander un aménagement de poste et aussi calculer mes heures sup du mois" },
+    "sortie": { "compris": "Je dois écrire à mon chef pour demander un aménagement de poste. Je dois aussi calculer mes heures supplémentaires du mois.", "reponse": "On commence par le mail à ton chef, tes heures viendront après.", "outil": "mails" }
+  },
+  {
+    "note": "lire ; parent : vouvoiement ; message dicté sans ponctuation",
+    "entree": { "profil": "parent", "etape": "Parent", "prenom": "Amadou", "message": "le collège de ma fille m'a envoyé une convocation pour une équipe éducative je comprends pas ce que c'est" },
+    "sortie": { "compris": "Le collège de ma fille m'a envoyé une convocation à une équipe éducative. Je ne comprends pas ce que c'est.", "reponse": "Prenez la convocation en photo, je vous aide à la lire.", "outil": "lire" }
+  },
+  {
+    "note": "demarches ; fautes nombreuses ; « tiers temps » est dit avec des mots simples",
+    "entree": { "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "message": "cmt on fé pour avoir le tier tan a la fac" },
+    "sortie": { "compris": "Comment on fait pour avoir le tiers temps à la fac ?", "reponse": "Je t'explique comment demander du temps en plus aux examens à la fac.", "outil": "demarches" }
+  }
+]

@@ -1,0 +1,203 @@
+[
+  {
+    "note": "consigne de devoir (français) : on simplifie la question, aucun exemple de procédé n'est donné ; « relève » et « procédés » restent pour la mission 5",
+    "entree": {
+      "profil": "enfant", "etape": "Collège", "prenom": "Léa", "contexte": "consigne",
+      "texte": "Lisez attentivement l'extrait du roman page 45. Relevez, dans le deuxième paragraphe, trois procédés d'écriture qui traduisent la peur du personnage principal, puis expliquez en quelques lignes l'effet produit sur le lecteur. Vous rédigerez votre réponse au propre sur une copie double, pour le jeudi 21 janvier."
+    },
+    "sortie": {
+      "simple": [
+        "Lis attentivement l'extrait du roman, page 45.",
+        "Relève trois procédés d'écriture dans le deuxième paragraphe.",
+        "Ces procédés montrent la peur du personnage principal.",
+        "Explique en quelques lignes leur effet sur le lecteur.",
+        "Écris ta réponse au propre sur une copie double.",
+        "Fais ce travail pour le jeudi 21 janvier."
+      ],
+      "liste": true
+    }
+  },
+  {
+    "note": "consigne de devoir (maths) : aucune piste de calcul, aucune conversion des heures n'est donnée",
+    "entree": {
+      "profil": "enfant", "etape": "Collège", "prenom": "Léa", "contexte": "consigne",
+      "texte": "Exercice 4 : Un cycliste parcourt une distance de 45 km en 2 h 30 min. Calculer sa vitesse moyenne, exprimée en km/h. Justifier la réponse par un calcul détaillé."
+    },
+    "sortie": {
+      "simple": [
+        "C'est l'exercice 4.",
+        "Un cycliste parcourt 45 km en 2 h 30 min.",
+        "Calcule sa vitesse moyenne en km/h.",
+        "Justifie ta réponse par un calcul détaillé."
+      ],
+      "liste": true
+    }
+  },
+  {
+    "note": "consigne de devoir (histoire) : la forme passive « est qualifiée » devient active ; aucun argument n'est soufflé",
+    "entree": {
+      "profil": "enfant", "etape": "Collège", "prenom": "Léa", "contexte": "consigne",
+      "texte": "À l'aide du document 2 page 87 et de vos connaissances, rédigez un paragraphe argumenté d'une quinzaine de lignes expliquant pourquoi la Première Guerre mondiale est qualifiée de « guerre totale »."
+    },
+    "sortie": {
+      "simple": [
+        "Utilise le document 2, page 87.",
+        "Utilise aussi tes connaissances.",
+        "Rédige un paragraphe argumenté d'une quinzaine de lignes.",
+        "Explique pourquoi on qualifie la Première Guerre mondiale de « guerre totale »."
+      ],
+      "liste": true
+    }
+  },
+  {
+    "note": "consigne de devoir (université) : on ne décrit pas les phases du graphique ; date limite recopiée à l'identique",
+    "entree": {
+      "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "contexte": "consigne",
+      "texte": "Commentez le graphique ci-joint, qui représente l'évolution du taux de chômage en France entre 2010 et 2025. Votre commentaire, d'une longueur de deux pages maximum, devra mettre en évidence les grandes phases de cette évolution. Il sera déposé sur la plateforme Campus+ avant le vendredi 29 janvier 2027 à 18 h."
+    },
+    "sortie": {
+      "simple": [
+        "Commente le graphique joint.",
+        "Il montre l'évolution du taux de chômage en France.",
+        "La période va de 2010 à 2025.",
+        "Écris deux pages au maximum.",
+        "Montre les grandes phases de cette évolution.",
+        "Dépose ton commentaire sur la plateforme Campus+.",
+        "Fais-le avant le vendredi 29 janvier 2027 à 18 h."
+      ],
+      "liste": true
+    }
+  },
+  {
+    "note": "convocation d'examen ; étudiant ; toutes les infos restent (date, heures, temps majoré, lieu, pièces, retard)",
+    "entree": {
+      "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "contexte": "convocation",
+      "texte": "Université de Cergy-Saint-Christophe – Examens du 1er semestre\nConvocation\nM. Adam Morel, L2 Économie, est convoqué à l'épreuve écrite de microéconomie.\nDate : mercredi 13 janvier 2027, de 14 h à 17 h (temps majoré : fin de l'épreuve à 18 h).\nLieu : Amphithéâtre Curie, bâtiment B, campus des Chênes.\nLes candidats doivent se munir obligatoirement de leur carte d'étudiant et d'une pièce d'identité.\nTout retard supérieur à 30 minutes entraîne l'interdiction d'accès à la salle.\nLes téléphones portables doivent être éteints et rangés dans les sacs."
+    },
+    "sortie": {
+      "simple": [
+        "L'université te convoque à l'épreuve écrite de microéconomie.",
+        "Cette épreuve fait partie des examens du 1er semestre.",
+        "C'est le mercredi 13 janvier 2027, de 14 h à 17 h.",
+        "Avec ton temps majoré, l'épreuve finit à 18 h.",
+        "Le lieu est l'Amphithéâtre Curie, bâtiment B, campus des Chênes.",
+        "Après 30 minutes de retard, tu ne peux plus entrer.",
+        "Apporte ta carte d'étudiant.",
+        "Apporte aussi une pièce d'identité.",
+        "Éteins ton téléphone portable.",
+        "Range-le dans ton sac."
+      ],
+      "liste": true
+    }
+  },
+  {
+    "note": "convocation ; parent : vouvoiement ; « équipe éducative » reste tel quel pour la mission 5",
+    "entree": {
+      "profil": "parent", "etape": "Parent", "prenom": "Amadou", "contexte": "convocation",
+      "texte": "Collège Les Tilleuls\nMadame, Monsieur,\nNous vous invitons à participer à la réunion de l'équipe éducative concernant votre fille Léa, élève de 3e B, le mardi 19 janvier 2027 à 17 h 30, en salle de réunion du collège (bâtiment administratif, 1er étage).\nCette réunion a pour objet de faire le point sur la scolarité de Léa et d'envisager la mise en place d'un plan d'accompagnement personnalisé (PAP).\nNous vous remercions de bien vouloir apporter les bilans orthophoniques récents en votre possession et de confirmer votre présence auprès du secrétariat au 01 23 45 67 89 avant le vendredi 15 janvier 2027."
+    },
+    "sortie": {
+      "simple": [
+        "Le collège Les Tilleuls vous invite à une réunion.",
+        "C'est la réunion de l'équipe éducative de votre fille Léa.",
+        "Léa est en 3e B.",
+        "C'est le mardi 19 janvier 2027 à 17 h 30.",
+        "Le lieu est la salle de réunion du collège.",
+        "Elle se trouve au bâtiment administratif, 1er étage.",
+        "La réunion fait le point sur la scolarité de Léa.",
+        "Elle étudie aussi un plan d'accompagnement personnalisé (PAP) pour Léa.",
+        "Apportez les bilans orthophoniques récents que vous avez.",
+        "Appelez le secrétariat au 01 23 45 67 89.",
+        "Confirmez-lui votre présence avant le vendredi 15 janvier 2027."
+      ],
+      "liste": true
+    }
+  },
+  {
+    "note": "convocation à la médecine du travail ; salariée ; « Vous êtes convoquée » (passif) devient actif",
+    "entree": {
+      "profil": "adulte", "etape": "Salarié", "prenom": "Sofia", "contexte": "convocation",
+      "texte": "Service de santé au travail du Vexin\nMadame,\nVous êtes convoquée à une visite d'information et de prévention le jeudi 4 février 2027 à 9 h 10, au centre médical de Pontoise, 14 rue des Marronniers, 2e étage.\nMerci de vous munir de votre carte Vitale, de vos lunettes ou lentilles si vous en portez, et de la liste de vos traitements en cours.\nCette visite est obligatoire. Elle a lieu pendant le temps de travail.\nEn cas d'empêchement, prévenez votre service des ressources humaines au moins 48 heures à l'avance."
+    },
+    "sortie": {
+      "simple": [
+        "Le Service de santé au travail du Vexin te convoque.",
+        "C'est pour une visite d'information et de prévention.",
+        "Elle a lieu le jeudi 4 février 2027 à 9 h 10.",
+        "Va au centre médical de Pontoise.",
+        "L'adresse est 14 rue des Marronniers, 2e étage.",
+        "Cette visite est obligatoire.",
+        "Elle a lieu pendant ton temps de travail.",
+        "Apporte ta carte Vitale.",
+        "Apporte tes lunettes ou tes lentilles, si tu en portes.",
+        "Apporte la liste de tes traitements en cours.",
+        "Tu ne peux pas venir ?",
+        "Préviens ton service des ressources humaines.",
+        "Fais-le au moins 48 heures à l'avance."
+      ],
+      "liste": true
+    }
+  },
+  {
+    "note": "consigne de travail (procédure interne) ; trois passifs à transformer ; le délai d'un mois reste",
+    "entree": {
+      "profil": "adulte", "etape": "Salarié", "prenom": "Sofia", "contexte": "consigne",
+      "texte": "Ligne Claire Assurances – Procédure : demande de congés payés\nToute demande de congés doit être faite au moyen du formulaire disponible sur l'intranet de l'agence. Le formulaire, une fois complété, doit être validé par le responsable hiérarchique, puis transmis au service des ressources humaines au plus tard un mois avant la date de départ souhaitée. Les demandes incomplètes ou transmises hors délai ne seront pas traitées."
+    },
+    "sortie": {
+      "simple": [
+        "Prends le formulaire de congés payés sur l'intranet de l'agence.",
+        "Remplis-le.",
+        "Fais-le valider par ton responsable hiérarchique.",
+        "Envoie-le ensuite au service des ressources humaines.",
+        "Fais-le au plus tard un mois avant ton départ.",
+        "Le service ne traite pas les demandes incomplètes.",
+        "Il ne traite pas non plus les demandes en retard."
+      ],
+      "liste": true
+    }
+  },
+  {
+    "note": "courrier MDPH : décision de RQTH ; cohérent avec les fiches 05 et 07 (RAPO dans les 2 mois avec copie de la décision, renouvellement 4 mois avant la fin) ; sigles gardés pour la mission 5",
+    "entree": {
+      "profil": "adulte", "etape": "Salarié", "prenom": "Sofia", "contexte": "courrier",
+      "texte": "MDPH du Val-d'Oise – Notification de décision\nDossier n° 95-26-104582\nMadame,\nLors de sa séance du 18 mars 2027, la Commission des droits et de l'autonomie des personnes handicapées (CDAPH) a décidé de vous attribuer la reconnaissance de la qualité de travailleur handicapé (RQTH).\nCette décision est valable du 1er avril 2027 au 31 mars 2032.\nLe renouvellement n'est pas automatique : il vous appartiendra de déposer une nouvelle demande 4 mois avant la date de fin de vos droits.\nSi vous contestez cette décision, vous pouvez former un recours administratif préalable obligatoire (RAPO) auprès de la MDPH, dans un délai de 2 mois à compter de la réception de la présente notification. Joignez une copie de cette décision à votre recours."
+    },
+    "sortie": {
+      "simple": [
+        "Ce courrier vient de la MDPH du Val-d'Oise.",
+        "Ton numéro de dossier est le 95-26-104582.",
+        "La CDAPH a pris sa décision le 18 mars 2027.",
+        "Elle t'accorde la reconnaissance de la qualité de travailleur handicapé (RQTH).",
+        "Cette décision vaut du 1er avril 2027 au 31 mars 2032.",
+        "Le renouvellement n'est pas automatique.",
+        "Fais une nouvelle demande 4 mois avant la fin de tes droits.",
+        "Tu n'es pas d'accord avec cette décision ?",
+        "Fais un recours administratif préalable obligatoire (RAPO) auprès de la MDPH.",
+        "Fais-le dans les 2 mois après la réception de ce courrier.",
+        "Joins une copie de cette décision à ton recours."
+      ],
+      "liste": true
+    }
+  },
+  {
+    "note": "courrier d'information sans action à faire : liste à false ; cohérent avec la fiche 04 (aménagements valables pour toute la formation)",
+    "entree": {
+      "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "contexte": "courrier",
+      "texte": "Université de Cergy-Saint-Christophe – Bureau de la scolarité\nObjet : enregistrement de vos aménagements d'examens\nMonsieur,\nNous avons bien reçu votre plan d'accompagnement (PAEH) le 10 décembre 2026.\nVos aménagements sont désormais enregistrés : temps majoré d'un tiers et utilisation d'un ordinateur pour les épreuves écrites.\nIls s'appliqueront à tous vos examens, dès la session de janvier 2027, pour toute la durée de votre formation.\nAucune démarche supplémentaire n'est nécessaire de votre part."
+    },
+    "sortie": {
+      "simple": [
+        "La scolarité a reçu ton plan d'accompagnement (PAEH) le 10 décembre 2026.",
+        "Elle a enregistré tes aménagements d'examens.",
+        "Tu as un temps majoré d'un tiers pour les épreuves écrites.",
+        "Tu peux aussi utiliser un ordinateur pour ces épreuves.",
+        "Ces aménagements valent pour tous tes examens.",
+        "Ils commencent à la session de janvier 2027.",
+        "Ils valent pour toute la durée de ta formation.",
+        "Tu n'as rien d'autre à faire."
+      ],
+      "liste": false
+    }
+  }
+]

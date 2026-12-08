@@ -1,0 +1,589 @@
+[
+  {
+    "note": "Élève : « a » et « à », participe passé en « er » au lieu de « é ».",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "texte": "Hier j'ai manger a la cantine avec ma copine. Après on a jouer au foot dans la cour.",
+      "fautes": [
+        {
+          "position": 10,
+          "longueur": 6,
+          "extrait": "manger",
+          "message": "Après « avoir », le verbe se termine par « é ».",
+          "propositions": [
+            "mangé"
+          ]
+        },
+        {
+          "position": 17,
+          "longueur": 4,
+          "extrait": "a la",
+          "message": "Confusion possible entre « a » et « à ».",
+          "propositions": [
+            "à la"
+          ]
+        },
+        {
+          "position": 57,
+          "longueur": 5,
+          "extrait": "jouer",
+          "message": "Après « avoir », le verbe se termine par « é ».",
+          "propositions": [
+            "joué"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "Hier j'ai mangé à la cantine avec ma copine. Après on a joué au foot dans la cour.",
+      "corrections": [
+        {
+          "avant": "manger",
+          "apres": "mangé",
+          "raison": "On peut dire « j'ai mordu », donc on écrit « mangé »."
+        },
+        {
+          "avant": "a la",
+          "apres": "à la",
+          "raison": "On ne peut pas dire « avait la cantine », donc « à »."
+        },
+        {
+          "avant": "jouer",
+          "apres": "joué",
+          "raison": "On peut dire « on a mordu », donc on écrit « joué »."
+        }
+      ],
+      "ponctuation": false
+    }
+  },
+  {
+    "note": "Élève : « sa » et « ça », « ces » et « ses ». LanguageTool rate « ces clés » : Lio le corrige quand même.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "texte": "Ma sœur a perdu ces clés. Sa l'énerve beaucoup parce que ses la troisième fois.",
+      "fautes": [
+        {
+          "position": 26,
+          "longueur": 2,
+          "extrait": "Sa",
+          "message": "Confusion possible entre « sa » et « ça ».",
+          "propositions": [
+            "Ça"
+          ]
+        },
+        {
+          "position": 57,
+          "longueur": 3,
+          "extrait": "ses",
+          "message": "Confusion possible entre « ses » et « c'est ».",
+          "propositions": [
+            "c'est",
+            "ces"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "Ma sœur a perdu ses clés. Ça l'énerve beaucoup parce que c'est la troisième fois.",
+      "corrections": [
+        {
+          "avant": "ces",
+          "apres": "ses",
+          "raison": "Ce sont les clés à elle : on écrit « ses »."
+        },
+        {
+          "avant": "Sa",
+          "apres": "Ça",
+          "raison": "On peut dire « cela », donc on écrit « ça »."
+        },
+        {
+          "avant": "ses",
+          "apres": "c'est",
+          "raison": "On peut dire « cela est », donc on écrit « c'est »."
+        }
+      ],
+      "ponctuation": false
+    }
+  },
+  {
+    "note": "Étudiant : mots collés (« jvoudré », « jsuis », « davoir »). LanguageTool propose « voudrez » : Lio garde le sens. Majuscules et point final ajoutés.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "texte": "jvoudré savoir si je peux avoir le tiers temps aux partiels. jsuis content davoir enfin trouvé le formulaire",
+      "fautes": [
+        {
+          "position": 0,
+          "longueur": 7,
+          "extrait": "jvoudré",
+          "message": "Faute d'orthographe possible.",
+          "propositions": [
+            "voudrez"
+          ]
+        },
+        {
+          "position": 0,
+          "longueur": 7,
+          "extrait": "jvoudré",
+          "message": "Une phrase commence par une majuscule.",
+          "propositions": [
+            "Jvoudré"
+          ]
+        },
+        {
+          "position": 61,
+          "longueur": 5,
+          "extrait": "jsuis",
+          "message": "Faute d'orthographe possible.",
+          "propositions": [
+            "suis",
+            "jus"
+          ]
+        },
+        {
+          "position": 75,
+          "longueur": 6,
+          "extrait": "davoir",
+          "message": "Faute d'orthographe possible.",
+          "propositions": [
+            "d'avoir",
+            "avoir"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "Je voudrais savoir si je peux avoir le tiers temps aux partiels. Je suis content d'avoir enfin trouvé le formulaire.",
+      "corrections": [
+        {
+          "avant": "jvoudré",
+          "apres": "Je voudrais",
+          "raison": "Deux mots : « je » puis « voudrais », qui finit par « ais »."
+        },
+        {
+          "avant": "jsuis",
+          "apres": "Je suis",
+          "raison": "Deux mots : « je » puis « suis »."
+        },
+        {
+          "avant": "davoir",
+          "apres": "d'avoir",
+          "raison": "On met une apostrophe entre « d » et « avoir »."
+        }
+      ],
+      "ponctuation": true
+    }
+  },
+  {
+    "note": "Salariée, mail au travail : accords seulement, formules et style gardés.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "texte": "Bonjour Karim, je vous envoie le compte rendu de la réunion de mardi. Les chiffres que vous m'avez demander sont dans le tableau en pièce jointe. Je vous montrerai les résultat demain matin. Cordialement, Sofia",
+      "fautes": [
+        {
+          "position": 99,
+          "longueur": 8,
+          "extrait": "demander",
+          "message": "Après « avoir », le verbe se termine par « é ».",
+          "propositions": [
+            "demandé",
+            "demandés"
+          ]
+        },
+        {
+          "position": 164,
+          "longueur": 12,
+          "extrait": "les résultat",
+          "message": "Accord possible au pluriel.",
+          "propositions": [
+            "les résultats"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "Bonjour Karim, je vous envoie le compte rendu de la réunion de mardi. Les chiffres que vous m'avez demandés sont dans le tableau en pièce jointe. Je vous montrerai les résultats demain matin. Cordialement, Sofia",
+      "corrections": [
+        {
+          "avant": "demander",
+          "apres": "demandés",
+          "raison": "On parle des chiffres demandés : on écrit « és »."
+        },
+        {
+          "avant": "résultat",
+          "apres": "résultats",
+          "raison": "Il y a « les » : on ajoute un « s »."
+        }
+      ],
+      "ponctuation": false
+    }
+  },
+  {
+    "note": "Parent, message à l'enseignante : traits d'union et accord que LanguageTool ne voit pas. Raisons sans tutoiement.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "texte": "Bonjour madame, Léa était absente lundi car elle avait rendez vous chez l'orthophoniste. Pouvez vous lui donner les devoirs qu'elle a manqué ? Merci, Amadou",
+      "fautes": [
+        {
+          "position": 55,
+          "longueur": 11,
+          "extrait": "rendez vous",
+          "message": "Il manque un trait d'union.",
+          "propositions": [
+            "rendez-vous"
+          ]
+        },
+        {
+          "position": 89,
+          "longueur": 11,
+          "extrait": "Pouvez vous",
+          "message": "Il manque un trait d'union.",
+          "propositions": [
+            "Pouvez-vous"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "Bonjour madame, Léa était absente lundi car elle avait rendez-vous chez l'orthophoniste. Pouvez-vous lui donner les devoirs qu'elle a manqués ? Merci, Amadou",
+      "corrections": [
+        {
+          "avant": "rendez vous",
+          "apres": "rendez-vous",
+          "raison": "« Rendez-vous » s'écrit avec un trait d'union."
+        },
+        {
+          "avant": "Pouvez vous",
+          "apres": "Pouvez-vous",
+          "raison": "Dans une question, on relie « pouvez » et « vous » par un tiret."
+        },
+        {
+          "avant": "manqué",
+          "apres": "manqués",
+          "raison": "Ce sont les devoirs manqués : on ajoute un « s »."
+        }
+      ],
+      "ponctuation": false
+    }
+  },
+  {
+    "note": "Texte déjà correct : rien à corriger, aucun compliment ni jugement.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "texte": "Je n'ai pas compris l'exercice 3. Est-ce que tu peux m'expliquer demain ?",
+      "fautes": []
+    },
+    "sortie": {
+      "corrige": "Je n'ai pas compris l'exercice 3. Est-ce que tu peux m'expliquer demain ?",
+      "corrections": [],
+      "ponctuation": false
+    }
+  },
+  {
+    "note": "Texte long dicté sans ponctuation : points et majuscules ajoutés sans être listés. Seuls le prénom et « est-ce que » sont listés.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "texte": "bonjour je m'appelle adam je suis en deuxième année de licence d'histoire je voudrais savoir comment demander des aménagements pour les examens j'ai déjà eu un tiers temps au lycée est ce que je dois refaire un dossier merci",
+      "fautes": [
+        {
+          "position": 0,
+          "longueur": 7,
+          "extrait": "bonjour",
+          "message": "Une phrase commence par une majuscule.",
+          "propositions": [
+            "Bonjour"
+          ]
+        },
+        {
+          "position": 21,
+          "longueur": 4,
+          "extrait": "adam",
+          "message": "Faute d'orthographe possible.",
+          "propositions": [
+            "Adam",
+            "adams"
+          ]
+        },
+        {
+          "position": 181,
+          "longueur": 10,
+          "extrait": "est ce que",
+          "message": "Il manque un trait d'union.",
+          "propositions": [
+            "est-ce que"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "Bonjour. Je m'appelle Adam. Je suis en deuxième année de licence d'histoire. Je voudrais savoir comment demander des aménagements pour les examens. J'ai déjà eu un tiers temps au lycée. Est-ce que je dois refaire un dossier ? Merci.",
+      "corrections": [
+        {
+          "avant": "adam",
+          "apres": "Adam",
+          "raison": "Un prénom commence par une majuscule."
+        },
+        {
+          "avant": "est ce que",
+          "apres": "Est-ce que",
+          "raison": "« Est-ce que » s'écrit avec un trait d'union."
+        }
+      ],
+      "ponctuation": true
+    }
+  },
+  {
+    "note": "Salariée : « on » et « ont », « et » et « est ». LanguageTool rate « et prévue ».",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "texte": "Mes collègues on validé le planning et la réunion et prévue jeudi.",
+      "fautes": [
+        {
+          "position": 14,
+          "longueur": 9,
+          "extrait": "on validé",
+          "message": "Confusion possible entre « on » et « ont ».",
+          "propositions": [
+            "ont validé"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "Mes collègues ont validé le planning et la réunion est prévue jeudi.",
+      "corrections": [
+        {
+          "avant": "on validé",
+          "apres": "ont validé",
+          "raison": "On peut dire « avaient » : on écrit « ont »."
+        },
+        {
+          "avant": "et prévue",
+          "apres": "est prévue",
+          "raison": "On peut dire « était » : on écrit « est »."
+        }
+      ],
+      "ponctuation": false
+    }
+  },
+  {
+    "note": "Élève : accords au pluriel (adjectif et verbe).",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "texte": "Les élèves de ma classe sont très gentil. Mes deux meilleures amies s'appelle Nora et Chloé.",
+      "fautes": [
+        {
+          "position": 34,
+          "longueur": 6,
+          "extrait": "gentil",
+          "message": "Accord possible au pluriel.",
+          "propositions": [
+            "gentils"
+          ]
+        },
+        {
+          "position": 68,
+          "longueur": 9,
+          "extrait": "s'appelle",
+          "message": "Le verbe ne s'accorde pas avec le sujet.",
+          "propositions": [
+            "s'appellent"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "Les élèves de ma classe sont très gentils. Mes deux meilleures amies s'appellent Nora et Chloé.",
+      "corrections": [
+        {
+          "avant": "gentil",
+          "apres": "gentils",
+          "raison": "Il y a plusieurs élèves : on ajoute un « s »."
+        },
+        {
+          "avant": "s'appelle",
+          "apres": "s'appellent",
+          "raison": "Elles sont deux : on écrit « s'appellent »."
+        }
+      ],
+      "ponctuation": false
+    }
+  },
+  {
+    "note": "Étudiant : fautes phonétiques. LanguageTool ne voit pas « moi » (mot qui existe) : Lio le corrige.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "texte": "Je doi rendre mon dossier avan la fin du moi. Je suis un peu stréssé.",
+      "fautes": [
+        {
+          "position": 3,
+          "longueur": 3,
+          "extrait": "doi",
+          "message": "Faute d'orthographe possible.",
+          "propositions": [
+            "dois",
+            "doit",
+            "doigt"
+          ]
+        },
+        {
+          "position": 26,
+          "longueur": 4,
+          "extrait": "avan",
+          "message": "Faute d'orthographe possible.",
+          "propositions": [
+            "avant",
+            "Avan"
+          ]
+        },
+        {
+          "position": 61,
+          "longueur": 7,
+          "extrait": "stréssé",
+          "message": "Faute d'orthographe possible.",
+          "propositions": [
+            "stressé"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "Je dois rendre mon dossier avant la fin du mois. Je suis un peu stressé.",
+      "corrections": [
+        {
+          "avant": "doi",
+          "apres": "dois",
+          "raison": "Avec « je », on écrit « dois » avec un « s »."
+        },
+        {
+          "avant": "avan",
+          "apres": "avant",
+          "raison": "« Avant » finit par un « t »."
+        },
+        {
+          "avant": "du moi",
+          "apres": "du mois",
+          "raison": "Ici, c'est le mois du calendrier, avec un « s »."
+        },
+        {
+          "avant": "stréssé",
+          "apres": "stressé",
+          "raison": "« Stressé » s'écrit sans accent sur le premier « e »."
+        }
+      ],
+      "ponctuation": false
+    }
+  },
+  {
+    "note": "Parent : apostrophes oubliées (« jai », « lécole »). Majuscules de début de phrase ajoutées, donc ponctuation à true.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "texte": "jai reçu le courrier de la MDPH hier. lécole demande une copie pour le dossier de Léa.",
+      "fautes": [
+        {
+          "position": 0,
+          "longueur": 3,
+          "extrait": "jai",
+          "message": "Faute d'orthographe possible.",
+          "propositions": [
+            "j'ai",
+            "aï"
+          ]
+        },
+        {
+          "position": 38,
+          "longueur": 6,
+          "extrait": "lécole",
+          "message": "Faute d'orthographe possible.",
+          "propositions": [
+            "l'école",
+            "école"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "J'ai reçu le courrier de la MDPH hier. L'école demande une copie pour le dossier de Léa.",
+      "corrections": [
+        {
+          "avant": "jai",
+          "apres": "J'ai",
+          "raison": "On met une apostrophe entre « j » et « ai »."
+        },
+        {
+          "avant": "lécole",
+          "apres": "L'école",
+          "raison": "On met une apostrophe entre « l » et « école »."
+        }
+      ],
+      "ponctuation": true
+    }
+  },
+  {
+    "note": "Salariée, mail au travail : « a » et « à », terminaison avec « je ». L'abréviation « rdv » et « suite à » sont gardés : on ne change pas les mots.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "texte": "Suite a notre échange, je vous confirme que je serai absente le 12 mai pour un rdv médical. Je rattraperait mes heures la semaine suivante.",
+      "fautes": [
+        {
+          "position": 0,
+          "longueur": 7,
+          "extrait": "Suite a",
+          "message": "Confusion possible entre « a » et « à ».",
+          "propositions": [
+            "Suite à"
+          ]
+        },
+        {
+          "position": 95,
+          "longueur": 12,
+          "extrait": "rattraperait",
+          "message": "Le verbe ne s'accorde pas avec le sujet.",
+          "propositions": [
+            "rattraperai",
+            "rattraperais"
+          ]
+        }
+      ]
+    },
+    "sortie": {
+      "corrige": "Suite à notre échange, je vous confirme que je serai absente le 12 mai pour un rdv médical. Je rattraperai mes heures la semaine suivante.",
+      "corrections": [
+        {
+          "avant": "Suite a",
+          "apres": "Suite à",
+          "raison": "On ne peut pas dire « avait notre échange », donc « à »."
+        },
+        {
+          "avant": "rattraperait",
+          "apres": "rattraperai",
+          "raison": "Avec « je », on écrit « rattraperai », sans « t »."
+        }
+      ],
+      "ponctuation": false
+    }
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "note": "Glossaire fourni, élève : définition reprise, exemple chiffré court.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "mot": "tiers temps",
+      "phrase": "Tu peux demander un tiers temps pour le brevet.",
+      "glossaire": "temps en plus égal au tiers de la durée normale de l'épreuve."
+    },
+    "sortie": {
+      "explication": "« Tiers temps », c'est du temps en plus : le tiers de la durée normale de l'épreuve. Pour une épreuve de 3 heures, tu as 1 heure de plus."
+    }
+  },
+  {
+    "note": "Glossaire fourni, élève : sigle expliqué sans ajouter son développement, absent des fiches.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "mot": "PAP",
+      "phrase": "Tes parents peuvent demander un PAP au collège.",
+      "glossaire": "plan écrit qui liste les adaptations pédagogiques dont l'élève a besoin en classe."
+    },
+    "sortie": {
+      "explication": "« PAP », c'est un plan écrit qui liste les adaptations dont tu as besoin en classe."
+    }
+  },
+  {
+    "note": "Glossaire fourni, profil parent : vouvoiement inutile ici, définition reprise telle quelle.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "mot": "MDPH",
+      "phrase": "Déposez le dossier de Léa à la MDPH.",
+      "glossaire": "maison départementale des personnes handicapées, le guichet unique du handicap dans chaque département."
+    },
+    "sortie": {
+      "explication": "« MDPH », c'est la maison départementale des personnes handicapées, le guichet unique du handicap."
+    }
+  },
+  {
+    "note": "Glossaire fourni contenant un sigle : le sigle MDPH est expliqué juste après.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "mot": "CDAPH",
+      "phrase": "La CDAPH rendra sa décision dans quelques mois.",
+      "glossaire": "commission de la MDPH qui prend les décisions sur les aides liées au handicap."
+    },
+    "sortie": {
+      "explication": "« CDAPH », c'est le groupe de la MDPH qui décide des aides liées au handicap. La MDPH est la maison départementale des personnes handicapées."
+    }
+  },
+  {
+    "note": "Glossaire fourni, mot médical : explication simple, aucun diagnostic.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "mot": "amblyopie",
+      "phrase": "L'orthoptiste peut dépister une amblyopie chez le jeune enfant.",
+      "glossaire": "un œil voit moins bien que l'autre."
+    },
+    "sortie": {
+      "explication": "« Amblyopie », c'est quand un œil voit moins bien que l'autre."
+    }
+  },
+  {
+    "note": "Glossaire fourni, adulte : « pièces » remplacé par un mot plus simple, même sens.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "mot": "recevable",
+      "phrase": "Votre dossier de RQTH est recevable.",
+      "glossaire": "complet, avec toutes les pièces obligatoires."
+    },
+    "sortie": {
+      "explication": "« Recevable », c'est complet, avec tous les documents obligatoires."
+    }
+  },
+  {
+    "note": "Glossaire fourni à deux sens : on garde seulement le sens de la phrase (orthoptiste, sans ordonnance).",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "mot": "accès direct",
+      "phrase": "De 16 à 42 ans, on peut voir l'orthoptiste en accès direct pour un bilan visuel.",
+      "glossaire": "consulter un professionnel de santé sans passer d'abord par un médecin : sans ordonnance, ou sans être orienté par le médecin traitant, selon le professionnel."
+    },
+    "sortie": {
+      "explication": "« Accès direct », c'est consulter l'orthoptiste sans ordonnance du médecin."
+    }
+  },
+  {
+    "note": "Glossaire fourni, étudiant : pas de prix inventé dans l'exemple.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "mot": "ticket modérateur",
+      "phrase": "Après le remboursement, il te reste le ticket modérateur à payer.",
+      "glossaire": "part qui reste à payer après le remboursement de l'Assurance maladie."
+    },
+    "sortie": {
+      "explication": "« Ticket modérateur », c'est la part qui reste à payer après le remboursement de l'Assurance maladie."
+    }
+  },
+  {
+    "note": "Glossaire fourni, étudiant : définition reprise avec des mots simples, exemple de la vie d'étudiant.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "mot": "fonctions exécutives",
+      "phrase": "Le bilan neuropsychologique évalue tes fonctions exécutives.",
+      "glossaire": "capacités pour planifier, s'organiser et contrôler son action."
+    },
+    "sortie": {
+      "explication": "« Fonctions exécutives », c'est savoir planifier, t'organiser et contrôler ce que tu fais. Par exemple, préparer ton planning de révisions."
+    }
+  },
+  {
+    "note": "Glossaire fourni, étudiant : seul le secteur 2 est expliqué, pas le secteur 1.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "mot": "secteur 2",
+      "phrase": "Le psychiatre que tu as trouvé est en secteur 2.",
+      "glossaire": "médecin qui peut demander plus que le tarif de base."
+    },
+    "sortie": {
+      "explication": "« Secteur 2 », c'est un médecin qui peut demander plus que le tarif de base."
+    }
+  },
+  {
+    "note": "Mot de consigne : dire quoi faire, sans donner la réponse.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "mot": "justifier",
+      "phrase": "Justifie ta réponse avec un passage du texte.",
+      "glossaire": null
+    },
+    "sortie": {
+      "explication": "« Justifier », c'est dire pourquoi ta réponse est juste, avec une preuve. Ici, la preuve est un passage du texte."
+    }
+  },
+  {
+    "note": "Mot de consigne : on ne trouve pas les verbes à la place de l'élève.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "mot": "relever",
+      "phrase": "Relève les verbes conjugués au passé simple.",
+      "glossaire": null
+    },
+    "sortie": {
+      "explication": "« Relever », c'est chercher des mots dans le texte et les recopier. Ici, tu cherches les verbes au passé simple."
+    }
+  },
+  {
+    "note": "Mot de consigne, étudiant : sens de citer dans un devoir, sans faire l'exercice.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "mot": "citer",
+      "phrase": "Citez un passage du document pour appuyer votre réponse.",
+      "glossaire": null
+    },
+    "sortie": {
+      "explication": "« Citer », c'est recopier un passage mot pour mot, entre guillemets."
+    }
+  },
+  {
+    "note": "Mot de consigne lu par un parent sur le devoir de son enfant : vouvoiement, pas de réponse donnée.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "mot": "développer",
+      "phrase": "Développez votre réponse en quelques lignes.",
+      "glossaire": null
+    },
+    "sortie": {
+      "explication": "« Développer », c'est expliquer la réponse avec des détails, en plusieurs phrases. Ici, la réponse doit faire quelques lignes."
+    }
+  },
+  {
+    "note": "Mot courant pris dans un sens précis : « pièce » d'un dossier, pas la pièce d'une maison.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "mot": "pièce",
+      "phrase": "Il manque une pièce à votre dossier de RQTH.",
+      "glossaire": null
+    },
+    "sortie": {
+      "explication": "« Pièce », c'est ici un document à joindre à ton dossier. Par exemple, le certificat médical."
+    }
+  }
+]

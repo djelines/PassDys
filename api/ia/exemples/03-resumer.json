@@ -1,0 +1,82 @@
+[
+  {
+    "note": "convocation ; élève ; l'heure d'arrivée (8 h 45) est recopiée telle quelle, sans calcul",
+    "entree": {
+      "profil": "enfant", "etape": "Collège", "prenom": "Léa", "contexte": "convocation",
+      "texte": "Collège Les Tilleuls – Brevet blanc\nConvocation\nL'élève Léa, classe de 3e B, est convoquée à l'épreuve écrite de français du brevet blanc.\nDate : jeudi 14 janvier 2027, de 9 h à 12 h.\nLieu : salle B12, bâtiment B.\nLes élèves se présenteront devant la salle à 8 h 45.\nMatériel : carte de collégien, stylos bleu et noir.\nLe téléphone portable doit être éteint et rangé dans le sac."
+    },
+    "sortie": { "resume": "En résumé : viens au brevet blanc de français le jeudi 14 janvier 2027 à 8 h 45, salle B12, avec ta carte de collégien." }
+  },
+  {
+    "note": "convocation ; étudiant ; rendez-vous avec le médecin pour des aménagements d'examens",
+    "entree": {
+      "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "contexte": "convocation",
+      "texte": "Université de Cergy-Saint-Christophe – Service de santé étudiante (SSE)\nObjet : convocation – demande d'aménagements d'examens\nMonsieur,\nSuite à votre demande auprès du service handicap, vous êtes convoqué à un rendez-vous avec le docteur Karim Haddad, médecin désigné par la CDAPH.\nDate : lundi 11 janvier 2027 à 10 h 15.\nLieu : Maison de l'étudiant, bâtiment C, bureau 2.07.\nMerci d'apporter votre carte d'étudiant ainsi que vos bilans récents (orthophonique, neuropsychologique) sous pli confidentiel.\nEn cas d'empêchement, prévenez le SSE au 01 23 45 67 80."
+    },
+    "sortie": { "resume": "En résumé : consulte le médecin le lundi 11 janvier 2027 à 10 h 15, bâtiment C, bureau 2.07, avec ta carte d'étudiant et tes bilans." }
+  },
+  {
+    "note": "convocation ; parent : vouvoiement ; rendez-vous avec le médecin de l'Éducation nationale pour un PAP",
+    "entree": {
+      "profil": "parent", "etape": "Parent", "prenom": "Amadou", "contexte": "convocation",
+      "texte": "Collège Les Tilleuls – Santé scolaire\nMadame, Monsieur,\nDans le cadre de la demande de plan d'accompagnement personnalisé (PAP) pour votre fille Léa, élève de 3e B, le docteur Anne Vasseur, médecin de l'Éducation nationale, vous recevra avec Léa le lundi 8 février 2027 à 10 h 30, à l'infirmerie du collège (bâtiment A, rez-de-chaussée).\nNous vous remercions d'apporter le carnet de santé de Léa et ses derniers bilans orthophoniques.\nSi vous ne pouvez pas venir, merci de prévenir l'infirmerie au 01 23 45 67 81."
+    },
+    "sortie": { "resume": "En résumé : venez voir le médecin le lundi 8 février 2027 à 10 h 30, à l'infirmerie, avec le carnet de santé et les bilans." }
+  },
+  {
+    "note": "consigne de devoir ; élève ; on résume ce qu'il faut faire, sans aucun élément de réponse",
+    "entree": {
+      "profil": "enfant", "etape": "Collège", "prenom": "Léa", "contexte": "consigne",
+      "texte": "Pour le lundi 18 janvier : lisez le texte page 112. Répondez ensuite aux questions 1 à 4 page 113 en rédigeant des phrases complètes. Soignez l'orthographe et la présentation."
+    },
+    "sortie": { "resume": "En résumé : lis le texte page 112, puis réponds aux questions 1 à 4 page 113 en phrases complètes, pour le lundi 18 janvier." }
+  },
+  {
+    "note": "consigne universitaire ; date et heure limites recopiées à l'identique",
+    "entree": {
+      "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "contexte": "consigne",
+      "texte": "L2 Économie – TD de macroéconomie, groupe 3\nTravail à rendre : rédigez une note de synthèse de 4 pages maximum à partir des documents 1 à 5 du dossier. Vous ne devez pas donner d'avis personnel.\nLe fichier, au format PDF, sera déposé sur la plateforme Campus+ avant le vendredi 5 février 2027 à 23 h 59.\nTout retard entraîne un point de pénalité par jour."
+    },
+    "sortie": { "resume": "En résumé : synthétise les documents 1 à 5 en 4 pages maximum, avant le vendredi 5 février 2027 à 23 h 59, sur Campus+." }
+  },
+  {
+    "note": "consigne de travail ; salariée ; « RH » n'est pas repris pour éviter une abréviation non expliquée",
+    "entree": {
+      "profil": "adulte", "etape": "Salarié", "prenom": "Sofia", "contexte": "consigne",
+      "texte": "Ligne Claire Assurances – Note de service n° 2027-03\nAbsence pour maladie : le salarié doit prévenir son responsable avant 9 h 30 le jour même. Il doit ensuite déposer l'arrêt de travail au service des ressources humaines (RH), bureau 104, sous 48 heures."
+    },
+    "sortie": { "resume": "En résumé : si tu es malade, préviens ton responsable avant 9 h 30, puis sous 48 heures, dépose ton arrêt de travail au bureau 104." }
+  },
+  {
+    "note": "courrier MDPH : accusé de réception avec pièces manquantes ; cohérent avec la fiche 05 (le délai de 4 mois part du dossier complet)",
+    "entree": {
+      "profil": "adulte", "etape": "Salarié", "prenom": "Sofia", "contexte": "courrier",
+      "texte": "Maison départementale des personnes handicapées (MDPH) du Val-d'Oise\nObjet : accusé de réception – dossier n° 95-26-104582\nMadame,\nNous avons bien reçu le 9 novembre 2026 votre demande de reconnaissance de la qualité de travailleur handicapé (RQTH).\nVotre dossier est incomplet. Pour qu'il puisse être étudié, merci de nous adresser les pièces suivantes, en rappelant votre numéro de dossier :\n– le certificat médical (Cerfa n° 15695*01) daté de moins d'un an ;\n– un justificatif de domicile de moins de 6 mois.\nLe délai de traitement de 4 mois commence à la date où votre dossier est complet.\nChoisissez un seul mode d'envoi : courrier, courriel ou dépôt à l'accueil."
+    },
+    "sortie": { "resume": "En résumé : envoie ton certificat médical de moins d'un an et un justificatif de domicile de moins de 6 mois, en rappelant le numéro 95-26-104582." }
+  },
+  {
+    "note": "courrier université : notification du plan d'aménagements ; cohérent avec la fiche 04 (valable pour toute la formation)",
+    "entree": {
+      "profil": "adulte", "etape": "Études supérieures", "prenom": "Adam", "contexte": "courrier",
+      "texte": "Université de Cergy-Saint-Christophe – Service handicap\nObjet : notification de votre plan d'accompagnement de l'étudiant en situation de handicap (PAEH)\nMonsieur,\nAprès l'avis du médecin désigné par la CDAPH, l'université vous accorde les aménagements suivants : temps majoré d'un tiers pour les épreuves écrites, utilisation d'un ordinateur, salle à effectif réduit.\nCes aménagements valent pour toute la durée de votre formation.\nPour qu'ils soient appliqués aux examens de janvier, vous devez présenter ce courrier au bureau de la scolarité (bâtiment A, bureau 014) avant le 15 décembre 2026.\nVous pouvez demander à les revoir auprès du service handicap."
+    },
+    "sortie": { "resume": "En résumé : apporte ce courrier avant le 15 décembre 2026 à la scolarité, bâtiment A, bureau 014, pour tes aménagements aux examens de janvier." }
+  },
+  {
+    "note": "courrier du collège ; parent : vouvoiement ; cohérent avec la fiche 01 (le PAP est envoyé à la famille pour accord)",
+    "entree": {
+      "profil": "parent", "etape": "Parent", "prenom": "Amadou", "contexte": "courrier",
+      "texte": "Collège Les Tilleuls – Le principal\nObjet : plan d'accompagnement personnalisé (PAP) de Léa, 3e B\nMadame, Monsieur,\nÀ la suite de l'avis du médecin de l'Éducation nationale, le plan d'accompagnement personnalisé de votre fille a été rédigé avec l'équipe éducative. Vous le trouverez joint à ce courrier.\nSi vous êtes d'accord, merci de le signer et de le rapporter au secrétariat du collège avant le vendredi 22 janvier 2027.\nLes aménagements seront appliqués en classe dès réception du document signé. Le PAP sera revu chaque année."
+    },
+    "sortie": { "resume": "En résumé : si vous êtes d'accord, signez le plan d'accompagnement de Léa et rapportez-le avant le vendredi 22 janvier 2027 au secrétariat du collège." }
+  },
+  {
+    "note": "texte illisible (photo floue, extraction ratée) : réponse imposée",
+    "entree": {
+      "profil": "enfant", "etape": "Collège", "prenom": "Léa", "contexte": "convocation",
+      "texte": "C0nv#c@ti0n ~~ l3 .. 1/ j@nv ## s@l|e ?? 8%h ... ---- ¤¤ c0||ège T!ll3u ..."
+    },
+    "sortie": { "resume": "Je n'arrive pas à lire ce texte. Tu peux reprendre la photo ?" }
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "note": "Rendez-vous, question indirecte pleine de remplissage : elle devient une vraie question.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "idee": "euh du coup en fait je voulais savoir genre si je dois ramener mes bulletins du lycée pour le rendez-vous avec la mission handicap",
+      "contexte": "rdv"
+    },
+    "sortie": {
+      "complete": "Pour le rendez-vous avec la mission handicap, dois-je apporter mes bulletins du lycée ?",
+      "courte": "Je dois apporter mes bulletins du lycée ?"
+    }
+  },
+  {
+    "note": "Appel, demande : elle reste une demande, ton poli.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "idee": "bah en fait j'appelle parce que voilà je voudrais un rendez-vous avec le docteur Martin la semaine prochaine si possible",
+      "contexte": "appel"
+    },
+    "sortie": {
+      "complete": "Je voudrais un rendez-vous avec le docteur Martin la semaine prochaine, si possible.",
+      "courte": "Je voudrais voir le docteur Martin la semaine prochaine."
+    }
+  },
+  {
+    "note": "Cours, question à l'enseignante : elle reste une question, ton simple.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "idee": "euh madame genre j'ai pas compris l'exercice deux sur les fractions en fait vous pouvez le réexpliquer au tableau",
+      "contexte": "cours"
+    },
+    "sortie": {
+      "complete": "Madame, je n'ai pas compris l'exercice 2 sur les fractions : pouvez-vous le réexpliquer au tableau ?",
+      "courte": "Pouvez-vous réexpliquer l'exercice 2 au tableau ?"
+    }
+  },
+  {
+    "note": "Rendez-vous, parent : la difficulté et la question sont gardées, rien n'est ajouté.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "idee": "voilà en fait ma fille Léa elle a du mal à lire les consignes et du coup je voudrais savoir si elle peut avoir un PAP",
+      "contexte": "rdv"
+    },
+    "sortie": {
+      "complete": "Ma fille Léa a du mal à lire les consignes : peut-elle avoir un PAP ?",
+      "courte": "Léa peut-elle avoir un PAP pour les consignes ?"
+    }
+  },
+  {
+    "note": "Idée déjà claire et courte : « courte » reprend « complete ».",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "idee": "Je voudrais savoir où en est mon dossier RQTH.",
+      "contexte": "appel"
+    },
+    "sortie": {
+      "complete": "Je voudrais savoir où en est mon dossier RQTH.",
+      "courte": "Je voudrais savoir où en est mon dossier RQTH."
+    }
+  },
+  {
+    "note": "Beaucoup de mots de remplissage : il reste une phrase courte, donc « courte » = « complete ».",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "idee": "genre en fait euh le truc c'est que bah du coup j'ai pas eu le temps de finir le partiel quoi voilà",
+      "contexte": "cours"
+    },
+    "sortie": {
+      "complete": "Je n'ai pas eu le temps de finir le partiel.",
+      "courte": "Je n'ai pas eu le temps de finir le partiel."
+    }
+  },
+  {
+    "note": "Cours, entre élèves : ton simple, tutoiement entre camarades, la question reste une question.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "idee": "euh tu pourrais me prêter ta règle en fait la mienne elle est restée à la maison",
+      "contexte": "cours"
+    },
+    "sortie": {
+      "complete": "Ma règle est restée à la maison, tu pourrais me prêter la tienne ?",
+      "courte": "Tu pourrais me prêter ta règle ?"
+    }
+  },
+  {
+    "note": "Rendez-vous au travail : la raison et la demande sont gardées.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "idee": "du coup voilà j'ai du mal avec les mails trop longs et euh je voudrais savoir si je peux avoir un logiciel de dictée au travail",
+      "contexte": "rdv"
+    },
+    "sortie": {
+      "complete": "J'ai du mal avec les mails trop longs : puis-je avoir un logiciel de dictée au travail ?",
+      "courte": "Puis-je avoir un logiciel de dictée au travail ?"
+    }
+  },
+  {
+    "note": "Appel, constat sans question : on n'ajoute pas de question qui n'a pas été posée.",
+    "entree": {
+      "profil": "parent",
+      "etape": "Parent",
+      "prenom": "Amadou",
+      "idee": "bonjour euh j'appelle pour le dossier de ma fille en fait on l'a envoyé il y a quatre mois et on a toujours pas de réponse",
+      "contexte": "appel"
+    },
+    "sortie": {
+      "complete": "Bonjour, j'appelle pour le dossier de ma fille, envoyé il y a quatre mois, toujours sans réponse.",
+      "courte": "Le dossier de ma fille : sans réponse depuis quatre mois."
+    }
+  },
+  {
+    "note": "Appel, question avec deux possibilités : les deux sont gardées dans « complete ».",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Études supérieures",
+      "prenom": "Adam",
+      "idee": "ben en fait je voulais savoir est-ce que c'est possible de passer déposer mes papiers samedi matin ou vous êtes fermés quoi",
+      "contexte": "appel"
+    },
+    "sortie": {
+      "complete": "Est-il possible de passer déposer mes papiers samedi matin, ou êtes-vous fermés ?",
+      "courte": "Je peux déposer mes papiers samedi matin ?"
+    }
+  },
+  {
+    "note": "Cours, deux questions dans la même idée : les deux restent des questions.",
+    "entree": {
+      "profil": "enfant",
+      "etape": "Collège",
+      "prenom": "Léa",
+      "idee": "euh madame le contrôle de jeudi bah il porte sur quel chapitre en fait et est-ce qu'on aura droit à la calculatrice",
+      "contexte": "cours"
+    },
+    "sortie": {
+      "complete": "Madame, sur quel chapitre porte le contrôle de jeudi, et aura-t-on droit à la calculatrice ?",
+      "courte": "Quel chapitre jeudi, et a-t-on droit à la calculatrice ?"
+    }
+  },
+  {
+    "note": "Rendez-vous, demande avec sa raison : « qu'on me donne » devient plus clair sans changer le sens.",
+    "entree": {
+      "profil": "adulte",
+      "etape": "Salarié",
+      "prenom": "Sofia",
+      "idee": "en fait voilà je voudrais qu'on me donne les consignes par écrit plutôt qu'à l'oral parce que je les oublie du coup",
+      "contexte": "rdv"
+    },
+    "sortie": {
+      "complete": "Je voudrais recevoir les consignes par écrit plutôt qu'à l'oral, car je les oublie.",
+      "courte": "Je voudrais les consignes par écrit, pas à l'oral."
+    }
+  }
+]
