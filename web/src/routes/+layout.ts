@@ -1,2 +1,2 @@
-// Mode SPA : tout le rendu se fait dans le navigateur (nécessaire pour Capacitor).
+// SPA mode: everything renders in the browser (required by Capacitor).
 export const ssr = false;

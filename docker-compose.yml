@@ -30,7 +30,7 @@ services:
 
   web:
     build: .
-    # --host : Vite accepte les connexions venant de l'extérieur du conteneur.
+    # --host: Vite accepts connections from outside the container.
     command: sh -c "npm run build -w shared && npm run dev -w web -- --host"
     ports:
       - "5173:5173"
@@ -40,5 +40,5 @@ services:
 
 volumes:
   db-data:
-  # node_modules compilé pour Linux, séparé de celui du Mac.
+  # node_modules built for Linux, separate from the Mac one.
   node_modules:

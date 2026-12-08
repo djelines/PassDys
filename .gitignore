@@ -1,7 +1,7 @@
-# Dépendances
+# Dependencies
 node_modules
 
-# Fichiers générés
+# Generated files
 dist
 web/build
 .svelte-kit
@@ -17,12 +17,12 @@ vite.config.ts.timestamp-*
 # Logs
 *.log
 
-# Fichiers de travail locaux
+# Local working files
 CLAUDE.md
 CONTEXTE.md
 .claude
 
-# Éditeur et système
+# Editor and system
 .vscode
 .idea
 .DS_Store
