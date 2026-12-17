@@ -5,6 +5,8 @@ import { z } from "zod";
 import { AuthService } from "./auth.service.js";
 import { LoginSchema, type LoginSchemaType, SignupSchema, type SignupSchemaType } from "@pass-dys/shared";
 import { AuthGuard } from "@nestjs/passport";
+import { Throttle } from "@nestjs/throttler";
+
 
 @ApiTags("auth")
 @Controller("auth")
@@ -17,6 +19,7 @@ export class AuthController {
      * @returns the created user, without the password hash
      */
     @Post("signup")
+    @Throttle({ default: { limit: 5 } })
     register(
         @ZBody(SignupSchema, {
             validation: {
@@ -36,6 +39,7 @@ export class AuthController {
      */
     @Post("login")
     @HttpCode(200)
+    @Throttle({ default: { limit: 5 } })
     login(
         @ZBody(LoginSchema, {
             validation: {
