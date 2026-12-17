@@ -2,11 +2,12 @@ import { boolean, date, integer, pgEnum, pgTable, primaryKey, text, timestamp, u
 import { life_stage, users , space_shares} from "./users.js";
 import { documents } from "./vault.js";
 
-
+// Procedures schema enumerations
 export const step_label = pgEnum('step_label', ['documents', 'appointment', 'mail', 'urgent']);
 export const step_status = pgEnum('step_status', ['todo', 'in_progress', 'waiting', 'done']);
 export const permission = pgEnum('permission', ['view', 'edit']);
 
+// Procedures schema
 export const procedure_templates = pgTable('procedure_templates', {
     id: uuid('id').primaryKey().defaultRandom(),
     name: varchar('name', { length: 150 }).notNull(),
@@ -14,6 +15,7 @@ export const procedure_templates = pgTable('procedure_templates', {
     source_url: varchar('source_url', { length: 500 }).notNull(),
 });
 
+// Procedure template steps schema
 export const template_steps = pgTable('template_steps', {
     id: uuid('id').primaryKey().defaultRandom(),
     template_id: uuid('template_id').notNull().references(() => procedure_templates.id, { onDelete: 'cascade' }),
@@ -23,6 +25,7 @@ export const template_steps = pgTable('template_steps', {
     position: integer('position').notNull(),
 });
 
+// Procedure template step labels schema
 export const template_step_labels = pgTable('template_step_labels', {
     template_step_id: uuid('template_step_id').notNull().references(() => template_steps.id, { onDelete: 'cascade' }),
     label: step_label('label').notNull(),
@@ -30,6 +33,7 @@ export const template_step_labels = pgTable('template_step_labels', {
     primaryKey({ columns: [table.template_step_id, table.label] })
 ]);
 
+// Procedures schema
 export const procedures = pgTable('procedures', {
     id: uuid('id').primaryKey().defaultRandom(),
     owner_id: uuid('owner_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
@@ -40,6 +44,7 @@ export const procedures = pgTable('procedures', {
     updated_at: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow().$onUpdate(() => new Date()),
 });
 
+// Procedure steps schema
 export const steps = pgTable('steps', {
     id: uuid('id').primaryKey().defaultRandom(),
     procedure_id: uuid('procedure_id').notNull().references(() => procedures.id, { onDelete: 'cascade' }),
@@ -55,6 +60,7 @@ export const steps = pgTable('steps', {
     updated_at: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow().$onUpdate(() => new Date()),
 });
 
+// Procedure checklist items schema
 export const checklist_items = pgTable('checklist_items', {
     id: uuid('id').primaryKey().defaultRandom(),
     step_id: uuid('step_id').notNull().references(() => steps.id, { onDelete: 'cascade' }),
@@ -63,6 +69,7 @@ export const checklist_items = pgTable('checklist_items', {
     position: integer('position').notNull(),
 });
 
+// Procedure step labels schema
 export const step_labels = pgTable('step_labels', {
     step_id: uuid('step_id').notNull().references(() => steps.id, { onDelete: 'cascade' }),
     label: step_label('label').notNull(),
@@ -70,6 +77,7 @@ export const step_labels = pgTable('step_labels', {
     primaryKey({ columns: [table.step_id, table.label] })
 ]);
 
+// Procedure members schema
 export const procedure_members = pgTable('procedure_members', {
     procedure_id: uuid('procedure_id').notNull().references(() => procedures.id, { onDelete: 'cascade' }),
     share_id: uuid('share_id').notNull().references(() => space_shares.id, { onDelete: 'cascade' }),
@@ -79,6 +87,7 @@ export const procedure_members = pgTable('procedure_members', {
     primaryKey({ columns: [table.procedure_id, table.share_id] })
 ]);
 
+// Appointments schema
 export const appointments = pgTable('appointments', {
     id: uuid('id').primaryKey().defaultRandom(),
     user_id: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),

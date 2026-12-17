@@ -1,3 +1,4 @@
+// Add all the schema files here so that they can be imported from a single location
 export * from './users.js';
 export * from './procedures.js';
 export * from './vault.js';

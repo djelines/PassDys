@@ -1,12 +1,14 @@
-import { boolean, customType, integer, pgEnum, pgTable, primaryKey, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
+import { boolean, integer, pgTable, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 import { users, life_stage } from "./users.js";
 
+// Needs schema card 
 export const need_cards = pgTable('need_cards', {
     user_id: uuid('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }),
     school: varchar('school', { length: 100 }), 
     updated_at: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow().$onUpdate(() => new Date()),
 });
 
+// Needs schema
 export const needs = pgTable('needs', {
     id: uuid('id').primaryKey().defaultRandom(),
     user_id: uuid('user_id').notNull().references(() => need_cards.user_id, { onDelete: 'cascade' }),
@@ -15,6 +17,7 @@ export const needs = pgTable('needs', {
     position: integer('position').notNull(),
 });
 
+// Needs suggestions schema
 export const need_suggestions = pgTable('need_suggestions', {
     id: uuid('id').primaryKey().defaultRandom(),
     life_stage: life_stage('life_stage').notNull(),
@@ -22,6 +25,7 @@ export const need_suggestions = pgTable('need_suggestions', {
     position: integer('position').notNull(),
 });
 
+// Needs card links schema
 export const card_links = pgTable('card_links', {
     id: uuid('id').primaryKey().defaultRandom(),
     user_id: uuid('user_id').notNull().references(() => need_cards.user_id, { onDelete: 'cascade' }),

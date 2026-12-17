@@ -1,11 +1,13 @@
 import { pgEnum, pgTable, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 import { users } from "./users.js";
 
+// Discussion tool schema 
 export const discussion_tool = pgEnum('discussion_tool', ['chat', 'homework']);
 export const message_author = pgEnum('message_author', ['user', 'lio']);
 export const message_type = pgEnum('message_type', ['instruction', 'simple', 'step', 'hint', 'end']);
 export const tool_name = pgEnum('tool_name', ['write_email', 'homework', 'read', 'write', 'calculate', 'organize', 'rephrase', 'practice']);
 
+// Discussions and messages schema
 export const discussions = pgTable('discussions', {
     id: uuid('id').primaryKey().defaultRandom(),
     user_id: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),

@@ -1,5 +1,6 @@
 import { boolean, integer, pgEnum, pgTable, primaryKey, timestamp, unique, uuid, varchar, type AnyPgColumn } from "drizzle-orm/pg-core";
 
+// Users schema enumerations
 export const user_role = pgEnum('user_role', ['child', 'adult', 'parent']);
 export const life_stage = pgEnum('life_stage', ['primary', 'middle_school', 'high_school', 'higher_ed', 'working']);
 export const font = pgEnum('font', ['atkinson', 'figtree', 'opendyslexic']); 
@@ -11,7 +12,7 @@ export const reading_guide = pgEnum('reading_guide', ['none', 'ruler', 'mask']);
 export const difficulty = pgEnum('difficulty', ['read', 'write', 'count', 'speak', 'organize']);
 export const share_role = pgEnum('share_role', ['parent', 'teacher', 'carer', 'guest']);
 
-
+// Users schema
 export const users = pgTable('users', {
     id: uuid('id').primaryKey().defaultRandom(),
     first_name: varchar('first_name', { length: 100 }).notNull(),
@@ -30,6 +31,7 @@ export const users = pgTable('users', {
     updated_at: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow().$onUpdate(() => new Date()),
 });
 
+// Users schema settings
 export const settings = pgTable('settings', {
     user_id: uuid('user_id').primaryKey().references((): AnyPgColumn => users.id, { onDelete: 'cascade' }),
     font: font('font').notNull().default('atkinson'),
@@ -48,6 +50,7 @@ export const settings = pgTable('settings', {
     updated_at: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow().$onUpdate(() => new Date())
 });
 
+// Users schema difficulties
 export const user_difficulties = pgTable('user_difficulties', {
     user_id: uuid('user_id').notNull().references((): AnyPgColumn => users.id, { onDelete: 'cascade' }),
     difficulty: difficulty('difficulty').notNull(),  
@@ -55,6 +58,7 @@ export const user_difficulties = pgTable('user_difficulties', {
     primaryKey({ columns: [table.user_id, table.difficulty] })
 ]); 
 
+// Users schema space shares
 export const space_shares = pgTable('space_shares', {
     id: uuid('id').primaryKey().defaultRandom(),
     owner_id: uuid('owner_id').notNull().references((): AnyPgColumn => users.id, { onDelete: 'cascade' }),

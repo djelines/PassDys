@@ -1,0 +1,1 @@
+ALTER TYPE "public"."dys_type" ADD VALUE 'dysphasia';
