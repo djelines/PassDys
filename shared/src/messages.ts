@@ -17,5 +17,9 @@ export const MESSAGES = {
     under15Required: 'Indique si tu as moins de 15 ans.',
     difficultiesInvalid: 'Choisis tes difficultés dans la liste.',
     difficultiesDuplicate: 'Tu as choisi la même difficulté deux fois.',
+    fontInvalid: 'Choisis une police dans la liste.',
+    textSizeInvalid: 'Choisis une taille de texte dans la liste.',
+    spacingInvalid: 'Choisis un espacement dans la liste.',
+    highContrastInvalid: 'Indique si tu veux le contraste renforcé.',
     healthConsentRequired: 'Le consentement santé doit être accepté.',
 };

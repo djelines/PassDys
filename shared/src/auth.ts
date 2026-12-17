@@ -14,6 +14,12 @@ export const SignupSchema = z.object({
     points_enabled: z.boolean().optional(),
     under_15: z.boolean(MESSAGES.under15Required),
     difficulties: z.array(z.enum(['read', 'write', 'count', 'speak', 'organize'], MESSAGES.difficultiesInvalid)).refine((v) => new Set(v).size === v.length, MESSAGES.difficultiesDuplicate).default([]),
+    settings: z.object({
+        font: z.enum(['atkinson', 'figtree', 'opendyslexic'], MESSAGES.fontInvalid).optional(),
+        text_size: z.enum(['normal', 'large', 'extra_large'], MESSAGES.textSizeInvalid).optional(),
+        spacing: z.enum(['normal', 'wide', 'extra_wide'], MESSAGES.spacingInvalid).optional(),
+        high_contrast: z.boolean(MESSAGES.highContrastInvalid).optional(),
+    }).default({}),
     health_consent: z.literal(true, MESSAGES.healthConsentRequired),
 });
 

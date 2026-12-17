@@ -33,6 +33,15 @@ export class AuthRepository {
   }
 
   /**
+   * Inserts the settings row of a user; choices not sent take the database defaults.
+   * @param userId - the user's uuid
+   * @param settings - the reading comfort chosen at signup, possibly empty
+   */
+  async createSettings(userId: string, settings: SignupSchemaType["settings"]) {
+    await this.db.insert(schema.settings).values({ user_id: userId, ...settings });
+  }
+
+  /**
    * Returns the user with this email, or undefined.
    * A select always returns a list of rows, so we keep the first one.
    * @param email - the email to look for
@@ -61,6 +70,16 @@ export class AuthRepository {
   async findDifficultiesByUserId(userId: string) {
     const rows = await this.db.select().from(schema.user_difficulties).where(eq(schema.user_difficulties.user_id, userId));
     return rows.map((row) => row.difficulty);
+  }
+
+  /**
+   * Returns the settings row of a user, or undefined.
+   * @param userId - the user's uuid
+   * @returns the user's settings, or undefined if the user has no settings row
+   */
+  async findSettingsByUserId(userId: string) {
+    const [settings] = await this.db.select().from(schema.settings).where(eq(schema.settings.user_id, userId)).limit(1);
+    return settings;
   }
 
   /**

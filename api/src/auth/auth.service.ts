@@ -36,6 +36,9 @@ export class AuthService {
         // Insert the difficulties chosen at signup, if any
         await this.authRepository.createDifficulties(user.id, input.difficulties);
         
+        // Insert the settings chosen at signup, if any
+        await this.authRepository.createSettings(user.id, input.settings);
+
         return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
     }
 
@@ -62,7 +65,7 @@ export class AuthService {
     /**
      * Returns the account of the logged-in person.
      * @param userId - the id read from the JWT by the guard
-     * @returns the user, without the password hash
+     * @returns the user without the password hash, with their difficulties and settings
      */
     async me(userId: string) {
         const user = await this.authRepository.findUserById(userId);
@@ -70,7 +73,8 @@ export class AuthService {
             throw new NotFoundException("Utilisateur introuvable.");
         }
         const difficulties = await this.authRepository.findDifficultiesByUserId(user.id);
-        return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at, difficulties};
+        const settings = await this.authRepository.findSettingsByUserId(user.id);
+        return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at, difficulties, settings};
     }
 
     
