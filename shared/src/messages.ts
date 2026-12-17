@@ -1,0 +1,17 @@
+/**
+ * Error messages shown in the app when a form is invalid, in French.
+ */
+export const MESSAGES = {
+    firstNameRequired: 'Le prénom est obligatoire.',
+    firstNameTooLong: 'Le prénom doit faire au plus 100 caractères.',
+    emailInvalid: "L'adresse e-mail n'est pas valide.",
+    emailTooLong: "L'adresse e-mail doit faire au plus 254 caractères.",
+    passwordTooShort: 'Le mot de passe doit faire au moins 12 caractères.',
+    passwordTooLong: 'Le mot de passe doit faire au plus 128 caractères.',
+    passwordDigit: 'Le mot de passe doit contenir au moins un chiffre.',
+    passwordSymbol: 'Le mot de passe doit contenir au moins un symbole.',
+    roleInvalid: 'Choisis un profil : enfant, adulte ou parent.',
+    lifeStageInvalid: 'Choisis une étape de vie dans la liste.',
+    under15Required: 'Indique si tu as moins de 15 ans.',
+    healthConsentRequired: 'Le consentement santé doit être accepté.',
+};

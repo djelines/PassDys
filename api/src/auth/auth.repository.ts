@@ -1,0 +1,32 @@
+import { Inject, Injectable } from "@nestjs/common";
+import { DB } from "../db/db.module.js";
+import { eq } from "drizzle-orm";
+import * as schema from '../db/schema/index.js';
+import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+import { users } from "../db/schema/index.js";
+
+@Injectable()
+export class AuthRepository {
+  constructor(@Inject(DB) private readonly db: NodePgDatabase<typeof schema>) {}
+
+  /**
+   * Returns the user with this email, or undefined.
+   * A select always returns a list of rows, so we keep the first one.
+   * @param email - the email to look for
+   * @returns the user row, or undefined if no user has this email
+   */
+  async findUserByEmail(email: string) {
+    const [user] = await this.db.select().from(users).where(eq(users.email, email)).limit(1);
+    return user;
+  }
+
+  /**
+   * Inserts a user and returns the created row.
+   * @param data - the columns to insert, password already hashed
+   * @returns the created user, with the values filled by the database (id, created_at...)
+   */
+  async createUser(data:typeof users.$inferInsert) {
+    const [newUser] = await this.db.insert(users).values(data).returning();
+    return newUser;
+  }
+}

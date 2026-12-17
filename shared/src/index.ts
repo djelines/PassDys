@@ -1,3 +1,4 @@
 // Zod schemas shared by web and api: every schema exported here can be imported
 // from both projects with `import { ... } from '@pass-dys/shared'`.
-export {};
+export * from './auth.js';
+
