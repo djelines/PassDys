@@ -32,7 +32,10 @@ export class AuthService {
         if (!user) {
             throw new ConflictException("Un compte avec cet email existe déjà.");
         }
-
+        
+        // Insert the difficulties chosen at signup, if any
+        await this.authRepository.createDifficulties(user.id, input.difficulties);
+        
         return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
     }
 
@@ -40,7 +43,7 @@ export class AuthService {
      * Logs a person in: finds the user by email and checks the password against its hash.
      * Same error for an unknown email and a wrong password, so nobody can tell which emails have an account.
      * @param input - the login data, already validated by LoginSchema
-     * @returns a signed JWT (valid 1 h, holding only the user id) and the user, without the password hash
+     * @returns a signed JWT (valid 1 h, holding only the user id); the profile is read with GET /auth/me
      */
     async login(input: LoginSchemaType) {
         const user = await this.authRepository.findUserByEmail(input.email);
@@ -53,7 +56,7 @@ export class AuthService {
         }
         await this.authRepository.updateLastLogin(user.id);
         const token = await this.jwtService.signAsync({ sub: user.id});
-        return {token, id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
+        return {token};
     }
 
     /**
@@ -66,7 +69,8 @@ export class AuthService {
         if (!user) {
             throw new NotFoundException("Utilisateur introuvable.");
         }
-        return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
+        const difficulties = await this.authRepository.findDifficultiesByUserId(user.id);
+        return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at, difficulties};
     }
 
     

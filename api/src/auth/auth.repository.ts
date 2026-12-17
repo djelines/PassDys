@@ -4,10 +4,33 @@ import { eq } from "drizzle-orm";
 import * as schema from '../db/schema/index.js';
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { users } from "../db/schema/index.js";
+import type { SignupSchemaType } from "@pass-dys/shared";
 
 @Injectable()
 export class AuthRepository {
   constructor(@Inject(DB) private readonly db: NodePgDatabase<typeof schema>) {}
+
+  /**
+   * Inserts a user and returns the created row, or undefined if the email is already taken.
+   * @param data - the columns to insert, password already hashed
+   * @returns the created user, with the values filled by the database (id, created_at...), or undefined if the email is taken
+   */
+  async createUser(data:typeof users.$inferInsert) {
+    const [newUser] = await this.db.insert(users).values(data).onConflictDoNothing({ target: users.email }).returning();
+    return newUser;
+  }
+
+  /**
+   * Inserts the difficulties chosen at signup, one row per difficulty; does nothing if the list is empty.
+   * @param userId - the user's uuid
+   * @param difficulties - the difficulties chosen at signup, already validated by SignupSchema
+   */
+  async createDifficulties(userId: string, difficulties: SignupSchemaType["difficulties"]) {
+    if (difficulties.length === 0) {
+      return;
+    }
+    await this.db.insert(schema.user_difficulties).values(difficulties.map((difficulty) => ({ user_id: userId, difficulty })));
+  }
 
   /**
    * Returns the user with this email, or undefined.
@@ -31,16 +54,19 @@ export class AuthRepository {
   }
 
   /**
-   * Inserts a user and returns the created row, or undefined if the email is already taken.
-   * @param data - the columns to insert, password already hashed
-   * @returns the created user, with the values filled by the database (id, created_at...), or undefined if the email is taken
+   * Returns the difficulties a user chose, as a plain list.
+   * @param userId - the user's uuid
+   * @returns the difficulties, empty if the user chose none
    */
-  async createUser(data:typeof users.$inferInsert) {
-    const [newUser] = await this.db.insert(users).values(data).onConflictDoNothing({ target: users.email }).returning();
-    return newUser;
+  async findDifficultiesByUserId(userId: string) {
+    const rows = await this.db.select().from(schema.user_difficulties).where(eq(schema.user_difficulties.user_id, userId));
+    return rows.map((row) => row.difficulty);
   }
 
-
+  /**
+   * Saves the current date as the user's last login.
+   * @param userId - the user's uuid
+   */
   async updateLastLogin(userId: string) {
     await this.db.update(users).set({ last_login_at: new Date() }).where(eq(users.id, userId));
   }

@@ -13,6 +13,7 @@ export const SignupSchema = z.object({
     life_stage: z.enum(['primary', 'middle_school', 'high_school', 'higher_ed', 'working'], MESSAGES.lifeStageInvalid).optional(),
     points_enabled: z.boolean().optional(),
     under_15: z.boolean(MESSAGES.under15Required),
+    difficulties: z.array(z.enum(['read', 'write', 'count', 'speak', 'organize'], MESSAGES.difficultiesInvalid)).refine((v) => new Set(v).size === v.length, MESSAGES.difficultiesDuplicate).default([]),
     health_consent: z.literal(true, MESSAGES.healthConsentRequired),
 });
 

@@ -32,7 +32,7 @@ export class AuthController {
     /**
      * Logs a person in from the validated email and password.
      * @param body - the login data, validated by LoginSchema
-     * @returns the user, without the password hash
+     * @returns a signed JWT; the profile is read with GET /auth/me
      */
     @Post("login")
     @HttpCode(200)

@@ -15,5 +15,7 @@ export const MESSAGES = {
     roleInvalid: 'Choisis un profil : enfant, adulte ou parent.',
     lifeStageInvalid: 'Choisis une étape de vie dans la liste.',
     under15Required: 'Indique si tu as moins de 15 ans.',
+    difficultiesInvalid: 'Choisis tes difficultés dans la liste.',
+    difficultiesDuplicate: 'Tu as choisi la même difficulté deux fois.',
     healthConsentRequired: 'Le consentement santé doit être accepté.',
 };
