@@ -7,7 +7,7 @@ export const message_author = pgEnum('message_author', ['user', 'lio']);
 export const message_type = pgEnum('message_type', ['instruction', 'simple', 'step', 'hint', 'end']);
 export const tool_name = pgEnum('tool_name', ['write_email', 'homework', 'read', 'write', 'calculate', 'organize', 'rephrase', 'practice']);
 
-// Discussions and messages schema
+// Conversations between a user and Lio, by tool.
 export const discussions = pgTable('discussions', {
     id: uuid('id').primaryKey().defaultRandom(),
     user_id: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
@@ -16,6 +16,7 @@ export const discussions = pgTable('discussions', {
     created_at: timestamp('created_at', {withTimezone: true}).notNull().defaultNow(),
 });
 
+// Messages of a conversation, written by the user or by Lio.
 export const messages = pgTable('messages', {
     id: uuid('id').primaryKey().defaultRandom(),
     discussion_id: uuid('discussion_id').notNull().references(() => discussions.id, { onDelete: 'cascade' }),

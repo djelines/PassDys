@@ -11,7 +11,7 @@ const bytea = customType<{ data: Buffer }>({
 // Vault schema enumerations
 export const document_type = pgEnum('document_type', ['pdf', 'image', 'text']);
 
-// Vault schema
+// Vault folders of a user.
 export const folders = pgTable('folders', {
     id: uuid('id').primaryKey().defaultRandom(),
     user_id: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
@@ -20,7 +20,7 @@ export const folders = pgTable('folders', {
     created_at: timestamp('created_at', {withTimezone: true}).notNull().defaultNow(),
 });
 
-// Vault schema document 
+// Document metadata; the encrypted file itself is in S3 storage.
 export const documents = pgTable('documents', {
     id: uuid('id').primaryKey().defaultRandom(),
     folder_id: uuid('folder_id').notNull().references(() => folders.id, { onDelete: 'cascade' }),
@@ -33,7 +33,7 @@ export const documents = pgTable('documents', {
     added_at: timestamp('added_at', {withTimezone: true}).notNull().defaultNow(),
 });
 
-// Vault schema document shares
+// Documents shared with a person, revocable one by one.
 export const document_shares = pgTable('document_shares', {
     document_id: uuid('document_id').notNull().references(() => documents.id, { onDelete: 'cascade' }),
     share_id: uuid('share_id').notNull().references(() => space_shares.id, { onDelete: 'cascade' }),

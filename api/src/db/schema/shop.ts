@@ -5,7 +5,7 @@ import { users } from "./users.js";
 export const article_category = pgEnum('article_category', ['read', 'write', 'count', 'organize', 'calm', 'app']);
 export const dys_type = pgEnum('dys_type', ['dyslexia', 'dysorthographia', 'dysgraphia', 'dyspraxia', 'dyscalculia', 'dysphasia']);
 
-// Shop schema
+// Shop articles; nothing is sold, only merchant links are shown.
 export const articles = pgTable('articles', {
     id: uuid('id').primaryKey().defaultRandom(),
     category: article_category('category').notNull(),
@@ -17,7 +17,7 @@ export const articles = pgTable('articles', {
     price_checked_at: date('price_checked_at').notNull(),
 });
 
-// Article dys types schema
+// Dys types an article can help with.
 export const article_dys_types = pgTable('article_dys_types', {
     article_id: uuid('article_id').notNull().references(() => articles.id, { onDelete: 'cascade' }),
     dys_type: dys_type('dys_type').notNull(),
@@ -25,7 +25,7 @@ export const article_dys_types = pgTable('article_dys_types', {
     primaryKey({ columns: [table.article_id, table.dys_type] })
 ]);
 
-// Offers schema
+// Merchant offers (price and link) for an article.
 export const offers = pgTable('offers', {
     id: uuid('id').primaryKey().defaultRandom(),
     article_id: uuid('article_id').notNull().references(() => articles.id, { onDelete: 'cascade' }),
@@ -35,7 +35,7 @@ export const offers = pgTable('offers', {
     detail: varchar('detail', { length: 100 }),
 });
 
-// User list items schema
+// Articles saved in a user's list.
 export const list_items = pgTable('list_items', {
     user_id: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
     article_id: uuid('article_id').notNull().references(() => articles.id, { onDelete: 'cascade' }),

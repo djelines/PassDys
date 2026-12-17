@@ -1,14 +1,14 @@
 import { boolean, integer, pgTable, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 import { users, life_stage } from "./users.js";
 
-// Needs schema card 
+// One need card per user, with the school shown on it.
 export const need_cards = pgTable('need_cards', {
     user_id: uuid('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }),
     school: varchar('school', { length: 100 }), 
     updated_at: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow().$onUpdate(() => new Date()),
 });
 
-// Needs schema
+// Needs written on a user's card, visible or hidden.
 export const needs = pgTable('needs', {
     id: uuid('id').primaryKey().defaultRandom(),
     user_id: uuid('user_id').notNull().references(() => need_cards.user_id, { onDelete: 'cascade' }),
@@ -17,7 +17,7 @@ export const needs = pgTable('needs', {
     position: integer('position').notNull(),
 });
 
-// Needs suggestions schema
+// Needs suggested for each life stage.
 export const need_suggestions = pgTable('need_suggestions', {
     id: uuid('id').primaryKey().defaultRandom(),
     life_stage: life_stage('life_stage').notNull(),
@@ -25,7 +25,7 @@ export const need_suggestions = pgTable('need_suggestions', {
     position: integer('position').notNull(),
 });
 
-// Needs card links schema
+// Dated, revocable links to share a need card; only the token hash is stored.
 export const card_links = pgTable('card_links', {
     id: uuid('id').primaryKey().defaultRandom(),
     user_id: uuid('user_id').notNull().references(() => need_cards.user_id, { onDelete: 'cascade' }),

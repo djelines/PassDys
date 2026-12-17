@@ -4,7 +4,7 @@ import { users } from "./users.js";
 // Places schema enumeration
 export const place_family = pgEnum('place_family', ['care', 'assessment', 'studies', 'reading', 'association']);
 
-// Places schema
+// Places curated by hand, with their source and verification date.
 export const places = pgTable('places', {
     id: uuid('id').primaryKey().defaultRandom(),
     name: varchar('name', { length: 150 }).notNull(),
@@ -19,7 +19,7 @@ export const places = pgTable('places', {
     created_at: timestamp('created_at', {withTimezone: true}).notNull().defaultNow(),
 });
 
-// Saved places schema
+// Places saved by a user.
 export const saved_places = pgTable('saved_places', {
     user_id: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
     place_id: uuid('place_id').notNull().references(() => places.id, { onDelete: 'cascade' }),
