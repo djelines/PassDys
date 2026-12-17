@@ -29,6 +29,9 @@ export class AuthService {
             under_15: input.under_15,
             health_consent_at: new Date(),
         });
+        if (!user) {
+            throw new ConflictException("Un compte avec cet email existe déjà.");
+        }
 
         return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
     }
@@ -48,6 +51,7 @@ export class AuthService {
         if (!valid) {
             throw new UnauthorizedException("Email ou mot de passe incorrect.");
         }
+        await this.authRepository.updateLastLogin(user.id);
         const token = await this.jwtService.signAsync({ sub: user.id});
         return {token, id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
     }
@@ -64,6 +68,8 @@ export class AuthService {
         }
         return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
     }
+
+    
 
 }
     

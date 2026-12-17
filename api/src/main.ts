@@ -6,7 +6,10 @@ import { AppModule } from './app.module.js';
 
 z.config(z.locales.fr());
 
-// Serves the API Swagger documentation on /docs.
+/**
+ * Serves the API Swagger documentation on /docs.
+ * @param app - the NestJS application to document
+ */
 function setupSwagger(app: INestApplication) {
   const config = new DocumentBuilder()
     .setTitle("API Pass'Dys")
@@ -17,7 +20,9 @@ function setupSwagger(app: INestApplication) {
   SwaggerModule.setup('docs', app, document);
 }
 
-// Creates the NestJS application and starts it on the configured port.
+/**
+ * Creates the NestJS application and starts it on the configured port.
+ */
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   if (process.env.NODE_ENV !== 'production') {

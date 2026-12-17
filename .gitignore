@@ -20,6 +20,7 @@ vite.config.ts.timestamp-*
 # Local working files
 CLAUDE.md
 CONTEXTE.md
+EVOLUTION.md
 .claude
 
 # Editor and system

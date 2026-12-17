@@ -31,12 +31,17 @@ export class AuthRepository {
   }
 
   /**
-   * Inserts a user and returns the created row.
+   * Inserts a user and returns the created row, or undefined if the email is already taken.
    * @param data - the columns to insert, password already hashed
-   * @returns the created user, with the values filled by the database (id, created_at...)
+   * @returns the created user, with the values filled by the database (id, created_at...), or undefined if the email is taken
    */
   async createUser(data:typeof users.$inferInsert) {
-    const [newUser] = await this.db.insert(users).values(data).returning();
+    const [newUser] = await this.db.insert(users).values(data).onConflictDoNothing({ target: users.email }).returning();
     return newUser;
+  }
+
+
+  async updateLastLogin(userId: string) {
+    await this.db.update(users).set({ last_login_at: new Date() }).where(eq(users.id, userId));
   }
 }
