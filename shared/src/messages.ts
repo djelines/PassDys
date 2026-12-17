@@ -4,8 +4,10 @@
 export const MESSAGES = {
     firstNameRequired: 'Le prénom est obligatoire.',
     firstNameTooLong: 'Le prénom doit faire au plus 100 caractères.',
+    emailRequired: "L'adresse e-mail est obligatoire.",
     emailInvalid: "L'adresse e-mail n'est pas valide.",
     emailTooLong: "L'adresse e-mail doit faire au plus 254 caractères.",
+    passwordRequired: 'Le mot de passe est obligatoire.',
     passwordTooShort: 'Le mot de passe doit faire au moins 12 caractères.',
     passwordTooLong: 'Le mot de passe doit faire au plus 128 caractères.',
     passwordDigit: 'Le mot de passe doit contenir au moins un chiffre.',

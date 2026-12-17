@@ -1,11 +1,12 @@
-import { ConflictException, Injectable } from "@nestjs/common";
+import { ConflictException, Injectable, UnauthorizedException } from "@nestjs/common";
 import { AuthRepository } from "./auth.repository.js";
-import { hash } from "argon2";
-import type { SignupSchemaType } from "@pass-dys/shared";
+import { hash, verify } from "argon2";
+import type { LoginSchemaType, SignupSchemaType } from "@pass-dys/shared";
+import { JwtService } from "@nestjs/jwt";
 
 @Injectable()
 export class AuthService {
-    constructor(private readonly authRepository: AuthRepository) {}
+    constructor(private readonly authRepository: AuthRepository, private readonly jwtService: JwtService) {}
     
     /**
      * Signs a person up: rejects a taken email, hashes the password, then creates the user.
@@ -30,6 +31,25 @@ export class AuthService {
         });
 
         return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
+    }
+
+    /**
+     * Logs a person in: finds the user by email and checks the password against its hash.
+     * Same error for an unknown email and a wrong password, so nobody can tell which emails have an account.
+     * @param input - the login data, already validated by LoginSchema
+     * @returns a signed JWT (valid 1 h, holding only the user id) and the user, without the password hash
+     */
+    async login(input: LoginSchemaType) {
+        const user = await this.authRepository.findUserByEmail(input.email);
+        if (!user) {
+            throw new UnauthorizedException("Email ou mot de passe incorrect.");
+        }
+        const valid = await verify(user.password_hash, input.password);
+        if (!valid) {
+            throw new UnauthorizedException("Email ou mot de passe incorrect.");
+        }
+        const token = await this.jwtService.signAsync({ sub: user.id});
+        return {token, id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
     }
 
 }
