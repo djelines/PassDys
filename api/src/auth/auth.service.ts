@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, UnauthorizedException } from "@nestjs/common";
+import { ConflictException, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
 import { AuthRepository } from "./auth.repository.js";
 import { hash, verify } from "argon2";
 import type { LoginSchemaType, SignupSchemaType } from "@pass-dys/shared";
@@ -50,6 +50,19 @@ export class AuthService {
         }
         const token = await this.jwtService.signAsync({ sub: user.id});
         return {token, id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
+    }
+
+    /**
+     * Returns the account of the logged-in person.
+     * @param userId - the id read from the JWT by the guard
+     * @returns the user, without the password hash
+     */
+    async me(userId: string) {
+        const user = await this.authRepository.findUserById(userId);
+        if (!user) {
+            throw new NotFoundException("Utilisateur introuvable.");
+        }
+        return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
     }
 
 }

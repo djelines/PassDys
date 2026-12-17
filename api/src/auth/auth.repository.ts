@@ -21,6 +21,16 @@ export class AuthRepository {
   }
 
   /**
+   * Returns the user with this id, or undefined.
+   * @param id - the user's uuid
+   * @returns the user row, or undefined if no user has this id
+   */
+  async findUserById(id: string) {
+    const [user] = await this.db.select().from(users).where(eq(users.id, id)).limit(1);
+    return user;
+  }
+
+  /**
    * Inserts a user and returns the created row.
    * @param data - the columns to insert, password already hashed
    * @returns the created user, with the values filled by the database (id, created_at...)

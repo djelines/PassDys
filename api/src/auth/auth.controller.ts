@@ -1,9 +1,10 @@
-import { BadRequestException, Controller, HttpCode, Post } from "@nestjs/common";
-import { ApiTags } from "@nestjs/swagger";
+import { BadRequestException, Controller, Get, HttpCode, Post, Req, UseGuards } from "@nestjs/common";
+import { ApiTags, ApiBearerAuth } from "@nestjs/swagger";
 import { ZBody } from "nest-zod/swagger";
 import { z } from "zod";
 import { AuthService } from "./auth.service.js";
 import { LoginSchema, type LoginSchemaType, SignupSchema, type SignupSchemaType } from "@pass-dys/shared";
+import { AuthGuard } from "@nestjs/passport";
 
 @ApiTags("auth")
 @Controller("auth")
@@ -45,5 +46,17 @@ export class AuthController {
         body: LoginSchemaType,
     ) {
         return this.authService.login(body);
+    }
+
+    /**
+     * Returns the account of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @returns the user, without the password hash
+     */
+    @Get("me")
+    @UseGuards(AuthGuard("jwt"))
+    @ApiBearerAuth()
+    me(@Req() req: {user : {userId: string}}) {
+        return this.authService.me(req.user.userId);
     }
 }
