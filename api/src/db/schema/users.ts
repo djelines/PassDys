@@ -31,6 +31,12 @@ export const users = pgTable('users', {
     updated_at: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow().$onUpdate(() => new Date()),
 });
 
+// Ids (jti) of JWTs revoked at logout, kept until the token expires.
+export const revoked_tokens = pgTable('revoked_tokens', {
+    jti: uuid('jti').primaryKey(),
+    expires_at: timestamp('expires_at', {withTimezone: true}).notNull(),
+});
+
 // Reading comfort and reminder settings, one row per user.
 export const settings = pgTable('settings', {
     user_id: uuid('user_id').primaryKey().references((): AnyPgColumn => users.id, { onDelete: 'cascade' }),

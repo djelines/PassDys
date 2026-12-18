@@ -3,6 +3,7 @@ import { AuthRepository } from "./auth.repository.js";
 import { hash, verify } from "argon2";
 import type { LoginSchemaType, SignupSchemaType } from "@pass-dys/shared";
 import { JwtService } from "@nestjs/jwt";
+import { randomUUID } from "node:crypto";
 
 @Injectable()
 export class AuthService {
@@ -46,7 +47,7 @@ export class AuthService {
      * Logs a person in: finds the user by email and checks the password against its hash.
      * Same error for an unknown email and a wrong password, so nobody can tell which emails have an account.
      * @param input - the login data, already validated by LoginSchema
-     * @returns a signed JWT (valid 1 h, holding only the user id); the profile is read with GET /auth/me
+     * @returns a signed JWT (valid 1 h, holding the user id and a unique jti); the profile is read with GET /auth/me
      */
     async login(input: LoginSchemaType) {
         const user = await this.authRepository.findUserByEmail(input.email);
@@ -58,7 +59,7 @@ export class AuthService {
             throw new UnauthorizedException("Email ou mot de passe incorrect.");
         }
         await this.authRepository.updateLastLogin(user.id);
-        const token = await this.jwtService.signAsync({ sub: user.id});
+        const token = await this.jwtService.signAsync({ sub: user.id}, { jwtid: randomUUID() });
         return {token};
     }
 
@@ -75,6 +76,16 @@ export class AuthService {
         const difficulties = await this.authRepository.findDifficultiesByUserId(user.id);
         const settings = await this.authRepository.findSettingsByUserId(user.id);
         return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at, difficulties, settings};
+    }
+
+    /**
+     * Logs this device out: revokes the token it sent, then deletes the revoked tokens that have expired.
+     * @param jti - the unique id of the token to revoke
+     * @param exp - the token's expiry, in seconds since 1970 (JWT format)
+     */
+    async logout(jti: string, exp: number) {
+        await this.authRepository.revokeToken(jti, new Date(exp * 1000));
+        await this.authRepository.deleteExpiredTokens();
     }
 
     

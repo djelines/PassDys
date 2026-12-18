@@ -63,4 +63,16 @@ export class AuthController {
     me(@Req() req: {user : {userId: string}}) {
         return this.authService.me(req.user.userId);
     }
+
+    /**
+     * Logs this device out: the token sent is refused from now on; other devices stay logged in.
+     * @param req - the request, where the JWT guard put the token id and expiry
+     */
+    @Post("logout")
+    @HttpCode(204)
+    @UseGuards(AuthGuard("jwt"))
+    @ApiBearerAuth()
+    logout(@Req() req: {user: {jti: string, exp: number}}) {
+        return this.authService.logout(req.user.jti, req.user.exp);
+    }
 }

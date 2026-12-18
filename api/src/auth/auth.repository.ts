@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { DB } from "../db/db.module.js";
-import { eq } from "drizzle-orm";
+import { eq, lt } from "drizzle-orm";
 import * as schema from '../db/schema/index.js';
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { users } from "../db/schema/index.js";
@@ -88,5 +88,31 @@ export class AuthRepository {
    */
   async updateLastLogin(userId: string) {
     await this.db.update(users).set({ last_login_at: new Date() }).where(eq(users.id, userId));
+  }
+
+  /**
+   * Saves the id of a revoked token; does nothing if it is already revoked.
+   * @param jti - the token's unique id
+   * @param expiresAt - when the token expires, after which the row is no longer needed
+   */
+  async revokeToken(jti: string, expiresAt: Date) {
+    await this.db.insert(schema.revoked_tokens).values({ jti, expires_at: expiresAt }).onConflictDoNothing();
+  }
+
+  /**
+   * Deletes the revoked tokens that have expired: their signature already refuses them.
+   */
+  async deleteExpiredTokens() {
+    await this.db.delete(schema.revoked_tokens).where(lt(schema.revoked_tokens.expires_at, new Date()));
+  }
+
+  /**
+   * Tells whether a token was revoked at logout.
+   * @param jti - the token's unique id
+   * @returns true if the token is revoked
+   */
+  async isTokenRevoked(jti: string) {
+    const [row] = await this.db.select({ jti: schema.revoked_tokens.jti }).from(schema.revoked_tokens).where(eq(schema.revoked_tokens.jti, jti)).limit(1);
+    return row !== undefined;
   }
 }
