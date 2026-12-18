@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import type { INestApplication } from '@nestjs/common';
 import { z } from 'zod';
+import 'nest-zod/swagger';
 import { AppModule } from './app.module.js';
 
 z.config(z.locales.fr());

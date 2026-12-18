@@ -3,7 +3,7 @@ import { DB } from "../db/db.module.js";
 import { eq, lt } from "drizzle-orm";
 import * as schema from '../db/schema/index.js';
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
-import { users } from "../db/schema/index.js";
+import { users, user_difficulties, need_cards, revoked_tokens } from "../db/schema/index.js";
 import type { SignupSchemaType } from "@pass-dys/shared";
 
 @Injectable()
@@ -29,7 +29,7 @@ export class AuthRepository {
     if (difficulties.length === 0) {
       return;
     }
-    await this.db.insert(schema.user_difficulties).values(difficulties.map((difficulty) => ({ user_id: userId, difficulty })));
+    await this.db.insert(user_difficulties).values(difficulties.map((difficulty) => ({ user_id: userId, difficulty })));
   }
 
   /**
@@ -39,6 +39,26 @@ export class AuthRepository {
    */
   async createSettings(userId: string, settings: SignupSchemaType["settings"]) {
     await this.db.insert(schema.settings).values({ user_id: userId, ...settings });
+  }
+
+  /**
+   * Creates the empty need card of a user.
+   * @param userId - the user's uuid
+   */
+  async createNeedCard(userId:string){
+    await this.db.insert(need_cards).values({user_id:userId})
+  }
+
+  /**
+   * Inserts needs on a user's card, in the given order; does nothing if the list is empty.
+   * @param userId - the user's uuid, which is also the card's id
+   * @param needs - the need texts and whether each one is visible, already chosen by the service
+   */
+  async createNeeds(userId:string, needs:{text: string; visible: boolean}[]){
+    if (needs.length === 0){
+      return;
+    }
+    await this.db.insert(schema.needs).values(needs.map((need, index) => ({user_id:userId, text: need.text, visible: need.visible, position:index})));
   }
 
   /**
@@ -68,7 +88,7 @@ export class AuthRepository {
    * @returns the difficulties, empty if the user chose none
    */
   async findDifficultiesByUserId(userId: string) {
-    const rows = await this.db.select().from(schema.user_difficulties).where(eq(schema.user_difficulties.user_id, userId));
+    const rows = await this.db.select().from(user_difficulties).where(eq(user_difficulties.user_id, userId));
     return rows.map((row) => row.difficulty);
   }
 
@@ -96,14 +116,14 @@ export class AuthRepository {
    * @param expiresAt - when the token expires, after which the row is no longer needed
    */
   async revokeToken(jti: string, expiresAt: Date) {
-    await this.db.insert(schema.revoked_tokens).values({ jti, expires_at: expiresAt }).onConflictDoNothing();
+    await this.db.insert(revoked_tokens).values({ jti, expires_at: expiresAt }).onConflictDoNothing();
   }
 
   /**
    * Deletes the revoked tokens that have expired: their signature already refuses them.
    */
   async deleteExpiredTokens() {
-    await this.db.delete(schema.revoked_tokens).where(lt(schema.revoked_tokens.expires_at, new Date()));
+    await this.db.delete(revoked_tokens).where(lt(revoked_tokens.expires_at, new Date()));
   }
 
   /**
@@ -112,7 +132,7 @@ export class AuthRepository {
    * @returns true if the token is revoked
    */
   async isTokenRevoked(jti: string) {
-    const [row] = await this.db.select({ jti: schema.revoked_tokens.jti }).from(schema.revoked_tokens).where(eq(schema.revoked_tokens.jti, jti)).limit(1);
+    const [row] = await this.db.select({ jti: revoked_tokens.jti }).from(revoked_tokens).where(eq(revoked_tokens.jti, jti)).limit(1);
     return row !== undefined;
   }
 }

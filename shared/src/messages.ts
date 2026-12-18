@@ -31,5 +31,10 @@ export const MESSAGES = {
     appRemindersInvalid: "Indique si tu veux les rappels dans l'application.",
     emailRemindersInvalid: 'Indique si tu veux les rappels par e-mail.',
     settingsEmpty: 'Choisis au moins un réglage à modifier.',
+    needTextRequired: 'Écris ton besoin.',
+    needTextTooLong: 'Le besoin doit faire au plus 255 caractères.',
+    needIdInvalid: 'Ce besoin est introuvable.',
+    needVisibleInvalid: 'Indique si le besoin est visible sur la carte.',
+    needEmpty: 'Change au moins le texte ou la visibilité.',
     healthConsentRequired: 'Le consentement santé doit être accepté.',
 };

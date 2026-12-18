@@ -1,7 +1,7 @@
 import { ConflictException, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
 import { AuthRepository } from "./auth.repository.js";
 import { hash, verify } from "argon2";
-import type { LoginSchemaType, SignupSchemaType } from "@pass-dys/shared";
+import { NEED_SUGGESTIONS, type LoginSchemaType, type SignupSchemaType } from "@pass-dys/shared";
 import { JwtService } from "@nestjs/jwt";
 import { randomUUID } from "node:crypto";
 
@@ -40,6 +40,12 @@ export class AuthService {
         // Insert the settings chosen at signup, if any
         await this.authRepository.createSettings(user.id, input.settings);
 
+        // Create the need card, then fill it with the needs suggested for the chosen difficulties, if any
+        await this.authRepository.createNeedCard(user.id);
+        // For each chosen difficulty, take its suggested needs; only the first one of each difficulty is visible
+        const needs = input.difficulties.flatMap((difficulty)=> NEED_SUGGESTIONS[difficulty].map((text, index) => ({text, visible: index === 0})))
+        await this.authRepository.createNeeds(user.id, needs)
+        
         return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at};
     }
 

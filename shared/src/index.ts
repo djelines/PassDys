@@ -2,4 +2,5 @@
 // from both projects with `import { ... } from '@pass-dys/shared'`.
 export * from './auth.js';
 export * from './settings.js';
+export * from './needs.js';
 
