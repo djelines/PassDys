@@ -37,4 +37,7 @@ export const MESSAGES = {
     needVisibleInvalid: 'Indique si le besoin est visible sur la carte.',
     needEmpty: 'Change au moins le texte ou la visibilité.',
     healthConsentRequired: 'Le consentement santé doit être accepté.',
+    procedureNameRequired : 'Donne un nom à ta démarche.',
+    procedureNameTooLong : 'Le nom doit faire au plus 150 caractères.',
+    procedureIdInvalid : 'Cette démarche est introuvable.'
 };

@@ -7,9 +7,10 @@ import { DbModule } from './db/db.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { SettingsModule } from './settings/settings.module.js';
 import { NeedsModule } from './needs/needs.module.js';
+import { ProceduresModule } from './procedures/procedures.module.js';
 
 @Module({
-  imports: [DbModule, AuthModule, SettingsModule, NeedsModule, ThrottlerModule.forRoot({
+  imports: [DbModule, AuthModule, SettingsModule, NeedsModule, ProceduresModule, ThrottlerModule.forRoot({
       throttlers: [{ ttl: 60000, limit: 100 }],
       errorMessage: 'Trop de demandes. Réessaie dans une minute.',
     })],
