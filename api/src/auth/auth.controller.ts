@@ -18,7 +18,7 @@ export class AuthController {
      * @param body - the signup data, validated by SignupSchema
      * @returns the created user, without the password hash
      */
-    @Post("signup")
+    @Post("register")
     @Throttle({ default: { limit: 5 } })
     register(
         @ZBody(SignupSchema, {

@@ -19,6 +19,8 @@ export const SignupSchema = z.object({
         text_size: z.enum(['normal', 'large', 'extra_large'], MESSAGES.textSizeInvalid).optional(),
         spacing: z.enum(['normal', 'wide', 'extra_wide'], MESSAGES.spacingInvalid).optional(),
         high_contrast: z.boolean(MESSAGES.highContrastInvalid).optional(),
+        sound: z.boolean(MESSAGES.soundInvalid).optional(),
+        voice_speed: z.enum(['slow', 'normal', 'fast'], MESSAGES.voiceSpeedInvalid).optional(),
     }).default({}),
     health_consent: z.literal(true, MESSAGES.healthConsentRequired),
 });

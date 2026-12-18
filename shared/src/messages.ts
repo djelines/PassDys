@@ -21,5 +21,7 @@ export const MESSAGES = {
     textSizeInvalid: 'Choisis une taille de texte dans la liste.',
     spacingInvalid: 'Choisis un espacement dans la liste.',
     highContrastInvalid: 'Indique si tu veux le contraste renforcé.',
+    soundInvalid: 'Indique si tu veux le son.',
+    voiceSpeedInvalid: 'Choisis une vitesse de voix dans la liste.',
     healthConsentRequired: 'Le consentement santé doit être accepté.',
 };
