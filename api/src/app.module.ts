@@ -5,9 +5,10 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { DbModule } from './db/db.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { SettingsModule } from './settings/settings.module.js';
 
 @Module({
-  imports: [DbModule, AuthModule, ThrottlerModule.forRoot({
+  imports: [DbModule, AuthModule, SettingsModule, ThrottlerModule.forRoot({
       throttlers: [{ ttl: 60000, limit: 100 }],
       errorMessage: 'Trop de demandes. Réessaie dans une minute.',
     })],

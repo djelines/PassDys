@@ -23,5 +23,13 @@ export const MESSAGES = {
     highContrastInvalid: 'Indique si tu veux le contraste renforcé.',
     soundInvalid: 'Indique si tu veux le son.',
     voiceSpeedInvalid: 'Choisis une vitesse de voix dans la liste.',
+    themeInvalid: 'Choisis un thème dans la liste.',
+    readingGuideInvalid: 'Choisis un guide de lecture dans la liste.',
+    underlinedLinksInvalid: 'Indique si tu veux les liens soulignés.',
+    largeCursorInvalid: 'Indique si tu veux un grand curseur.',
+    reducedMotionInvalid: 'Indique si tu veux réduire les animations.',
+    appRemindersInvalid: "Indique si tu veux les rappels dans l'application.",
+    emailRemindersInvalid: 'Indique si tu veux les rappels par e-mail.',
+    settingsEmpty: 'Choisis au moins un réglage à modifier.',
     healthConsentRequired: 'Le consentement santé doit être accepté.',
 };
