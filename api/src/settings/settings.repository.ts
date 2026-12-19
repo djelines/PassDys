@@ -31,7 +31,7 @@ export class SettingsRepository {
      * @param userId - the user's uuid, read from the JWT
      * @returns the user's settings, or undefined if the user has no settings row
      */
-    async findByUserId(userId: string) {
+    async findSettingsByUserId(userId: string) {
         const [userSetting] = await this.db.select(settingColumns).from(settings).where(eq(settings.user_id, userId)).limit(1);
         return userSetting;
     }
@@ -42,7 +42,7 @@ export class SettingsRepository {
      * @param data - the settings to change, already validated by UpdateSettingsSchema
      * @returns the updated settings, or undefined if the user has no settings row
      */
-    async updateByUserId(userId: string, data: UpdateSettingsSchemaType){
+    async updateSettingsByUserId(userId: string, data: UpdateSettingsSchemaType){
         const [userSetting] = await this.db.update(settings).set(data).where(eq(settings.user_id, userId)).returning(settingColumns);
         return userSetting; 
     }

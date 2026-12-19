@@ -1,4 +1,4 @@
-import { CreateProcedureSchema, ProcedureIdSchema, type CreateProcedureSchemaType } from '@pass-dys/shared';
+import { ColumnIdSchema, CreateColumnSchema, type CreateColumnSchemaType, CreateProcedureSchema, ProcedureIdSchema, type CreateProcedureSchemaType } from '@pass-dys/shared';
 import z from 'zod';
 import { BadRequestException, Controller, Delete, Get, HttpCode, Patch, Post, Req, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
@@ -19,20 +19,20 @@ export class ProceduresController{
     @Get()
     @UseGuards(AuthGuard('jwt'))
     @ApiBearerAuth()
-    findMine(@Req() req: {user : {userId: string}}){
-        return this.proceduresService.findMine(req.user.userId)
+    findMyProcedures(@Req() req: {user : {userId: string}}){
+        return this.proceduresService.findMyProcedures(req.user.userId)
     }
 
     /**
      * Returns one procedure of the person who sent a valid token.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
-     * @returns the procedure
+     * @returns the procedure with its columns
      */
     @Get(':id')
     @UseGuards(AuthGuard('jwt'))
     @ApiBearerAuth()
-    findOneMine(@Req() req: {user : {userId : string}}, 
+    findMyProcedure(@Req() req: {user : {userId : string}}, 
         @ZParam('id', ProcedureIdSchema,{
                 validation: {
                     exceptionFactory: (error) =>
@@ -42,7 +42,7 @@ export class ProceduresController{
             id: string
         ){
             
-        return this.proceduresService.findOneMine(req.user.userId, id)
+        return this.proceduresService.findMyProcedureWithColumns(req.user.userId, id)
         
     }
     
@@ -56,7 +56,7 @@ export class ProceduresController{
     @Post()
     @UseGuards(AuthGuard('jwt'))
     @ApiBearerAuth()
-    createMine(@Req() req: {user : {userId: string}}, 
+    createMyProcedure(@Req() req: {user : {userId: string}}, 
         @ZBody(CreateProcedureSchema, {
                 validation: {
                     exceptionFactory: (error) =>
@@ -66,8 +66,40 @@ export class ProceduresController{
             body: CreateProcedureSchemaType
         ){
         
-        return this.proceduresService.createMine(req.user.userId, body) 
+        return this.proceduresService.createMyProcedure(req.user.userId, body) 
     }
+
+    /**
+     * Adds a column to a procedure of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param body - the column's name, validated by CreateColumnSchema
+     * @returns the created column
+     */
+    @Post(':id/columns')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    createMyColumn(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            id: string,
+        @ZBody(CreateColumnSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            body: CreateColumnSchemaType
+        ){
+            return this.proceduresService.createMyColumn(req.user.userId, id, body) 
+        }
+        
+
+
 
     /**
      * Renames a procedure of the person who sent a valid token.
@@ -79,7 +111,7 @@ export class ProceduresController{
     @Patch(':id')
     @UseGuards(AuthGuard('jwt'))
     @ApiBearerAuth()
-    updateMine(@Req() req:{user : {userId: string}},
+    updateMyProcedure(@Req() req:{user : {userId: string}},
     @ZParam('id', ProcedureIdSchema, {
                 validation: {
                     exceptionFactory: (error) =>
@@ -95,7 +127,44 @@ export class ProceduresController{
             })
             body: CreateProcedureSchemaType
         ){
-        return this.proceduresService.updateMine(req.user.userId, id, body)
+        return this.proceduresService.updateMyProcedure(req.user.userId, id, body)
+    }
+
+    /**
+     * Renames a column of a procedure of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param columnId - the column's uuid, read from the URL and validated by ColumnIdSchema
+     * @param body - the new name, validated by CreateColumnSchema
+     * @returns the updated column
+     */
+    @Patch(':id/columns/:columnId')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    updateMyColumn(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            id: string,
+        @ZParam('columnId', ColumnIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            columnId: string,
+        @ZBody(CreateColumnSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            body: CreateColumnSchemaType
+        ){
+        return this.proceduresService.updateMyColumn(req.user.userId, id, columnId, body)
     }
 
 
@@ -108,7 +177,7 @@ export class ProceduresController{
     @HttpCode(204)
     @UseGuards(AuthGuard('jwt'))
     @ApiBearerAuth()
-    removeMine(@Req() req: {user: {userId: string}}, 
+    removeMyProcedure(@Req() req: {user: {userId: string}}, 
     @ZParam('id', ProcedureIdSchema, {
             validation: { 
                 exceptionFactory: (error)=>
@@ -117,7 +186,39 @@ export class ProceduresController{
         })
         id: string
     ){
-        return this.proceduresService.removeMine(req.user.userId, id)
+        return this.proceduresService.removeMyProcedure(req.user.userId, id)
     }
+
+    /**
+     * Deletes a column of a procedure of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param columnId - the column's uuid, read from the URL and validated by ColumnIdSchema
+     */
+    @Delete(':id/columns/:columnId')
+    @HttpCode(204)
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    removeMyColumn(@Req() req: {user: {userId: string}}, 
+    @ZParam('id', ProcedureIdSchema, {
+            validation: { 
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        id: string, 
+        @ZParam('columnId', ColumnIdSchema, {
+            validation: { 
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        columnId : string
+    ){
+        return this.proceduresService.removeMyColumn(req.user.userId, id, columnId)
+    }
+
+
+
 
 }

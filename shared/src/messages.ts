@@ -39,5 +39,8 @@ export const MESSAGES = {
     healthConsentRequired: 'Le consentement santé doit être accepté.',
     procedureNameRequired : 'Donne un nom à ta démarche.',
     procedureNameTooLong : 'Le nom doit faire au plus 150 caractères.',
-    procedureIdInvalid : 'Cette démarche est introuvable.'
+    procedureIdInvalid : 'Cette démarche est introuvable.',
+    columnNameRequired : 'Donne un nom à ta colonne.',
+    columnNameTooLong : 'Le nom doit faire au plus 150 caractères.',
+    columnIdInvalid : 'Cette colonne est introuvable.'
 };

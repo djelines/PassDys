@@ -19,8 +19,8 @@ export class SettingsController{
     @Get()
     @UseGuards(AuthGuard("jwt"))
     @ApiBearerAuth()
-    findMine(@Req() req: {user: {userId:string}}){
-        return this.settingsService.findMine(req.user.userId)
+    findMySettings(@Req() req: {user: {userId:string}}){
+        return this.settingsService.findMySettings(req.user.userId)
     }
 
     /**
@@ -32,7 +32,7 @@ export class SettingsController{
     @Patch()
     @UseGuards(AuthGuard("jwt"))
     @ApiBearerAuth()
-    updateMine(
+    updateMySettings(
         @Req() req: { user: { userId: string } },
         @ZBody(UpdateSettingsSchema, {
             validation : {
@@ -43,6 +43,6 @@ export class SettingsController{
         })
         body: UpdateSettingsSchemaType
     ){
-        return this.settingsService.updateMine(req.user.userId, body)
+        return this.settingsService.updateMySettings(req.user.userId, body)
     }
 }

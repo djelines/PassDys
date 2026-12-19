@@ -4,7 +4,6 @@ import { documents } from "./vault.js";
 
 // Procedures schema enumerations
 export const step_label = pgEnum('step_label', ['documents', 'appointment', 'mail', 'urgent']);
-export const step_status = pgEnum('step_status', ['todo', 'in_progress', 'waiting', 'done']);
 export const permission = pgEnum('permission', ['view', 'edit']);
 
 // Procedure templates (exams, PAP, PPS, MDPH, RQTH, job), suggested by life stage.
@@ -44,11 +43,20 @@ export const procedures = pgTable('procedures', {
     updated_at: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow().$onUpdate(() => new Date()),
 });
 
+// Columns of a procedure's board, added or removed by its owner.
+export const board_columns = pgTable("board_columns",{
+    id: uuid('id').primaryKey().defaultRandom(),
+    procedure_id: uuid('procedure_id').notNull().references(() => procedures.id, { onDelete: 'cascade' }),
+    name : varchar('name', { length: 150 }).notNull(),
+    position: integer('position').notNull(),
+
+}); 
+
 // Steps of a procedure, shown as cards on the 4-column board.
 export const steps = pgTable('steps', {
     id: uuid('id').primaryKey().defaultRandom(),
     procedure_id: uuid('procedure_id').notNull().references(() => procedures.id, { onDelete: 'cascade' }),
-    status: step_status('status').notNull().default('todo'),
+    column_id: uuid('column_id').notNull().references(() => board_columns.id, { onDelete: 'restrict' }),
     position: integer('position').notNull(),
     title: varchar('title', { length: 150 }).notNull(),
     description: text('description'),

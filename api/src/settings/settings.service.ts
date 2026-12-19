@@ -11,8 +11,8 @@ export class SettingsService {
      * @param userId - the id read from the JWT by the guard
      * @returns the user's settings, without user_id and updated_at
      */
-    async findMine(userId: string) {
-        const userSettings = await this.settingsRepository.findByUserId(userId);
+    async findMySettings(userId: string) {
+        const userSettings = await this.settingsRepository.findSettingsByUserId(userId);
         if (!userSettings){
             throw new NotFoundException("Réglages introuvables")
         }
@@ -25,8 +25,8 @@ export class SettingsService {
      * @param data - the settings to change, already validated by UpdateSettingsSchema
      * @returns the updated settings
      */
-    async updateMine(userId: string, data: UpdateSettingsSchemaType){
-        const userSetting = await this.settingsRepository.updateByUserId(userId, data)
+    async updateMySettings(userId: string, data: UpdateSettingsSchemaType){
+        const userSetting = await this.settingsRepository.updateSettingsByUserId(userId, data)
         if (!userSetting){
             throw new NotFoundException("Réglages introuvables")
         }

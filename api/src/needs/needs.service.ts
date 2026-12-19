@@ -11,7 +11,7 @@ export class NeedsService{
      * @param userId - the id read from the JWT by the guard
      * @returns the card's last update date and all its needs, in card order
      */
-    async findMine(userId:string){
+    async findMyCard(userId:string){
         const card = await this.needsRepository.findCardByUserId(userId)
         if (!card){
             throw new NotFoundException("Carte introuvable")
@@ -26,7 +26,7 @@ export class NeedsService{
      * @param data - the need text, already validated by CreateNeedSchema
      * @returns the created need
      */
-    async createMine(userId: string, data: CreateNeedSchemaType){
+    async createMyNeed(userId: string, data: CreateNeedSchemaType){
         const card = await this.needsRepository.findCardByUserId(userId)
         if (!card){
             throw new NotFoundException("Carte introuvable")
@@ -47,7 +47,7 @@ export class NeedsService{
      * @param data - the fields to change, already validated by UpdateNeedSchema
      * @returns the updated need
      */
-    async updateMine(userId: string, needId: string, data: UpdateNeedSchemaType){
+    async updateMyNeed(userId: string, needId: string, data: UpdateNeedSchemaType){
         const need = await this.needsRepository.updateNeed(userId, needId, data)
         if (!need){
             throw new NotFoundException("Besoin introuvable")
@@ -61,7 +61,7 @@ export class NeedsService{
      * @param userId - the id read from the JWT by the guard
      * @param needId - the need's uuid, already validated by NeedIdSchema
      */
-    async removeMine(userId: string, needId: string){
+    async removeMyNeed(userId: string, needId: string){
         const need = await this.needsRepository.deleteNeed(userId, needId)
         if (!need){
             throw new NotFoundException("Besoin introuvable")

@@ -19,8 +19,8 @@ export class NeedsController{
     @Get()
     @UseGuards(AuthGuard('jwt'))
     @ApiBearerAuth()
-    findMine(@Req() req: {user : {userId: string}}){
-        return this.needsService.findMine(req.user.userId)
+    findMyCard(@Req() req: {user : {userId: string}}){
+        return this.needsService.findMyCard(req.user.userId)
     }
 
     /**
@@ -32,7 +32,7 @@ export class NeedsController{
     @Post()
     @UseGuards(AuthGuard('jwt'))
     @ApiBearerAuth()
-    createMine(@Req() req: {user : {userId: string}}, 
+    createMyNeed(@Req() req: {user : {userId: string}}, 
     @ZBody(CreateNeedSchema, {
             validation: {
                 exceptionFactory: (error) =>
@@ -41,7 +41,7 @@ export class NeedsController{
         })
         body: CreateNeedSchemaType
     ){
-        return this.needsService.createMine(req.user.userId, body)
+        return this.needsService.createMyNeed(req.user.userId, body)
         
     }
 
@@ -55,7 +55,7 @@ export class NeedsController{
     @Patch(':id')
     @UseGuards(AuthGuard('jwt'))
     @ApiBearerAuth()
-    updateMine(@Req() req: {user : {userId: string}},
+    updateMyNeed(@Req() req: {user : {userId: string}},
     @ZParam('id', NeedIdSchema, {
             validation: {
                 exceptionFactory: (error) =>
@@ -72,7 +72,7 @@ export class NeedsController{
         })
         body: UpdateNeedSchemaType
     ){
-        return this.needsService.updateMine(req.user.userId, id ,body)
+        return this.needsService.updateMyNeed(req.user.userId, id ,body)
     }
 
     /**
@@ -84,7 +84,7 @@ export class NeedsController{
     @HttpCode(204)
     @UseGuards(AuthGuard('jwt'))
     @ApiBearerAuth()
-    removeMine(@Req() req: {user : {userId: string}},
+    removeMyNeed(@Req() req: {user : {userId: string}},
     @ZParam('id', NeedIdSchema, {
             validation: {
                 exceptionFactory: (error) =>
@@ -93,7 +93,7 @@ export class NeedsController{
         })
         id:string,
     ){
-        return this.needsService.removeMine(req.user.userId, id )
+        return this.needsService.removeMyNeed(req.user.userId, id )
     }
 
 }
