@@ -2,9 +2,9 @@ import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '../db/schema/index.js';
 import { Inject, Injectable } from '@nestjs/common';
 import { DB } from '../db/db.module.js';
-import { board_columns, procedures, steps } from '../db/schema/index.js';
-import { desc, eq, and, max, asc, count, sql, gt, gte, ne } from 'drizzle-orm';
-import type { CreateStepSchemaType, UpdateStepSchemaType } from '@pass-dys/shared';
+import { board_columns, procedures, steps, step_labels, labels, checklist_items } from '../db/schema/index.js';
+import { desc, eq, and, max, asc, count, sql, gt, gte, ne, or, isNull } from 'drizzle-orm';
+import type { CreateChecklistItemSchemaType, CreateLabelSchemaType, CreateStepSchemaType, UpdateStepSchemaType } from '@pass-dys/shared';
 
 const procedureColumns = {
   id: procedures.id,
@@ -23,6 +23,19 @@ const stepColumns = {
   due_date: steps.due_date,
   created_at: steps.created_at,
   updated_at: steps.updated_at,
+};
+
+const labelColumns = {
+  id: labels.id,
+  name: labels.name,
+  color: labels.color,
+};
+
+const checklistColumns = {
+  id: checklist_items.id,
+  text: checklist_items.text,
+  done: checklist_items.done,
+  position: checklist_items.position,
 };
 
 
@@ -90,6 +103,76 @@ export class ProceduresRepository{
     }
 
     /**
+     * Returns the labels of every step of a procedure.
+     * @param procedureId - the procedure's uuid
+     * @returns one row per label, with the step it is on; steps without labels do not appear
+     */
+    async findLabelsByProcedure(procedureId: string){
+        return await this.db.select({step_id: step_labels.step_id, ...labelColumns}).from(step_labels).innerJoin(labels, eq(labels.id, step_labels.label_id)).innerJoin(steps, eq(steps.id, step_labels.step_id)).where(eq(steps.procedure_id, procedureId)).orderBy(asc(labels.created_at), asc(labels.name))
+    }
+
+    /**
+     * Returns a procedure of a user that has exactly this name.
+     * @param ownerId - the user's uuid, read from the JWT
+     * @param name - the name to look for, already validated by CreateProcedureSchema
+     * @returns the procedure's id, or undefined if the user has no procedure with this name
+     */
+    async findProcedureByName(ownerId: string, name: string){
+        const [procedure] = await this.db.select({id: procedures.id}).from(procedures).where(and(eq(procedures.owner_id, ownerId), eq(procedures.name, name))).limit(1)
+        return procedure
+    }
+
+    /**
+     * Counts the steps in a column.
+     * @param columnId - the column's uuid
+     * @returns the number of steps, 0 if the column is empty
+     */
+    async countStepsInColumn(columnId: string){
+        const [row] = await this.db.select({ total: count() }).from(steps).where(eq(steps.column_id, columnId))
+        return row.total
+    }
+
+    /**
+     * Returns the highest step position in a column.
+     * @param columnId - the column's uuid
+     * @returns the highest position, or null if the column has no steps
+     */
+    async findLastStepPosition(columnId : string){
+        const [row] = await this.db.select({last : max(steps.position)}).from(steps).where(eq(steps.column_id, columnId))
+        return row.last
+    }
+
+    /**
+     * Returns the labels a user can use: the 4 default ones, then their own, oldest first, then by name.
+     * @param userId - the user's uuid, read from the JWT
+     * @returns the default labels and the user's labels
+     */
+    async findLabelsByUser(userId: string){
+        return await this.db.select(labelColumns).from(labels).where(or(isNull(labels.user_id), eq(labels.user_id, userId))).orderBy(asc(labels.created_at), asc(labels.name))
+    }
+
+    /**
+     * Returns one label if the user can use it: a default label or one of their own.
+     * @param userId - the user's uuid, read from the JWT
+     * @param labelId - the label's uuid
+     * @returns the label, or undefined if it does not exist or belongs to another user
+     */
+    async findLabelByUser(userId: string, labelId: string){
+        const [label] = await this.db.select(labelColumns).from(labels).where(and(eq(labels.id, labelId), or(isNull(labels.user_id), eq(labels.user_id, userId))))
+        return label
+    }
+
+    /**
+     * Returns the last position in the checklist of a step.
+     * @param stepId - the step's uuid, already checked by the service
+     * @returns the highest position, or null if the checklist is empty
+     */
+    async findLastChecklistPosition(stepId: string){
+        const [row] = await this.db.select({last : max(checklist_items.position)}).from(checklist_items).where(eq(checklist_items.step_id, stepId))
+        return row.last
+    }
+
+    /**
      * Inserts a new procedure for a user.
      * @param ownerId - the user's uuid, read from the JWT
      * @param name - the procedure's name, already validated by CreateProcedureSchema
@@ -137,6 +220,38 @@ export class ProceduresRepository{
     }
 
     /**
+     * Puts a label on a step; does nothing if the step already has it.
+     * @param stepId - the step's uuid, already checked by the service
+     * @param labelId - the label's uuid, already checked by the service
+     */
+    async addLabel(stepId: string, labelId: string){
+        await this.db.insert(step_labels).values({step_id: stepId, label_id: labelId}).onConflictDoNothing()
+    }
+
+    /**
+     * Inserts a new label for a user.
+     * @param userId - the user's uuid, read from the JWT
+     * @param data - the label's name and color, already validated by CreateLabelSchema
+     * @returns the created label
+     */
+    async createLabel(userId: string, data: CreateLabelSchemaType){
+        const [label] = await this.db.insert(labels).values({...data, user_id: userId}).returning(labelColumns)
+        return label
+    }
+
+    /**
+     * Inserts a new item in the checklist of a step, not checked.
+     * @param stepId - the step's uuid, already checked by the service
+     * @param data - the item's text, already validated by CreateChecklistItemSchema
+     * @param position - the item's place in the checklist, from 0 at the top
+     * @returns the created item
+     */
+    async createChecklistItem(stepId: string, data: CreateChecklistItemSchemaType, position: number){
+        const [item] = await this.db.insert(checklist_items).values({...data, step_id : stepId, position}).returning(checklistColumns)
+        return item
+    }
+
+    /**
      * Renames a procedure only if it belongs to the user.
      * @param ownerId - the user's uuid, read from the JWT
      * @param procedureId - the procedure's uuid, read from the URL
@@ -174,6 +289,30 @@ export class ProceduresRepository{
     }
 
     /**
+     * Puts a step in its new column, at its new place.
+     * @param stepId - the step's uuid, already checked by the service
+     * @param columnId - the target column's uuid, already checked by the service
+     * @param position - the step's new place in the column
+     * @returns the moved step
+     */
+    async moveStep(stepId: string, columnId: string, position: number){
+        const [step] = await this.db.update(steps).set({ column_id: columnId, position }).where(eq(steps.id, stepId)).returning(stepColumns)
+        return step
+    }
+
+    /**
+     * Checks or unchecks an item of the checklist of a step.
+     * @param stepId - the step's uuid, already checked by the service
+     * @param itemId - the item's uuid
+     * @param done - true to check the item, false to uncheck it
+     * @returns the updated item, or undefined if it does not exist or belongs to another step
+     */
+    async updateChecklistItem(stepId: string, itemId: string, done: boolean){
+        const [item] = await this.db.update(checklist_items).set({done}).where(and(eq(checklist_items.id, itemId), eq(checklist_items.step_id, stepId))).returning(checklistColumns)
+        return item
+    }
+
+    /**
      * Deletes a procedure only if it belongs to the user; its steps are deleted with it.
      * @param ownerId - the user's uuid, read from the JWT
      * @param procedureId - the procedure's uuid, read from the URL
@@ -206,17 +345,37 @@ export class ProceduresRepository{
         return step  
     }
 
-
+    /**
+     * Takes a label off a step; does nothing if the step does not have it.
+     * @param stepId - the step's uuid, already checked by the service
+     * @param labelId - the label's uuid, already checked by the service
+     */
+    async removeLabel(stepId: string, labelId: string){
+        await this.db.delete(step_labels).where(and(eq(step_labels.step_id, stepId), eq(step_labels.label_id, labelId)))
+    }
 
     /**
-     * Counts the steps in a column.
-     * @param columnId - the column's uuid
-     * @returns the number of steps, 0 if the column is empty
+     * Deletes a label of a user; the database takes it off every step that had it. A default label is never deleted, since it has no user_id.
+     * @param userId - the user's uuid, read from the JWT
+     * @param labelId - the label's uuid
+     * @returns the deleted label's id, or undefined if it does not exist, is a default label or belongs to another user
      */
-    async countStepsInColumn(columnId: string){
-        const [row] = await this.db.select({ total: count() }).from(steps).where(eq(steps.column_id, columnId))
-        return row.total
+    async deleteLabel(userId: string, labelId: string){
+        const [label] = await this.db.delete(labels).where(and(eq(labels.id, labelId), eq(labels.user_id, userId))).returning({id: labels.id})
+        return label
     }
+
+    /**
+     * Deletes an item of the checklist of a step.
+     * @param stepId - the step's uuid, already checked by the service
+     * @param itemId - the item's uuid
+     * @returns the deleted item's id, or undefined if it does not exist or belongs to another step
+     */
+    async deleteChecklistItem(stepId: string, itemId: string){
+        const [item] = await this.db.delete(checklist_items).where(and(eq(checklist_items.id, itemId), eq(checklist_items.step_id, stepId))).returning({id: checklist_items.id})
+        return item
+    }
+
 
     /**
      * Sets the procedure's last update date to now, so a change on its board moves it to the top of the list.
@@ -224,16 +383,6 @@ export class ProceduresRepository{
      */
     async touchProcedure(procedureId: string){
         await this.db.update(procedures).set({updated_at: new Date()}).where(eq(procedures.id, procedureId))
-    }
-
-    /**
-     * Returns the highest step position in a column.
-     * @param columnId - the column's uuid
-     * @returns the highest position, or null if the column has no steps
-     */
-    async findLastStepPosition(columnId : string){
-        const [row] = await this.db.select({last : max(steps.position)}).from(steps).where(eq(steps.column_id, columnId))
-        return row.last
     }
 
     /**
@@ -253,18 +402,6 @@ export class ProceduresRepository{
      */
     async shiftStepsDown(columnId: string, position: number, stepId: string){
         await this.db.update(steps).set({position: sql`${steps.position} + 1` }).where(and(eq(steps.column_id, columnId), gte(steps.position, position), ne(steps.id, stepId)))
-    }
-
-    /**
-     * Puts a step in its new column, at its new place.
-     * @param stepId - the step's uuid, already checked by the service
-     * @param columnId - the target column's uuid, already checked by the service
-     * @param position - the step's new place in the column
-     * @returns the moved step
-     */
-    async moveStep(stepId: string, columnId: string, position: number){
-        const [step] = await this.db.update(steps).set({ column_id: columnId, position }).where(eq(steps.id, stepId)).returning(stepColumns)
-        return step
     }
 
 

@@ -1,6 +1,6 @@
-import { ColumnIdSchema, CreateColumnSchema, type CreateColumnSchemaType, CreateProcedureSchema, ProcedureIdSchema, type CreateProcedureSchemaType, CreateStepSchema, type CreateStepSchemaType, StepIdSchema, UpdateStepSchema, type UpdateStepSchemaType, MoveStepSchema, type MoveStepSchemaType } from '@pass-dys/shared';
+import { ColumnIdSchema, CreateColumnSchema, type CreateColumnSchemaType, CreateProcedureSchema, ProcedureIdSchema, type CreateProcedureSchemaType, CreateStepSchema, type CreateStepSchemaType, StepIdSchema, UpdateStepSchema, type UpdateStepSchemaType, MoveStepSchema, type MoveStepSchemaType, CreateLabelSchema, type CreateLabelSchemaType, LabelIdSchema, CreateChecklistItemSchema, type CreateChecklistItemSchemaType, ChecklistItemIdSchema, UpdateChecklistItemSchema, type UpdateChecklistItemSchemaType } from '@pass-dys/shared';
 import z from 'zod';
-import { BadRequestException, Controller, Delete, Get, HttpCode, Patch, Post, Req, UseGuards } from '@nestjs/common';
+import { BadRequestException, Controller, Delete, Get, HttpCode, Patch, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { AuthGuard } from '@nestjs/passport';
 import { ProceduresService } from './procedures.service.js';
@@ -21,6 +21,60 @@ export class ProceduresController{
     @ApiBearerAuth()
     findMyProcedures(@Req() req: {user : {userId: string}}){
         return this.proceduresService.findMyProcedures(req.user.userId)
+    }
+
+    /**
+     * Returns the labels the person who sent a valid token can use. Declared before GET :id, so "labels" is not read as a procedure id.
+     * @param req - the request, where the JWT guard put the user id
+     * @returns the 4 default labels, then the person's own labels
+     */
+    @Get('labels')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    findMyLabels(@Req() req: {user : {userId: string}}){
+        return this.proceduresService.findMyLabels(req.user.userId)
+    }
+
+    /**
+     * Creates a label owned by the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param body - the label's name and color, validated by CreateLabelSchema
+     * @returns the created label
+     */
+    @Post('labels')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    createMyLabel(@Req() req: {user : {userId: string}},
+        @ZBody(CreateLabelSchema, {
+            validation: {
+                exceptionFactory: (error) =>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        body: CreateLabelSchemaType
+    ){
+        return this.proceduresService.createMyLabel(req.user.userId, body)
+    }
+
+    /**
+     * Deletes a label of the person who sent a valid token and takes it off every step; a default label cannot be deleted.
+     * @param req - the request, where the JWT guard put the user id
+     * @param labelId - the label's uuid, read from the URL and validated by LabelIdSchema
+     */
+    @Delete('labels/:labelId')
+    @HttpCode(204)
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    removeMyLabel(@Req() req: {user : {userId: string}},
+        @ZParam('labelId', LabelIdSchema, {
+            validation: {
+                exceptionFactory: (error) =>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        labelId: string
+    ){
+        return this.proceduresService.removeMyLabel(req.user.userId, labelId)
     }
 
     /**
@@ -125,6 +179,43 @@ export class ProceduresController{
             body: CreateStepSchemaType
         ){
             return this.proceduresService.createMyStep(req.user.userId, id, body)
+        }
+
+    /**
+     * Adds an item at the end of the checklist of a step of a procedure of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
+     * @param body - the item's text, validated by CreateChecklistItemSchema
+     * @returns the created item, not checked
+     */
+    @Post(':id/steps/:stepId/checklist')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    createMyChecklistItem(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            id: string,
+        @ZParam('stepId', StepIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            stepId: string,
+        @ZBody(CreateChecklistItemSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            body: CreateChecklistItemSchemaType
+        ){
+            return this.proceduresService.createMyChecklistItem(req.user.userId, id, stepId, body)
         }
 
 
@@ -269,6 +360,51 @@ export class ProceduresController{
         return this.proceduresService.moveMyStep(req.user.userId, id, stepId, body)
     }
 
+    /**
+     * Checks or unchecks an item of the checklist of a step of a procedure of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
+     * @param itemId - the item's uuid, read from the URL and validated by ChecklistItemIdSchema
+     * @param body - whether the item is checked, validated by UpdateChecklistItemSchema
+     * @returns the updated item
+     */
+    @Patch(':id/steps/:stepId/checklist/:itemId')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    updateMyChecklistItem(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            id: string,
+        @ZParam('stepId', StepIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            stepId: string,
+        @ZParam('itemId', ChecklistItemIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            itemId: string,
+        @ZBody(UpdateChecklistItemSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            body: UpdateChecklistItemSchemaType
+        ){
+            return this.proceduresService.updateMyChecklistItem(req.user.userId, id, stepId, itemId, body)
+        }
+
 
     /**
      * Deletes a procedure of the person who sent a valid token, with its steps.
@@ -347,6 +483,117 @@ export class ProceduresController{
         stepId: string
     ){
         return this.proceduresService.removeMyStep(req.user.userId, id, stepId)
+    }
+
+    /**
+     * Puts a label on a step of a procedure of the person who sent a valid token; nothing changes if the step already has it.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
+     * @param labelId - the label's uuid, read from the URL and validated by LabelIdSchema
+     */
+    @Put(':id/steps/:stepId/labels/:labelId')
+    @HttpCode(204)
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    addMyStepLabel(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        id: string,
+        @ZParam('stepId', StepIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        stepId: string,
+        @ZParam('labelId', LabelIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        labelId: string
+    ){
+        return this.proceduresService.addMyStepLabel(req.user.userId, id, stepId, labelId)
+    }
+
+    /**
+     * Takes a label off a step of a procedure of the person who sent a valid token; nothing changes if the step does not have it.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
+     * @param labelId - the label's uuid, read from the URL and validated by LabelIdSchema
+     */
+    @Delete(':id/steps/:stepId/labels/:labelId')
+    @HttpCode(204)
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    removeMyStepLabel(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        id: string,
+        @ZParam('stepId', StepIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        stepId: string,
+        @ZParam('labelId', LabelIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        labelId: string
+    ){
+        return this.proceduresService.removeMyStepLabel(req.user.userId, id, stepId, labelId)
+    }
+
+    /**
+     * Removes an item from the checklist of a step of a procedure of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
+     * @param itemId - the item's uuid, read from the URL and validated by ChecklistItemIdSchema
+     */
+    @Delete(':id/steps/:stepId/checklist/:itemId')
+    @HttpCode(204)
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    removeMyChecklistItem(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        id: string,
+        @ZParam('stepId', StepIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        stepId: string,
+        @ZParam('itemId', ChecklistItemIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        itemId: string
+    ){
+        return this.proceduresService.removeMyChecklistItem(req.user.userId, id, stepId, itemId)
     }
 
 

@@ -5,6 +5,7 @@ import { documents } from "./vault.js";
 // Procedures schema enumerations
 export const step_label = pgEnum('step_label', ['documents', 'appointment', 'mail', 'urgent']);
 export const permission = pgEnum('permission', ['view', 'edit']);
+export const label_color = pgEnum('label_color', ['green', 'violet', 'blue', 'gold', 'red', 'coral', 'navy', 'grey']);
 
 // Procedure templates (exams, PAP, PPS, MDPH, RQTH, job), suggested by life stage.
 export const procedure_templates = pgTable('procedure_templates', {
@@ -77,12 +78,21 @@ export const checklist_items = pgTable('checklist_items', {
     position: integer('position').notNull(),
 });
 
-// Labels of a step.
+// Labels: the 4 default ones have no user_id and are shared by everyone; the others belong to the user who created them.
+export const labels = pgTable('labels', {
+    id: uuid('id').primaryKey().defaultRandom(),
+    user_id: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }),
+    name: varchar('name', { length: 24 }).notNull(),
+    color: label_color('color').notNull(),
+    created_at: timestamp('created_at', {withTimezone: true}).notNull().defaultNow(),
+});
+
+// Labels put on a step.
 export const step_labels = pgTable('step_labels', {
     step_id: uuid('step_id').notNull().references(() => steps.id, { onDelete: 'cascade' }),
-    label: step_label('label').notNull(),
+    label_id: uuid('label_id').notNull().references(() => labels.id, { onDelete: 'cascade' }),
 }, (table) => [
-    primaryKey({ columns: [table.step_id, table.label] })
+    primaryKey({ columns: [table.step_id, table.label_id] })
 ]);
 
 // People a procedure is shared with, with view or edit permission.

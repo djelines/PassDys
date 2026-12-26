@@ -1,4 +1,4 @@
-import type { CreateColumnSchemaType, CreateProcedureSchemaType, CreateStepSchemaType, MoveStepSchemaType, UpdateStepSchemaType } from "@pass-dys/shared";
+import type { CreateChecklistItemSchemaType, UpdateChecklistItemSchemaType, CreateColumnSchemaType, CreateProcedureSchemaType, CreateLabelSchemaType, CreateStepSchemaType, MoveStepSchemaType, UpdateStepSchemaType } from "@pass-dys/shared";
 import { ProceduresRepository } from "./procedures.repository.js";
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 
@@ -35,26 +35,41 @@ export class ProceduresService{
     }
 
     /**
-     * Returns one procedure of the logged-in person with its board: each column holds its own steps.
+     * Returns one procedure of the logged-in person with its board: each column holds its own steps, each step its labels.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
-     * @returns the procedure and its columns from left to right, each with its steps from top to bottom
+     * @returns the procedure and its columns from left to right, each with its steps from top to bottom and their labels
      */
     async findMyProcedureWithColumns(userId: string, procedureId: string){
         const procedure = await this.findMyProcedure(userId, procedureId)
         const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
         const steps = await this.proceduresRepository.findStepsByProcedure(procedureId)
-        const board = columns.map((column) => ({...column, steps : steps.filter((step) => step.column_id === column.id)}))
+        const labels = await this.proceduresRepository.findLabelsByProcedure(procedureId)
+        const cards = steps.map((step)=> ({...step, labels: labels.filter((row)=>row.step_id === step.id).map((row) => ({id: row.id, name: row.name, color: row.color}))}))
+        const board = columns.map((column) => ({...column, steps : cards.filter((step) => step.column_id === column.id)}))
         return { ...procedure, columns: board }
     }
-    
+
     /**
-     * Creates a procedure owned by the logged-in person.
+     * Returns the labels the logged-in person can use: the 4 default ones, then their own.
+     * @param userId - the id read from the JWT by the guard
+     * @returns the default labels and the person's labels
+     */
+    async findMyLabels(userId: string){
+        return await this.proceduresRepository.findLabelsByUser(userId)
+    }
+
+    /**
+     * Creates a procedure owned by the logged-in person; refused if they already have one with the same name.
      * @param userId - the id read from the JWT by the guard
      * @param data - the procedure's name, already validated by CreateProcedureSchema
      * @returns the created procedure with its columns
      */
     async createMyProcedure(userId: string, data: CreateProcedureSchemaType){
+        const sameName = await this.proceduresRepository.findProcedureByName(userId, data.name)
+        if (sameName){
+            throw new ConflictException("Tu as déjà une démarche avec ce nom.")
+        }
         const procedure = await this.proceduresRepository.createProcedure(userId, data.name)
         const columns = await this.proceduresRepository.createColumns(procedure.id, DEFAULT_COLUMNS)
         return { ...procedure, columns }
@@ -96,16 +111,69 @@ export class ProceduresService{
         
     }
 
-    
+    /**
+     * Puts a label on a step of a procedure of the logged-in person; nothing changes if the step already has it.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, already validated by StepIdSchema
+     * @param labelId - the label's uuid, already validated by LabelIdSchema
+     */
+    async addMyStepLabel(userId: string, procedureId: string, stepId: string, labelId: string){
+        await this.findMyProcedure(userId, procedureId)
+        const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
+        if (!step){
+            throw new NotFoundException("Étape introuvable.")
+        }
+        const label = await this.proceduresRepository.findLabelByUser(userId, labelId)
+        if (!label){
+            throw new NotFoundException("Étiquette introuvable.")
+        }
+        await this.proceduresRepository.addLabel(stepId, labelId)
+        await this.proceduresRepository.touchProcedure(procedureId)
+    }
 
     /**
-     * Renames a procedure of the logged-in person.
+     * Creates a label for the logged-in person.
+     * @param userId - the id read from the JWT by the guard
+     * @param data - the label's name and color, already validated by CreateLabelSchema
+     * @returns the created label
+     */
+    async createMyLabel(userId: string, data: CreateLabelSchemaType){
+        return await this.proceduresRepository.createLabel(userId, data)
+    }
+
+    /**
+     * Adds an item at the end of the checklist of a step of a procedure of the logged-in person.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, already validated by StepIdSchema
+     * @param data - the item's text, already validated by CreateChecklistItemSchema
+     * @returns the created item, not checked
+     */
+    async createMyChecklistItem(userId: string, procedureId: string, stepId: string, data: CreateChecklistItemSchemaType){
+        await this.findMyProcedure(userId, procedureId)
+        const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
+        if (!step){
+            throw new NotFoundException("Étape introuvable.")
+        }
+        const lastPosition = await this.proceduresRepository.findLastChecklistPosition(stepId)
+        const item = await this.proceduresRepository.createChecklistItem(stepId, data, (lastPosition ?? -1) + 1)
+        await this.proceduresRepository.touchProcedure(procedureId)
+        return item
+    }
+
+    /**
+     * Renames a procedure of the logged-in person; refused if another of their procedures already has this name.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param data - the new name, already validated by CreateProcedureSchema
      * @returns the updated procedure
      */
     async updateMyProcedure(userId: string, procedureId: string, data: CreateProcedureSchemaType){
+        const sameName = await this.proceduresRepository.findProcedureByName(userId, data.name)
+        if (sameName && sameName.id !== procedureId){
+            throw new ConflictException("Tu as déjà une démarche avec ce nom.")
+        }
         const procedure = await this.proceduresRepository.updateProcedureByOwner(userId, procedureId, data.name)
         if (!procedure){
             throw new NotFoundException("Démarche introuvable.")
@@ -147,6 +215,58 @@ export class ProceduresService{
         }
         await this.proceduresRepository.touchProcedure(procedureId)
         return step
+    }
+
+    /**
+     * Moves a step of a procedure of the logged-in person to another place, in its column or another one, with no gap left.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, already validated by StepIdSchema
+     * @param data - the target column and place, already validated by MoveStepSchema; a place past the end becomes the last one
+     * @returns the moved step
+     */
+    async moveMyStep(userId: string, procedureId: string, stepId: string, data: MoveStepSchemaType){
+        await this.findMyProcedure(userId, procedureId)
+        const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
+        if (!step){
+            throw new NotFoundException("Étape introuvable.")
+        }
+        const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
+        if (!columns.some((column) => column.id === data.column_id)){
+            throw new NotFoundException("Colonne introuvable.")
+        }
+        const count = await this.proceduresRepository.countStepsInColumn(data.column_id)
+        const lastPlace = step.column_id === data.column_id ? count - 1 : count
+        const position = Math.min(data.position, lastPlace)
+        await this.proceduresRepository.shiftStepsUp(step.column_id, step.position)
+        await this.proceduresRepository.shiftStepsDown(data.column_id, position, stepId)
+        const moved = await this.proceduresRepository.moveStep(stepId, data.column_id, position)
+        await this.proceduresRepository.touchProcedure(procedureId)
+        return moved 
+
+    }
+
+    /**
+     * Checks or unchecks an item of the checklist of a step of a procedure of the logged-in person.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, already validated by StepIdSchema
+     * @param itemId - the item's uuid, already validated by ChecklistItemIdSchema
+     * @param data - whether the item is checked, already validated by UpdateChecklistItemSchema
+     * @returns the updated item
+     */
+    async updateMyChecklistItem(userId: string, procedureId: string, stepId: string, itemId: string, data: UpdateChecklistItemSchemaType){
+        await this.findMyProcedure(userId, procedureId)
+        const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
+        if (!step){
+            throw new NotFoundException("Étape introuvable.")
+        }
+        const item = await this.proceduresRepository.updateChecklistItem(stepId, itemId, data.done)
+        if (!item){
+            throw new NotFoundException("Élément introuvable.")
+        }
+        await this.proceduresRepository.touchProcedure(procedureId)
+        return item
     }
 
     /**
@@ -204,32 +324,54 @@ export class ProceduresService{
     }
 
     /**
-     * Moves a step of a procedure of the logged-in person to another place, in its column or another one, with no gap left.
+     * Takes a label off a step of a procedure of the logged-in person; nothing changes if the step does not have it.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param stepId - the step's uuid, already validated by StepIdSchema
-     * @param data - the target column and place, already validated by MoveStepSchema; a place past the end becomes the last one
-     * @returns the moved step
+     * @param labelId - the label's uuid, already validated by LabelIdSchema
      */
-    async moveMyStep(userId: string, procedureId: string, stepId: string, data: MoveStepSchemaType){
+    async removeMyStepLabel(userId: string, procedureId: string, stepId: string, labelId: string){
         await this.findMyProcedure(userId, procedureId)
         const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
         if (!step){
             throw new NotFoundException("Étape introuvable.")
         }
-        const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
-        if (!columns.some((column) => column.id === data.column_id)){
-            throw new NotFoundException("Colonne introuvable.")
-        }
-        const count = await this.proceduresRepository.countStepsInColumn(data.column_id)
-        const lastPlace = step.column_id === data.column_id ? count - 1 : count
-        const position = Math.min(data.position, lastPlace)
-        await this.proceduresRepository.shiftStepsUp(step.column_id, step.position)
-        await this.proceduresRepository.shiftStepsDown(data.column_id, position, stepId)
-        const moved = await this.proceduresRepository.moveStep(stepId, data.column_id, position)
+        await this.proceduresRepository.removeLabel(stepId, labelId)
         await this.proceduresRepository.touchProcedure(procedureId)
-        return moved 
+    }
 
+    /**
+     * Deletes a label of the logged-in person and takes it off every step; a default label cannot be deleted.
+     * @param userId - the id read from the JWT by the guard
+     * @param labelId - the label's uuid, already validated by LabelIdSchema
+     * @returns the deleted label's id
+     */
+    async removeMyLabel(userId: string, labelId: string){
+        const label = await this.proceduresRepository.deleteLabel(userId, labelId)
+        if (!label){
+            throw new NotFoundException("Étiquette introuvable.")
+        }
+        return label
+    }
+
+    /**
+     * Removes an item from the checklist of a step of a procedure of the logged-in person.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, already validated by StepIdSchema
+     * @param itemId - the item's uuid, already validated by ChecklistItemIdSchema
+     */
+    async removeMyChecklistItem(userId: string, procedureId: string, stepId: string, itemId: string){
+        await this.findMyProcedure(userId, procedureId)
+        const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
+        if (!step){
+            throw new NotFoundException("Étape introuvable.")
+        }
+        const item = await this.proceduresRepository.deleteChecklistItem(stepId, itemId)
+        if (!item){
+            throw new NotFoundException("Élément introuvable.")
+        }
+        await this.proceduresRepository.touchProcedure(procedureId)
     }
 
 

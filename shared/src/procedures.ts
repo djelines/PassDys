@@ -60,9 +60,36 @@ export const MoveStepSchema = z.object({
 })
 
 /**
- * Label of a step, read from the URL: one of the fixed labels of the step_label enum.
+ * Data a person sends to create one of their own labels: a name and one of the 8 colors of the label_color enum.
  */
-export const StepLabelSchema = z.enum(['documents', 'appointment', 'mail', 'urgent'], MESSAGES.stepLabelInvalid);
+export const CreateLabelSchema = z.object({
+    name : z.string(MESSAGES.labelNameRequired).trim().min(1, MESSAGES.labelNameRequired).max(24, MESSAGES.labelNameTooLong),
+    color : z.enum(['green', 'violet', 'blue', 'gold', 'red', 'coral', 'navy', 'grey'], MESSAGES.labelColorInvalid)
+})
+
+/**
+ * Id of a label, read from the URL.
+ */
+export const LabelIdSchema = z.uuid(MESSAGES.labelIdInvalid);
+
+/**
+ * Data a person sends to add an item to the checklist of a step.
+ */
+export const CreateChecklistItemSchema = z.object({
+    text : z.string(MESSAGES.checklistTextRequired).trim().min(1, MESSAGES.checklistTextRequired).max(255, MESSAGES.checklistTextTooLong)
+})
+
+/**
+ * Id of a checklist item, read from the URL.
+ */
+export const ChecklistItemIdSchema = z.uuid(MESSAGES.checklistItemIdInvalid);
+
+/**
+ * Data a person sends to check or uncheck a checklist item.
+ */
+export const UpdateChecklistItemSchema = z.object({
+    done : z.boolean(MESSAGES.checklistDoneInvalid)
+})
 
 /**
  * Type inferred from CreateProcedureSchema, used by the procedures service.
@@ -90,6 +117,16 @@ export type UpdateStepSchemaType = z.infer<typeof UpdateStepSchema>;
 export type MoveStepSchemaType = z.infer<typeof MoveStepSchema>;
 
 /**
- * Type inferred from StepLabelSchema, used by the procedures repository and service.
+ * Type inferred from CreateLabelSchema, used by the procedures service and repository.
  */
-export type StepLabelSchemaType = z.infer<typeof StepLabelSchema>;
+export type CreateLabelSchemaType = z.infer<typeof CreateLabelSchema>;
+
+/**
+ * Type inferred from CreateChecklistItemSchema, used by the procedures service and repository.
+ */
+export type CreateChecklistItemSchemaType = z.infer<typeof CreateChecklistItemSchema>;
+
+/**
+ * Type inferred from UpdateChecklistItemSchema, used by the procedures service.
+ */
+export type UpdateChecklistItemSchemaType = z.infer<typeof UpdateChecklistItemSchema>;

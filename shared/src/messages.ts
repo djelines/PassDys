@@ -50,5 +50,12 @@ export const MESSAGES = {
     stepIdInvalid : 'Cette étape est introuvable.',
     stepEmpty : "Change au moins le titre, la description ou l'échéance.",
     stepPositionInvalid : 'Choisis une place valide.',
-    stepLabelInvalid : 'Choisis une étiquette dans la liste.'
+    labelNameRequired : 'Donne un nom à ton étiquette.',
+    labelNameTooLong : 'Le nom doit faire au plus 24 caractères.',
+    labelColorInvalid : 'Choisis une couleur dans la liste.',
+    labelIdInvalid : 'Cette étiquette est introuvable.',
+    checklistTextRequired : "Écris ce qu'il faut faire.",
+    checklistTextTooLong : 'Le texte doit faire au plus 255 caractères.',
+    checklistItemIdInvalid : 'Cet élément est introuvable.',
+    checklistDoneInvalid : "Indique si l'élément est coché."
 };
