@@ -35,17 +35,23 @@ export class ProceduresService{
     }
 
     /**
-     * Returns one procedure of the logged-in person with its board: each column holds its own steps, each step its labels.
+     * Returns one procedure of the logged-in person with its board: each column holds its own steps, each step its labels and its checklist counter.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
-     * @returns the procedure and its columns from left to right, each with its steps from top to bottom and their labels
+     * @returns the procedure and its columns from left to right, each with its steps from top to bottom, their labels and how many checklist items are checked out of the total
      */
     async findMyProcedureWithColumns(userId: string, procedureId: string){
         const procedure = await this.findMyProcedure(userId, procedureId)
         const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
         const steps = await this.proceduresRepository.findStepsByProcedure(procedureId)
         const labels = await this.proceduresRepository.findLabelsByProcedure(procedureId)
-        const cards = steps.map((step)=> ({...step, labels: labels.filter((row)=>row.step_id === step.id).map((row) => ({id: row.id, name: row.name, color: row.color}))}))
+        const items = await this.proceduresRepository.findChecklistByProcedure(procedureId)
+        const cards = steps.map((step)=> ({...step, labels: labels.filter((row)=>row.step_id === step.id).map((row) => ({id: row.id, name: row.name, color: row.color})), 
+        checklist : {
+            done : items.filter((row) => row.step_id === step.id && row.done).length,
+            total : items.filter((row) => row.step_id === step.id).length
+    }
+    }))
         const board = columns.map((column) => ({...column, steps : cards.filter((step) => step.column_id === column.id)}))
         return { ...procedure, columns: board }
     }
@@ -58,6 +64,25 @@ export class ProceduresService{
     async findMyLabels(userId: string){
         return await this.proceduresRepository.findLabelsByUser(userId)
     }
+
+    /**
+     * Returns one step of a procedure of the logged-in person, with its labels and its checklist.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, already validated by StepIdSchema
+     * @returns the step with its labels and its checklist items in order
+     */
+    async findMyStep(userId: string, procedureId: string, stepId: string){
+        await this.findMyProcedure(userId, procedureId)
+        const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
+        if (!step){
+            throw new NotFoundException("Étape introuvable.")           
+        }
+        const labels = await this.proceduresRepository.findLabelsByStep(stepId)
+        const checklist = await this.proceduresRepository.findChecklistByStep(stepId)
+        return {...step, labels, checklist}
+    }
+
 
     /**
      * Creates a procedure owned by the logged-in person; refused if they already have one with the same name.

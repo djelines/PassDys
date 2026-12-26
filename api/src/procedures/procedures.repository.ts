@@ -92,13 +92,13 @@ export class ProceduresRepository{
     }
 
     /**
-     * Returns the column and place of a step only if it belongs to the given procedure.
+     * Returns a step only if it belongs to the given procedure.
      * @param procedureId - the procedure's uuid, read from the URL
      * @param stepId - the step's uuid, read from the URL
-     * @returns the step's column and position, or undefined if it does not exist or belongs to another procedure
+     * @returns the step, or undefined if it does not exist or belongs to another procedure
      */
     async findStepByProcedure(procedureId: string, stepId: string){
-        const [step] = await this.db.select({column_id: steps.column_id, position: steps.position}).from(steps).where(and(eq(steps.id, stepId), eq(steps.procedure_id, procedureId)))
+        const [step] = await this.db.select(stepColumns).from(steps).where(and(eq(steps.id, stepId), eq(steps.procedure_id, procedureId)))
         return step 
     }
 
@@ -109,6 +109,34 @@ export class ProceduresRepository{
      */
     async findLabelsByProcedure(procedureId: string){
         return await this.db.select({step_id: step_labels.step_id, ...labelColumns}).from(step_labels).innerJoin(labels, eq(labels.id, step_labels.label_id)).innerJoin(steps, eq(steps.id, step_labels.step_id)).where(eq(steps.procedure_id, procedureId)).orderBy(asc(labels.created_at), asc(labels.name))
+    }
+
+    /**
+     * Returns whether each checklist item of every step of a procedure is checked, to count them per step.
+     * @param procedureId - the procedure's uuid
+     * @returns one row per item, with its step and whether it is checked; steps without a checklist do not appear
+     */
+    async findChecklistByProcedure(procedureId: string){
+        return await this.db.select({step_id : checklist_items.step_id, done : checklist_items.done}).from(checklist_items).innerJoin(steps, eq(steps.id, checklist_items.step_id)).where(eq(steps.procedure_id, procedureId))
+
+    }
+
+    /**
+     * Returns the checklist of a step, in the order the items were added.
+     * @param stepId - the step's uuid, already checked by the service
+     * @returns the step's items, with their text and whether they are checked
+     */
+    async findChecklistByStep(stepId: string){
+        return await this.db.select(checklistColumns).from(checklist_items).where(eq(checklist_items.step_id, stepId)).orderBy(asc(checklist_items.position))
+    }
+
+    /**
+     * Returns the labels on a step, in the same order as on the board.
+     * @param stepId - the step's uuid, already checked by the service
+     * @returns the step's labels, with their name and color
+     */
+    async findLabelsByStep(stepId: string){
+        return await this.db.select(labelColumns).from(step_labels).innerJoin(labels, eq(labels.id, step_labels.label_id)).where(eq(step_labels.step_id, stepId)).orderBy(asc(labels.created_at), asc(labels.name))
     }
 
     /**

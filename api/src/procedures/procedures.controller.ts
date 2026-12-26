@@ -99,6 +99,36 @@ export class ProceduresController{
         return this.proceduresService.findMyProcedureWithColumns(req.user.userId, id)
         
     }
+
+    /**
+     * Returns one step of a procedure of the person who sent a valid token, with its labels and its checklist.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
+     * @returns the step with its labels and its checklist items in order
+     */
+    @Get(':id/steps/:stepId')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    findMyStep(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            id: string, 
+        
+        @ZParam('stepId', StepIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            stepId: string
+        ){
+            return this.proceduresService.findMyStep(req.user.userId, id , stepId)
+        }
     
 
     /**
