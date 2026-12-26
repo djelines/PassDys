@@ -1,4 +1,4 @@
-import { ColumnIdSchema, CreateColumnSchema, type CreateColumnSchemaType, CreateProcedureSchema, ProcedureIdSchema, type CreateProcedureSchemaType } from '@pass-dys/shared';
+import { ColumnIdSchema, CreateColumnSchema, type CreateColumnSchemaType, CreateProcedureSchema, ProcedureIdSchema, type CreateProcedureSchemaType, CreateStepSchema, type CreateStepSchemaType, StepIdSchema, UpdateStepSchema, type UpdateStepSchemaType, MoveStepSchema, type MoveStepSchemaType } from '@pass-dys/shared';
 import z from 'zod';
 import { BadRequestException, Controller, Delete, Get, HttpCode, Patch, Post, Req, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
@@ -27,7 +27,7 @@ export class ProceduresController{
      * Returns one procedure of the person who sent a valid token.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
-     * @returns the procedure with its columns
+     * @returns the procedure with its columns, each holding its steps
      */
     @Get(':id')
     @UseGuards(AuthGuard('jwt'))
@@ -95,9 +95,37 @@ export class ProceduresController{
             })
             body: CreateColumnSchemaType
         ){
-            return this.proceduresService.createMyColumn(req.user.userId, id, body) 
+            return this.proceduresService.createMyColumn(req.user.userId, id, body)
         }
-        
+
+    /**
+     * Adds a step at the bottom of a column of a procedure of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param body - the step's title, column, description and due date, validated by CreateStepSchema
+     * @returns the created step
+     */
+    @Post(':id/steps')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    createMyStep(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            id: string,
+        @ZBody(CreateStepSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            body: CreateStepSchemaType
+        ){
+            return this.proceduresService.createMyStep(req.user.userId, id, body)
+        }
 
 
 
@@ -167,6 +195,80 @@ export class ProceduresController{
         return this.proceduresService.updateMyColumn(req.user.userId, id, columnId, body)
     }
 
+    /**
+     * Changes a step of a procedure of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
+     * @param body - the fields to change, validated by UpdateStepSchema
+     * @returns the updated step
+     */
+    @Patch(':id/steps/:stepId')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    updateMyStep(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            id: string,
+        @ZParam('stepId', StepIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            stepId: string,
+        @ZBody(UpdateStepSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            body: UpdateStepSchemaType
+        ){
+        return this.proceduresService.updateMyStep(req.user.userId, id, stepId, body)
+    }
+
+    /**
+     * Moves a step of a procedure of the person who sent a valid token to another place, in its column or another one.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
+     * @param body - the target column and place, validated by MoveStepSchema
+     * @returns the moved step
+     */
+    @Patch(':id/steps/:stepId/move')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    moveMyStep(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            id: string,
+        @ZParam('stepId', StepIdSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            stepId: string,
+        @ZBody(MoveStepSchema, {
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            body: MoveStepSchemaType
+        ){
+        return this.proceduresService.moveMyStep(req.user.userId, id, stepId, body)
+    }
+
 
     /**
      * Deletes a procedure of the person who sent a valid token, with its steps.
@@ -216,6 +318,35 @@ export class ProceduresController{
         columnId : string
     ){
         return this.proceduresService.removeMyColumn(req.user.userId, id, columnId)
+    }
+
+    /**
+     * Deletes a step of a procedure of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
+     */
+    @Delete(':id/steps/:stepId')
+    @HttpCode(204)
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    removeMyStep(@Req() req: {user: {userId: string}},
+        @ZParam('id', ProcedureIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        id: string,
+        @ZParam('stepId', StepIdSchema, {
+            validation: {
+                exceptionFactory: (error)=>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        stepId: string
+    ){
+        return this.proceduresService.removeMyStep(req.user.userId, id, stepId)
     }
 
 

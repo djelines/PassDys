@@ -3,7 +3,8 @@ import * as schema from '../db/schema/index.js';
 import { Inject, Injectable } from '@nestjs/common';
 import { DB } from '../db/db.module.js';
 import { board_columns, procedures, steps } from '../db/schema/index.js';
-import { desc, eq, and, max, asc, count } from 'drizzle-orm';
+import { desc, eq, and, max, asc, count, sql, gt, gte, ne } from 'drizzle-orm';
+import type { CreateStepSchemaType, UpdateStepSchemaType } from '@pass-dys/shared';
 
 const procedureColumns = {
   id: procedures.id,
@@ -11,6 +12,17 @@ const procedureColumns = {
   source_url: procedures.source_url,
   created_at: procedures.created_at,
   updated_at: procedures.updated_at,
+};
+
+const stepColumns = {
+  id: steps.id,
+  column_id: steps.column_id,
+  position: steps.position,
+  title: steps.title,
+  description: steps.description,
+  due_date: steps.due_date,
+  created_at: steps.created_at,
+  updated_at: steps.updated_at,
 };
 
 
@@ -58,6 +70,26 @@ export class ProceduresRepository{
     }
 
     /**
+     * Returns all the steps of a procedure, every column included, from top to bottom.
+     * @param procedureId - the procedure's uuid
+     * @returns the steps sorted by position, empty if the procedure has none
+     */
+    async findStepsByProcedure(procedureId: string){
+        return await this.db.select(stepColumns).from(steps).where(eq(steps.procedure_id, procedureId)).orderBy(asc(steps.position))
+    }
+
+    /**
+     * Returns the column and place of a step only if it belongs to the given procedure.
+     * @param procedureId - the procedure's uuid, read from the URL
+     * @param stepId - the step's uuid, read from the URL
+     * @returns the step's column and position, or undefined if it does not exist or belongs to another procedure
+     */
+    async findStepByProcedure(procedureId: string, stepId: string){
+        const [step] = await this.db.select({column_id: steps.column_id, position: steps.position}).from(steps).where(and(eq(steps.id, stepId), eq(steps.procedure_id, procedureId)))
+        return step 
+    }
+
+    /**
      * Inserts a new procedure for a user.
      * @param ownerId - the user's uuid, read from the JWT
      * @param name - the procedure's name, already validated by CreateProcedureSchema
@@ -93,6 +125,18 @@ export class ProceduresRepository{
     }
 
     /**
+     * Inserts a step at the given position of a column.
+     * @param procedureId - the procedure's uuid, read from the URL
+     * @param data - the step's title, column, description and due date, already validated by CreateStepSchema
+     * @param position - the step's place in its column, from top to bottom
+     * @returns the created step
+     */
+    async createStep(procedureId: string, data: CreateStepSchemaType, position: number){
+        const [step] = await this.db.insert(steps).values({...data, procedure_id : procedureId, position}).returning(stepColumns)
+        return step
+    }
+
+    /**
      * Renames a procedure only if it belongs to the user.
      * @param ownerId - the user's uuid, read from the JWT
      * @param procedureId - the procedure's uuid, read from the URL
@@ -118,6 +162,18 @@ export class ProceduresRepository{
     }
 
     /**
+     * Changes a step only if it belongs to the given procedure.
+     * @param procedureId - the procedure's uuid, read from the URL
+     * @param stepId - the step's uuid, read from the URL
+     * @param data - the fields to change, already validated by UpdateStepSchema; null clears a field
+     * @returns the updated step, or undefined if it does not exist or belongs to another procedure
+     */
+    async updateStep(procedureId: string, stepId: string, data: UpdateStepSchemaType){
+        const [step] = await this.db.update(steps).set(data).where(and(eq(steps.id, stepId), eq(steps.procedure_id, procedureId))).returning(stepColumns)
+        return step
+    }
+
+    /**
      * Deletes a procedure only if it belongs to the user; its steps are deleted with it.
      * @param ownerId - the user's uuid, read from the JWT
      * @param procedureId - the procedure's uuid, read from the URL
@@ -140,6 +196,19 @@ export class ProceduresRepository{
     }
 
     /**
+     * Deletes a step only if it belongs to the given procedure.
+     * @param procedureId - the procedure's uuid, read from the URL
+     * @param stepId - the step's uuid, read from the URL
+     * @returns the deleted step's column and position, or undefined if it does not exist or belongs to another procedure
+     */
+    async deleteStep(procedureId: string, stepId: string){
+        const [step] = await this.db.delete(steps).where(and(eq(steps.id, stepId), eq(steps.procedure_id, procedureId))).returning({column_id: steps.column_id, position : steps.position})
+        return step  
+    }
+
+
+
+    /**
      * Counts the steps in a column.
      * @param columnId - the column's uuid
      * @returns the number of steps, 0 if the column is empty
@@ -156,6 +225,48 @@ export class ProceduresRepository{
     async touchProcedure(procedureId: string){
         await this.db.update(procedures).set({updated_at: new Date()}).where(eq(procedures.id, procedureId))
     }
+
+    /**
+     * Returns the highest step position in a column.
+     * @param columnId - the column's uuid
+     * @returns the highest position, or null if the column has no steps
+     */
+    async findLastStepPosition(columnId : string){
+        const [row] = await this.db.select({last : max(steps.position)}).from(steps).where(eq(steps.column_id, columnId))
+        return row.last
+    }
+
+    /**
+     * Moves up by one every step of a column placed below the given position, so positions have no gap.
+     * @param columnId - the column's uuid
+     * @param position - the position that was freed
+     */
+    async shiftStepsUp(columnId: string, position: number){
+        await this.db.update(steps).set({position: sql`${steps.position} - 1` }).where(and(eq(steps.column_id, columnId), gt(steps.position, position)))
+    }
+
+    /**
+     * Moves down by one every step of a column from the given position, except the step being moved, to make room for it.
+     * @param columnId - the target column's uuid
+     * @param position - the place to free
+     * @param stepId - the uuid of the step being moved, left untouched
+     */
+    async shiftStepsDown(columnId: string, position: number, stepId: string){
+        await this.db.update(steps).set({position: sql`${steps.position} + 1` }).where(and(eq(steps.column_id, columnId), gte(steps.position, position), ne(steps.id, stepId)))
+    }
+
+    /**
+     * Puts a step in its new column, at its new place.
+     * @param stepId - the step's uuid, already checked by the service
+     * @param columnId - the target column's uuid, already checked by the service
+     * @param position - the step's new place in the column
+     * @returns the moved step
+     */
+    async moveStep(stepId: string, columnId: string, position: number){
+        const [step] = await this.db.update(steps).set({ column_id: columnId, position }).where(eq(steps.id, stepId)).returning(stepColumns)
+        return step
+    }
+
 
 
 

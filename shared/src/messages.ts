@@ -42,5 +42,13 @@ export const MESSAGES = {
     procedureIdInvalid : 'Cette démarche est introuvable.',
     columnNameRequired : 'Donne un nom à ta colonne.',
     columnNameTooLong : 'Le nom doit faire au plus 150 caractères.',
-    columnIdInvalid : 'Cette colonne est introuvable.'
+    columnIdInvalid : 'Cette colonne est introuvable.',
+    stepTitleRequired : 'Donne un titre à ton étape.',
+    stepTitleTooLong : 'Le titre doit faire au plus 150 caractères.',
+    stepDescriptionTooLong : 'La description doit faire au plus 2000 caractères.',
+    stepDueDateInvalid : 'Choisis une date valide.',
+    stepIdInvalid : 'Cette étape est introuvable.',
+    stepEmpty : "Change au moins le titre, la description ou l'échéance.",
+    stepPositionInvalid : 'Choisis une place valide.',
+    stepLabelInvalid : 'Choisis une étiquette dans la liste.'
 };

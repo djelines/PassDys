@@ -1,4 +1,4 @@
-import type { CreateColumnSchemaType, CreateProcedureSchemaType } from "@pass-dys/shared";
+import type { CreateColumnSchemaType, CreateProcedureSchemaType, CreateStepSchemaType, MoveStepSchemaType, UpdateStepSchemaType } from "@pass-dys/shared";
 import { ProceduresRepository } from "./procedures.repository.js";
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 
@@ -35,15 +35,17 @@ export class ProceduresService{
     }
 
     /**
-     * Returns one procedure of the logged-in person with its board's columns.
+     * Returns one procedure of the logged-in person with its board: each column holds its own steps.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
-     * @returns the procedure and its columns, from left to right
+     * @returns the procedure and its columns from left to right, each with its steps from top to bottom
      */
     async findMyProcedureWithColumns(userId: string, procedureId: string){
         const procedure = await this.findMyProcedure(userId, procedureId)
         const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
-        return { ...procedure, columns }
+        const steps = await this.proceduresRepository.findStepsByProcedure(procedureId)
+        const board = columns.map((column) => ({...column, steps : steps.filter((step) => step.column_id === column.id)}))
+        return { ...procedure, columns: board }
     }
     
     /**
@@ -73,6 +75,27 @@ export class ProceduresService{
         return column
 
     }
+
+    /**
+     * Adds a step at the bottom of a column of a procedure of the logged-in person.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @param data - the step's title, column, description and due date, already validated by CreateStepSchema
+     * @returns the created step
+     */
+    async createMyStep(userId: string, procedureId: string, data: CreateStepSchemaType){
+        await this.findMyProcedure(userId, procedureId)
+        const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
+        if (!columns.some((column) => column.id === data.column_id)){
+            throw new NotFoundException("Colonne introuvable.")
+        }
+        const lastPosition = await this.proceduresRepository.findLastStepPosition(data.column_id)
+        const step = await this.proceduresRepository.createStep(procedureId, data, (lastPosition ?? -1) + 1)
+        await this.proceduresRepository.touchProcedure(procedureId)
+        return step 
+        
+    }
+
     
 
     /**
@@ -106,6 +129,24 @@ export class ProceduresService{
         }
         await this.proceduresRepository.touchProcedure(procedureId)
         return column
+    }
+
+    /**
+     * Changes a step of a procedure of the logged-in person.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, already validated by StepIdSchema
+     * @param data - the fields to change, already validated by UpdateStepSchema
+     * @returns the updated step
+     */
+    async updateMyStep(userId: string, procedureId: string, stepId: string, data: UpdateStepSchemaType){
+        await this.findMyProcedure(userId, procedureId)
+        const step = await this.proceduresRepository.updateStep(procedureId, stepId, data)
+        if (!step){
+            throw new NotFoundException("Étape introuvable.")
+        }
+        await this.proceduresRepository.touchProcedure(procedureId)
+        return step
     }
 
     /**
@@ -145,6 +186,52 @@ export class ProceduresService{
         return column
         
     }
+
+    /**
+     * Deletes a step of a procedure of the logged-in person, then moves up the steps below it in its column.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, already validated by StepIdSchema
+     */
+    async removeMyStep(userId: string, procedureId: string, stepId: string){
+        await this.findMyProcedure(userId, procedureId)
+        const step = await this.proceduresRepository.deleteStep(procedureId, stepId)
+        if (!step){
+            throw new NotFoundException("Étape introuvable.")
+        }
+        await this.proceduresRepository.shiftStepsUp(step.column_id, step.position)
+        await this.proceduresRepository.touchProcedure(procedureId)
+    }
+
+    /**
+     * Moves a step of a procedure of the logged-in person to another place, in its column or another one, with no gap left.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @param stepId - the step's uuid, already validated by StepIdSchema
+     * @param data - the target column and place, already validated by MoveStepSchema; a place past the end becomes the last one
+     * @returns the moved step
+     */
+    async moveMyStep(userId: string, procedureId: string, stepId: string, data: MoveStepSchemaType){
+        await this.findMyProcedure(userId, procedureId)
+        const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
+        if (!step){
+            throw new NotFoundException("Étape introuvable.")
+        }
+        const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
+        if (!columns.some((column) => column.id === data.column_id)){
+            throw new NotFoundException("Colonne introuvable.")
+        }
+        const count = await this.proceduresRepository.countStepsInColumn(data.column_id)
+        const lastPlace = step.column_id === data.column_id ? count - 1 : count
+        const position = Math.min(data.position, lastPlace)
+        await this.proceduresRepository.shiftStepsUp(step.column_id, step.position)
+        await this.proceduresRepository.shiftStepsDown(data.column_id, position, stepId)
+        const moved = await this.proceduresRepository.moveStep(stepId, data.column_id, position)
+        await this.proceduresRepository.touchProcedure(procedureId)
+        return moved 
+
+    }
+
 
 
 
