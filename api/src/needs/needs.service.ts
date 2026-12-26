@@ -14,7 +14,7 @@ export class NeedsService{
     async findMyCard(userId:string){
         const card = await this.needsRepository.findCardByUserId(userId)
         if (!card){
-            throw new NotFoundException("Carte introuvable")
+            throw new NotFoundException("Carte introuvable.")
         }
         const needs = await this.needsRepository.findNeedsByUserId(userId)
         return {updated_at: card.updated_at, needs}
@@ -29,7 +29,7 @@ export class NeedsService{
     async createMyNeed(userId: string, data: CreateNeedSchemaType){
         const card = await this.needsRepository.findCardByUserId(userId)
         if (!card){
-            throw new NotFoundException("Carte introuvable")
+            throw new NotFoundException("Carte introuvable.")
         }
         // Last position on the card, null if empty
         const lastPosition = await this.needsRepository.findLastPosition(userId)
@@ -50,7 +50,7 @@ export class NeedsService{
     async updateMyNeed(userId: string, needId: string, data: UpdateNeedSchemaType){
         const need = await this.needsRepository.updateNeed(userId, needId, data)
         if (!need){
-            throw new NotFoundException("Besoin introuvable")
+            throw new NotFoundException("Besoin introuvable.")
         }
         await this.needsRepository.touchCard(userId)
         return need
@@ -64,7 +64,7 @@ export class NeedsService{
     async removeMyNeed(userId: string, needId: string){
         const need = await this.needsRepository.deleteNeed(userId, needId)
         if (!need){
-            throw new NotFoundException("Besoin introuvable")
+            throw new NotFoundException("Besoin introuvable.")
         }
         await this.needsRepository.touchCard(userId)
     }

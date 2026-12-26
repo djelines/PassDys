@@ -149,6 +149,14 @@ export class ProceduresRepository{
         return row.total
     }
 
+    /**
+     * Sets the procedure's last update date to now, so a change on its board moves it to the top of the list.
+     * @param procedureId - the procedure's uuid
+     */
+    async touchProcedure(procedureId: string){
+        await this.db.update(procedures).set({updated_at: new Date()}).where(eq(procedures.id, procedureId))
+    }
+
 
 
     

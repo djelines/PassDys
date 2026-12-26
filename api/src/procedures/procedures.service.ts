@@ -29,7 +29,7 @@ export class ProceduresService{
     async findMyProcedure(userId: string, procedureId: string){
         const procedure = await this.proceduresRepository.findProcedureByOwner(userId, procedureId)
         if (!procedure){
-            throw new NotFoundException("Démarche introuvable")
+            throw new NotFoundException("Démarche introuvable.")
         }
         return procedure
     }
@@ -53,7 +53,6 @@ export class ProceduresService{
      * @returns the created procedure with its columns
      */
     async createMyProcedure(userId: string, data: CreateProcedureSchemaType){
-        //return await this.proceduresRepository.createProcedure(userId, data.name)
         const procedure = await this.proceduresRepository.createProcedure(userId, data.name)
         const columns = await this.proceduresRepository.createColumns(procedure.id, DEFAULT_COLUMNS)
         return { ...procedure, columns }
@@ -69,7 +68,9 @@ export class ProceduresService{
     async createMyColumn(userId: string, procedureId: string, data: CreateColumnSchemaType){
         await this.findMyProcedure(userId, procedureId)
         const lastPosition = await this.proceduresRepository.findLastColumnPosition(procedureId)
-        return await this.proceduresRepository.createColumn(procedureId, data.name, (lastPosition ?? -1) + 1 )
+        const column = await this.proceduresRepository.createColumn(procedureId, data.name, (lastPosition ?? -1) + 1 )
+        await this.proceduresRepository.touchProcedure(procedureId)
+        return column
 
     }
     
@@ -84,7 +85,7 @@ export class ProceduresService{
     async updateMyProcedure(userId: string, procedureId: string, data: CreateProcedureSchemaType){
         const procedure = await this.proceduresRepository.updateProcedureByOwner(userId, procedureId, data.name)
         if (!procedure){
-            throw new NotFoundException("Démarche introuvable")
+            throw new NotFoundException("Démarche introuvable.")
         }
         return procedure
     }
@@ -101,9 +102,10 @@ export class ProceduresService{
         await this.findMyProcedure(userId, procedureId)
         const column = await this.proceduresRepository.updateColumn(procedureId, columnId, data.name)
         if (!column){
-            throw new NotFoundException("Colonne introuvable")
+            throw new NotFoundException("Colonne introuvable.")
         }
-        return column 
+        await this.proceduresRepository.touchProcedure(procedureId)
+        return column
     }
 
     /**
@@ -115,7 +117,7 @@ export class ProceduresService{
     async removeMyProcedure(userId: string, procedureId: string){
         const procedure = await this.proceduresRepository.deleteProcedureByOwner(userId, procedureId)
         if (!procedure){
-            throw new NotFoundException("Démarche introuvable")
+            throw new NotFoundException("Démarche introuvable.")
         }
         return procedure
     }
@@ -130,15 +132,17 @@ export class ProceduresService{
         await this.findMyProcedure(userId, procedureId)
         const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
         if (!columns.some((column) => column.id === columnId)){
-            throw new NotFoundException("Colonne introuvable")
+            throw new NotFoundException("Colonne introuvable.")
         }
         if (columns.length === 1){
-            throw new ConflictException("Garde au moins une colonne")
+            throw new ConflictException("Garde au moins une colonne.")
         }
         if (await this.proceduresRepository.countStepsInColumn(columnId) > 0){
-            throw new ConflictException("Vide la colonne avant de la supprimer")
+            throw new ConflictException("Vide la colonne avant de la supprimer.")
         }
-        return await this.proceduresRepository.deleteColumn(procedureId, columnId)
+        const column = await this.proceduresRepository.deleteColumn(procedureId, columnId)
+        await this.proceduresRepository.touchProcedure(procedureId)
+        return column
         
     }
 

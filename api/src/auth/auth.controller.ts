@@ -24,7 +24,7 @@ export class AuthController {
         @ZBody(SignupSchema, {
             validation: {
                 exceptionFactory: (error) =>
-                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error).fieldErrors }),
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
             },
         })
         body: SignupSchemaType,
@@ -44,7 +44,7 @@ export class AuthController {
         @ZBody(LoginSchema, {
             validation: {
                 exceptionFactory: (error) =>
-                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error).fieldErrors }),
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
             },
         })
         body: LoginSchemaType,

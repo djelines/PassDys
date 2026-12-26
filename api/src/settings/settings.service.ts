@@ -14,7 +14,7 @@ export class SettingsService {
     async findMySettings(userId: string) {
         const userSettings = await this.settingsRepository.findSettingsByUserId(userId);
         if (!userSettings){
-            throw new NotFoundException("Réglages introuvables")
+            throw new NotFoundException("Réglages introuvables.")
         }
         return userSettings
     }
@@ -28,7 +28,7 @@ export class SettingsService {
     async updateMySettings(userId: string, data: UpdateSettingsSchemaType){
         const userSetting = await this.settingsRepository.updateSettingsByUserId(userId, data)
         if (!userSetting){
-            throw new NotFoundException("Réglages introuvables")
+            throw new NotFoundException("Réglages introuvables.")
         }
         return userSetting
     }
