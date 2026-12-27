@@ -2,11 +2,22 @@ import { MESSAGES } from "./messages.js";
 import z from 'zod';
 
 /**
- * Data a person sends to create or rename a procedure.
+ * Data a person sends to create a procedure: a name and, if they want, a template and a due date.
  */
 export const CreateProcedureSchema = z.object({
     name: z.string(MESSAGES.procedureNameRequired).trim().min(1, MESSAGES.procedureNameRequired).max(150, MESSAGES.procedureNameTooLong),
+    template_id : z.uuid(MESSAGES.procedureTemplateIdInvalid).optional(),
+    due_date : z.iso.date(MESSAGES.procedureDueDateInvalid).optional()
 }); 
+
+/**
+ * Data a person sends to change a procedure.
+ * Every field is optional: only the fields sent are changed; null clears the due date.
+ */
+export const UpdateProcedureSchema = z.object({
+    name : CreateProcedureSchema.shape.name.optional(),
+    due_date : CreateProcedureSchema.shape.due_date.nullable()
+}).refine((data) => Object.keys(data).length > 0, MESSAGES.procedureEmpty)
 
 
 /**
@@ -95,6 +106,11 @@ export const UpdateChecklistItemSchema = z.object({
  * Type inferred from CreateProcedureSchema, used by the procedures service.
  */
 export type CreateProcedureSchemaType = z.infer<typeof CreateProcedureSchema>;
+
+/**
+ * Type inferred from UpdateProcedureSchema, used by the procedures service and repository.
+ */
+export type UpdateProcedureSchemaType = z.infer<typeof UpdateProcedureSchema>;
 
 /**
  * Type inferred from CreateColumnSchema, used by the procedures service.

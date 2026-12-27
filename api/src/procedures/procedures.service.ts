@@ -1,23 +1,33 @@
-import type { CreateChecklistItemSchemaType, UpdateChecklistItemSchemaType, CreateColumnSchemaType, CreateProcedureSchemaType, CreateLabelSchemaType, CreateStepSchemaType, MoveStepSchemaType, UpdateStepSchemaType } from "@pass-dys/shared";
+import type { CreateChecklistItemSchemaType, UpdateChecklistItemSchemaType, CreateColumnSchemaType, CreateProcedureSchemaType, CreateLabelSchemaType, CreateStepSchemaType, MoveStepSchemaType, UpdateProcedureSchemaType, UpdateStepSchemaType } from "@pass-dys/shared";
 import { ProceduresRepository } from "./procedures.repository.js";
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 
 /**
- * Columns created with every new procedure, from left to right.
+ * Columns created with every new procedure, from left to right; the steps in "Fait" count as done, even if the column is renamed.
  */
-const DEFAULT_COLUMNS = ["À faire", "En cours", "En attente d'une réponse", "Fait"]
+const DEFAULT_COLUMNS = [
+    { name: "À faire", is_done: false },
+    { name: "En cours", is_done: false },
+    { name: "En attente d'une réponse", is_done: false },
+    { name: "Fait", is_done: true },
+]
 
 @Injectable()
 export class ProceduresService{
     constructor(private readonly proceduresRepository:ProceduresRepository){}
 
     /**
-     * Returns the procedures of the logged-in person, the most recently updated first.
+     * Returns the procedures of the logged-in person, the most recently updated first, each with how many of its steps are done.
      * @param userId - the id read from the JWT by the guard
-     * @returns the person's procedures, empty if they have none
+     * @returns the person's procedures with their number of steps, done and total, empty if they have none
      */
     async findMyProcedures(userId: string){
-        return await this.proceduresRepository.findProceduresByOwner(userId)
+        const procedures = await this.proceduresRepository.findProceduresByOwner(userId)
+        const steps = await this.proceduresRepository.findStepsDoneByOwner(userId)
+        return procedures.map((procedure) => ({...procedure, steps: {
+            done : steps.filter((row) => row.procedure_id === procedure.id && row.done).length,
+            total : steps.filter((row) => row.procedure_id === procedure.id).length
+        }}))
     }
 
     /**
@@ -66,6 +76,20 @@ export class ProceduresService{
     }
 
     /**
+     * Returns all the procedure templates, each with its steps, and each step with its labels and its checklist.
+     * @returns the templates in alphabetical order, empty if there are none
+     */
+    async findTemplates(){
+        const templates = await this.proceduresRepository.findTemplates()
+        const steps = await this.proceduresRepository.findTemplateSteps()
+        const labels = await this.proceduresRepository.findTemplateLabels()
+
+        const stepsWithLabels = steps.map((step)=> ({...step, labels: labels.filter((row)=> row.template_step_id === step.id).map((row)=> ({id: row.id, name: row.name, color: row.color}))}))
+
+        return templates.map((template) => ({...template, steps: stepsWithLabels.filter((step)=> step.template_id === template.id)}))
+    }
+
+    /**
      * Returns one step of a procedure of the logged-in person, with its labels and its checklist.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
@@ -85,9 +109,9 @@ export class ProceduresService{
 
 
     /**
-     * Creates a procedure owned by the logged-in person; refused if they already have one with the same name.
+     * Creates a procedure owned by the logged-in person, with a copy of a template's steps in the first column if one is chosen; refused if they already have one with the same name.
      * @param userId - the id read from the JWT by the guard
-     * @param data - the procedure's name, already validated by CreateProcedureSchema
+     * @param data - the procedure's name and its optional template and due date, already validated by CreateProcedureSchema
      * @returns the created procedure with its columns
      */
     async createMyProcedure(userId: string, data: CreateProcedureSchemaType){
@@ -95,8 +119,26 @@ export class ProceduresService{
         if (sameName){
             throw new ConflictException("Tu as déjà une démarche avec ce nom.")
         }
-        const procedure = await this.proceduresRepository.createProcedure(userId, data.name)
+        const templates = await this.findTemplates()
+        const template = templates.find((row) => row.id === data.template_id)
+        if (data.template_id && !template){
+            throw new NotFoundException("Modèle introuvable.")
+        }
+        
+        const procedure = await this.proceduresRepository.createProcedure(userId, data, template?.source_url)
         const columns = await this.proceduresRepository.createColumns(procedure.id, DEFAULT_COLUMNS)
+        
+        if (template){
+            for (const templateStep of template.steps){
+                const step = await this.proceduresRepository.createStep(procedure.id, {title: templateStep.title, description: templateStep.description ?? undefined, column_id: columns[0].id}, templateStep.position)
+                for (const label of templateStep.labels){
+                    await this.proceduresRepository.addLabel(step.id, label.id)
+                }
+                for (const [index, text] of templateStep.checklist.entries()){
+                    await this.proceduresRepository.createChecklistItem(step.id, {text}, index)
+                }
+            }
+        }
         return { ...procedure, columns }
     }
 
@@ -188,18 +230,20 @@ export class ProceduresService{
     }
 
     /**
-     * Renames a procedure of the logged-in person; refused if another of their procedures already has this name.
+     * Changes the name or the due date of a procedure of the logged-in person; refused if another of their procedures already has this name.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
-     * @param data - the new name, already validated by CreateProcedureSchema
+     * @param data - the fields to change, already validated by UpdateProcedureSchema
      * @returns the updated procedure
      */
-    async updateMyProcedure(userId: string, procedureId: string, data: CreateProcedureSchemaType){
-        const sameName = await this.proceduresRepository.findProcedureByName(userId, data.name)
-        if (sameName && sameName.id !== procedureId){
-            throw new ConflictException("Tu as déjà une démarche avec ce nom.")
+    async updateMyProcedure(userId: string, procedureId: string, data: UpdateProcedureSchemaType){
+        if (data.name){
+            const sameName = await this.proceduresRepository.findProcedureByName(userId, data.name)
+            if (sameName && sameName.id !== procedureId){
+                throw new ConflictException("Tu as déjà une démarche avec ce nom.")
+            }
         }
-        const procedure = await this.proceduresRepository.updateProcedureByOwner(userId, procedureId, data.name)
+        const procedure = await this.proceduresRepository.updateProcedureByOwner(userId, procedureId, data)
         if (!procedure){
             throw new NotFoundException("Démarche introuvable.")
         }

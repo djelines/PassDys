@@ -41,6 +41,7 @@ export const procedures = pgTable('procedures', {
     template_id: uuid('template_id').references(() => procedure_templates.id, { onDelete: 'set null' }),
     name: varchar('name', { length: 150 }).notNull(),
     source_url: varchar('source_url', { length: 500 }),
+    due_date: date('due_date'),
     created_at: timestamp('created_at', {withTimezone: true}).notNull().defaultNow(),
     updated_at: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow().$onUpdate(() => new Date()),
 });
@@ -51,6 +52,7 @@ export const board_columns = pgTable("board_columns",{
     procedure_id: uuid('procedure_id').notNull().references(() => procedures.id, { onDelete: 'cascade' }),
     name : varchar('name', { length: 150 }).notNull(),
     position: integer('position').notNull(),
+    is_done: boolean('is_done').notNull().default(false),
 
 }); 
 

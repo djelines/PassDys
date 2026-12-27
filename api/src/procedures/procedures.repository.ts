@@ -2,14 +2,15 @@ import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '../db/schema/index.js';
 import { Inject, Injectable } from '@nestjs/common';
 import { DB } from '../db/db.module.js';
-import { board_columns, procedures, steps, step_labels, labels, checklist_items } from '../db/schema/index.js';
+import { board_columns, procedures, steps, step_labels, labels, checklist_items, procedure_templates, template_steps, template_step_labels } from '../db/schema/index.js';
 import { desc, eq, and, max, asc, count, sql, gt, gte, ne, or, isNull } from 'drizzle-orm';
-import type { CreateChecklistItemSchemaType, CreateLabelSchemaType, CreateStepSchemaType, UpdateStepSchemaType } from '@pass-dys/shared';
+import type { CreateChecklistItemSchemaType, CreateLabelSchemaType, CreateProcedureSchemaType, CreateStepSchemaType, UpdateProcedureSchemaType, UpdateStepSchemaType } from '@pass-dys/shared';
 
 const procedureColumns = {
   id: procedures.id,
   name: procedures.name,
   source_url: procedures.source_url,
+  due_date: procedures.due_date,
   created_at: procedures.created_at,
   updated_at: procedures.updated_at,
 };
@@ -50,6 +51,15 @@ export class ProceduresRepository{
      */
     async findProceduresByOwner(ownerId: string){
         return await this.db.select(procedureColumns).from(procedures).where(eq(procedures.owner_id, ownerId)).orderBy(desc(procedures.updated_at))
+    }
+
+    /**
+     * Returns whether each step of every procedure of a user is in a done column, to count them per procedure.
+     * @param ownerId - the user's uuid, read from the JWT
+     * @returns one row per step, with its procedure and whether it is done; procedures without steps do not appear
+     */
+    async findStepsDoneByOwner(ownerId: string){
+        return await this.db.select({procedure_id: steps.procedure_id, done: board_columns.is_done}).from(steps).innerJoin(board_columns, eq(board_columns.id, steps.column_id)).innerJoin(procedures, eq(procedures.id, steps.procedure_id)).where(eq(procedures.owner_id, ownerId))
     }
 
     /**
@@ -140,13 +150,13 @@ export class ProceduresRepository{
     }
 
     /**
-     * Returns a procedure of a user that has exactly this name.
+     * Returns a procedure of a user that has this name, whatever its upper or lower case.
      * @param ownerId - the user's uuid, read from the JWT
      * @param name - the name to look for, already validated by CreateProcedureSchema
      * @returns the procedure's id, or undefined if the user has no procedure with this name
      */
     async findProcedureByName(ownerId: string, name: string){
-        const [procedure] = await this.db.select({id: procedures.id}).from(procedures).where(and(eq(procedures.owner_id, ownerId), eq(procedures.name, name))).limit(1)
+        const [procedure] = await this.db.select({id: procedures.id}).from(procedures).where(and(eq(procedures.owner_id, ownerId), sql`lower(${procedures.name}) = lower(${name})`)).limit(1)
         return procedure
     }
 
@@ -191,6 +201,30 @@ export class ProceduresRepository{
     }
 
     /**
+     * Returns all the procedure templates, in alphabetical order.
+     * @returns the templates, shared by every user
+     */
+    async findTemplates(){
+        return await this.db.select({id : procedure_templates.id, name : procedure_templates.name, description : procedure_templates.description,  source_url : procedure_templates.source_url}).from(procedure_templates).orderBy(asc(procedure_templates.name))
+    }
+
+    /**
+     * Returns the steps of every template, in the order of the procedure.
+     * @returns the steps sorted by position, each with its checklist texts
+     */
+    async findTemplateSteps(){
+        return await this.db.select({id : template_steps.id, template_id : template_steps.template_id, title : template_steps.title, description : template_steps.description, checklist: template_steps.checklist, position : template_steps.position}).from(template_steps).orderBy(asc(template_steps.position))
+    }
+
+    /**
+     * Returns the labels of every template step.
+     * @returns one row per label, with the template step it is on; steps without labels do not appear
+     */
+    async findTemplateLabels(){
+        return await this.db.select({template_step_id : template_step_labels.template_step_id, ...labelColumns}).from(template_step_labels).innerJoin(labels, eq(labels.id, template_step_labels.label_id)).orderBy(asc(labels.created_at), asc(labels.name))
+    }
+
+    /**
      * Returns the last position in the checklist of a step.
      * @param stepId - the step's uuid, already checked by the service
      * @returns the highest position, or null if the checklist is empty
@@ -203,22 +237,23 @@ export class ProceduresRepository{
     /**
      * Inserts a new procedure for a user.
      * @param ownerId - the user's uuid, read from the JWT
-     * @param name - the procedure's name, already validated by CreateProcedureSchema
+     * @param data - the procedure's name and its optional template and due date, already validated by CreateProcedureSchema
+     * @param sourceUrl - the official page of the template, if there is one
      * @returns the created procedure
      */
-    async createProcedure(ownerId: string, name: string){
-        const [procedure] = await this.db.insert(procedures).values({owner_id: ownerId, name}).returning(procedureColumns)
+    async createProcedure(ownerId: string, data: CreateProcedureSchemaType, sourceUrl?: string){
+        const [procedure] = await this.db.insert(procedures).values({...data, owner_id: ownerId, source_url: sourceUrl}).returning(procedureColumns)
         return procedure
     }
 
     /**
      * Inserts the columns of a procedure's board, in the given order.
      * @param procedureId - the procedure's uuid
-     * @param names - the columns' names, from left to right
+     * @param columnsToCreate - the columns' names and whether their steps are done, from left to right
      * @returns the created columns
      */
-    async createColumns(procedureId: string, names: string[]){
-        const rows = names.map((name, index) => ({procedure_id: procedureId, name : name, position: index}))
+    async createColumns(procedureId: string, columnsToCreate: {name: string, is_done: boolean}[]){
+        const rows = columnsToCreate.map((column, index) => ({...column, procedure_id: procedureId, position: index}))
         const columns = await this.db.insert(board_columns).values(rows).returning({id: board_columns.id, name: board_columns.name, position: board_columns.position})
         return columns
     }
@@ -280,14 +315,14 @@ export class ProceduresRepository{
     }
 
     /**
-     * Renames a procedure only if it belongs to the user.
+     * Changes the name or the due date of a procedure only if it belongs to the user.
      * @param ownerId - the user's uuid, read from the JWT
      * @param procedureId - the procedure's uuid, read from the URL
-     * @param name - the new name, already validated by CreateProcedureSchema
+     * @param data - the fields to change, already validated by UpdateProcedureSchema
      * @returns the updated procedure, or undefined if it does not exist or belongs to someone else
      */
-    async updateProcedureByOwner(ownerId: string, procedureId: string, name: string){
-        const [procedure] = await this.db.update(procedures).set({name}).where(and(eq(procedures.id, procedureId), eq(procedures.owner_id, ownerId))).returning(procedureColumns)
+    async updateProcedureByOwner(ownerId: string, procedureId: string, data: UpdateProcedureSchemaType){
+        const [procedure] = await this.db.update(procedures).set(data).where(and(eq(procedures.id, procedureId), eq(procedures.owner_id, ownerId))).returning(procedureColumns)
         return procedure
     }
 

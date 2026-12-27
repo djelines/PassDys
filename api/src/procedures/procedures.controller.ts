@@ -1,4 +1,4 @@
-import { ColumnIdSchema, CreateColumnSchema, type CreateColumnSchemaType, CreateProcedureSchema, ProcedureIdSchema, type CreateProcedureSchemaType, CreateStepSchema, type CreateStepSchemaType, StepIdSchema, UpdateStepSchema, type UpdateStepSchemaType, MoveStepSchema, type MoveStepSchemaType, CreateLabelSchema, type CreateLabelSchemaType, LabelIdSchema, CreateChecklistItemSchema, type CreateChecklistItemSchemaType, ChecklistItemIdSchema, UpdateChecklistItemSchema, type UpdateChecklistItemSchemaType } from '@pass-dys/shared';
+import { ColumnIdSchema, CreateColumnSchema, type CreateColumnSchemaType, CreateProcedureSchema, ProcedureIdSchema, type CreateProcedureSchemaType, UpdateProcedureSchema, type UpdateProcedureSchemaType, CreateStepSchema, type CreateStepSchemaType, StepIdSchema, UpdateStepSchema, type UpdateStepSchemaType, MoveStepSchema, type MoveStepSchemaType, CreateLabelSchema, type CreateLabelSchemaType, LabelIdSchema, CreateChecklistItemSchema, type CreateChecklistItemSchemaType, ChecklistItemIdSchema, UpdateChecklistItemSchema, type UpdateChecklistItemSchemaType } from '@pass-dys/shared';
 import z from 'zod';
 import { BadRequestException, Controller, Delete, Get, HttpCode, Patch, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
@@ -14,7 +14,7 @@ export class ProceduresController{
     /**
      * Returns the procedures of the person who sent a valid token.
      * @param req - the request, where the JWT guard put the user id
-     * @returns the person's procedures, the most recently updated first
+     * @returns the person's procedures, the most recently updated first, each with its number of steps, done and total
      */
     @Get()
     @UseGuards(AuthGuard('jwt'))
@@ -78,6 +78,17 @@ export class ProceduresController{
     }
 
     /**
+     * Returns the procedure templates, the same for everyone with a valid token. Declared before GET :id, so "templates" is not read as a procedure id.
+     * @returns the templates in alphabetical order, each with its steps, their labels and their checklist
+     */
+    @Get('templates')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    findTemplates(){
+        return this.proceduresService.findTemplates()
+    }
+
+    /**
      * Returns one procedure of the person who sent a valid token.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
@@ -134,7 +145,7 @@ export class ProceduresController{
     /**
      * Creates a procedure owned by the person who sent a valid token.
      * @param req - the request, where the JWT guard put the user id
-     * @param body - the procedure's name, validated by CreateProcedureSchema
+     * @param body - the procedure's name and its optional template and due date, validated by CreateProcedureSchema
      * @returns the created procedure
      */
     @Post()
@@ -251,10 +262,10 @@ export class ProceduresController{
 
 
     /**
-     * Renames a procedure of the person who sent a valid token.
+     * Changes the name or the due date of a procedure of the person who sent a valid token.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
-     * @param body - the new name, validated by CreateProcedureSchema
+     * @param body - the fields to change, validated by UpdateProcedureSchema
      * @returns the updated procedure
      */
     @Patch(':id')
@@ -268,13 +279,13 @@ export class ProceduresController{
                 },
             })
             id: string,
-        @ZBody(CreateProcedureSchema, {
+        @ZBody(UpdateProcedureSchema, {
                 validation: {
                     exceptionFactory: (error) =>
                         new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
                 },
             })
-            body: CreateProcedureSchemaType
+            body: UpdateProcedureSchemaType
         ){
         return this.proceduresService.updateMyProcedure(req.user.userId, id, body)
     }
