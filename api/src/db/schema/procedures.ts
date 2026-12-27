@@ -3,7 +3,6 @@ import { life_stage, users , space_shares} from "./users.js";
 import { documents } from "./vault.js";
 
 // Procedures schema enumerations
-export const step_label = pgEnum('step_label', ['documents', 'appointment', 'mail', 'urgent']);
 export const permission = pgEnum('permission', ['view', 'edit']);
 export const label_color = pgEnum('label_color', ['green', 'violet', 'blue', 'gold', 'red', 'coral', 'navy', 'grey']);
 
@@ -11,6 +10,7 @@ export const label_color = pgEnum('label_color', ['green', 'violet', 'blue', 'go
 export const procedure_templates = pgTable('procedure_templates', {
     id: uuid('id').primaryKey().defaultRandom(),
     name: varchar('name', { length: 150 }).notNull(),
+    description: text('description').notNull(),
     life_stage: life_stage('life_stage'),
     source_url: varchar('source_url', { length: 500 }).notNull(),
 });
@@ -23,14 +23,15 @@ export const template_steps = pgTable('template_steps', {
     description: text('description'),
     due_in_days: integer('due_in_days'), 
     position: integer('position').notNull(),
+    checklist: text('checklist').array().notNull().default([]),
 });
 
 // Labels of a template step.
 export const template_step_labels = pgTable('template_step_labels', {
     template_step_id: uuid('template_step_id').notNull().references(() => template_steps.id, { onDelete: 'cascade' }),
-    label: step_label('label').notNull(),
+    label_id: uuid('label_id').notNull().references(() => labels.id, { onDelete: 'cascade' }),
 }, (table) => [
-    primaryKey({ columns: [table.template_step_id, table.label] })
+    primaryKey({ columns: [table.template_step_id, table.label_id] })
 ]);
 
 // Procedures followed by a user, from a template or from scratch.

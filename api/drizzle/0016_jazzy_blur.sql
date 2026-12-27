@@ -1,0 +1,1 @@
+ALTER TABLE "procedure_templates" ADD COLUMN "description" text NOT NULL;
