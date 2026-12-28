@@ -111,6 +111,17 @@ export class AuthRepository {
   }
 
   /**
+   * Changes the first name of a user.
+   * @param userId - the user's uuid, read from the JWT
+   * @param firstName - the new first name, already validated by UpdateProfileSchema
+   * @returns the new first name, or undefined if no user has this id
+   */
+  async updateFirstName(userId: string, firstName: string){
+    const [user] = await this.db.update(users).set({ first_name : firstName }).where(eq(users.id, userId)).returning({ first_name : users.first_name })
+    return user 
+  }
+
+  /**
    * Saves the id of a revoked token; does nothing if it is already revoked.
    * @param jti - the token's unique id
    * @param expiresAt - when the token expires, after which the row is no longer needed

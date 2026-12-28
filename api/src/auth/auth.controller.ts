@@ -1,9 +1,9 @@
-import { BadRequestException, Controller, Get, HttpCode, Post, Req, UseGuards } from "@nestjs/common";
+import { BadRequestException, Controller, Get, HttpCode, Patch, Post, Req, UseGuards } from "@nestjs/common";
 import { ApiTags, ApiBearerAuth } from "@nestjs/swagger";
 import { ZBody } from "nest-zod/swagger";
 import { z } from "zod";
 import { AuthService } from "./auth.service.js";
-import { LoginSchema, type LoginSchemaType, SignupSchema, type SignupSchemaType } from "@pass-dys/shared";
+import { LoginSchema, type LoginSchemaType, SignupSchema, type SignupSchemaType, UpdateProfileSchema, type UpdateProfileSchemaType } from "@pass-dys/shared";
 import { AuthGuard } from "@nestjs/passport";
 import { Throttle } from "@nestjs/throttler";
 
@@ -63,6 +63,28 @@ export class AuthController {
     me(@Req() req: {user : {userId: string}}) {
         return this.authService.me(req.user.userId);
     }
+
+    /**
+     * Changes the first name of the person who sent a valid token.
+     * @param req - the request, where the JWT guard put the user id
+     * @param body - the new first name, validated by UpdateProfileSchema
+     * @returns the new first name
+     */
+    @Patch("me")
+    @UseGuards(AuthGuard("jwt"))
+    @ApiBearerAuth()
+    updateMe(@Req() req: {user : {userId: string}} , 
+       @ZBody(UpdateProfileSchema, {
+            validation: {
+                exceptionFactory: (error) =>
+                    new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+            },
+        })
+        body: UpdateProfileSchemaType,
+    ){
+        return this.authService.updateMe(req.user.userId, body )
+    }
+
 
     /**
      * Logs this device out: the token sent is refused from now on; other devices stay logged in.

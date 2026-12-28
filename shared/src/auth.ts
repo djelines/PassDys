@@ -35,6 +35,12 @@ export const LoginSchema = z.object({
 });
 
 /**
+ * Data a person sends to change their profile: only the first name for now.
+ */
+export const UpdateProfileSchema = z.object({
+    first_name: z.string(MESSAGES.firstNameRequired).trim().min(1, MESSAGES.firstNameRequired).max(100, MESSAGES.firstNameTooLong),
+})
+/**
  * Type inferred from SignupSchema, used by the auth service.
  */
 export type SignupSchemaType = z.infer<typeof SignupSchema>;
@@ -43,3 +49,8 @@ export type SignupSchemaType = z.infer<typeof SignupSchema>;
  * Type inferred from LoginSchema, used by the auth service.
  */
 export type LoginSchemaType = z.infer<typeof LoginSchema>;
+
+/**
+ * Type inferred from UpdateProfileSchema, used by the auth service.
+ */
+export type UpdateProfileSchemaType = z.infer<typeof UpdateProfileSchema>; 

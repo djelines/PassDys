@@ -1,7 +1,7 @@
 import { ConflictException, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
 import { AuthRepository } from "./auth.repository.js";
 import { hash, verify } from "argon2";
-import { NEED_SUGGESTIONS, type LoginSchemaType, type SignupSchemaType } from "@pass-dys/shared";
+import { NEED_SUGGESTIONS, UpdateProfileSchemaType, type LoginSchemaType, type SignupSchemaType } from "@pass-dys/shared";
 import { JwtService } from "@nestjs/jwt";
 import { randomUUID } from "node:crypto";
 
@@ -82,6 +82,20 @@ export class AuthService {
         const difficulties = await this.authRepository.findDifficultiesByUserId(user.id);
         const settings = await this.authRepository.findSettingsByUserId(user.id);
         return {id: user.id, first_name: user.first_name, email: user.email, role: user.role, life_stage: user.life_stage, points_enabled: user.points_enabled, under_15: user.under_15, health_consent_at: user.health_consent_at, difficulties, settings};
+    }
+
+    /**
+     * Changes the profile of the logged-in person: only the first name for now.
+     * @param userId - the id read from the JWT by the guard
+     * @param input - the new first name, already validated by UpdateProfileSchema
+     * @returns the new first name
+     */
+    async updateMe(userId: string, input: UpdateProfileSchemaType){
+        const user = await this.authRepository.updateFirstName(userId, input.first_name)
+        if (!user){
+            throw new NotFoundException("Utilisateur introuvable.");
+        }
+        return user 
     }
 
     /**
