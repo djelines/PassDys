@@ -36,6 +36,24 @@ export const UpdateNeedSchema = z.object({
 }).refine((data) => Object.keys(data).length > 0, MESSAGES.needEmpty);
 
 /**
+ * Data a person sends to create a link that shares their card: a name to recognize it and how long it works.
+ */
+export const CreateCardLinkSchema = z.object({
+    name: z.string(MESSAGES.cardLinkNameRequired).trim().min(1, MESSAGES.cardLinkNameRequired).max(100, MESSAGES.cardLinkNameTooLong),
+    duration: z.enum(['24h', '7d', '30d', 'unlimited'], MESSAGES.cardLinkDurationInvalid),
+});
+
+/**
+ * Token of a shared link, read from the URL.
+ */
+export const CardLinkTokenSchema = z.string(MESSAGES.cardLinkTokenInvalid).length(43, MESSAGES.cardLinkTokenInvalid);
+
+/**
+ * Id of a shared link, read from the URL.
+ */
+export const CardLinkIdSchema = z.uuid(MESSAGES.cardLinkIdInvalid);
+
+/**
  * Type inferred from CreateNeedSchema, used by the needs service.
  */
 export type CreateNeedSchemaType = z.infer<typeof CreateNeedSchema>;
@@ -44,3 +62,8 @@ export type CreateNeedSchemaType = z.infer<typeof CreateNeedSchema>;
  * Type inferred from UpdateNeedSchema, used by the needs service.
  */
 export type UpdateNeedSchemaType = z.infer<typeof UpdateNeedSchema>;
+
+/**
+ * Type inferred from CreateCardLinkSchema, used by the needs service.
+ */
+export type CreateCardLinkSchemaType = z.infer<typeof CreateCardLinkSchema>;

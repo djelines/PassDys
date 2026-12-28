@@ -25,12 +25,13 @@ export const need_suggestions = pgTable('need_suggestions', {
     position: integer('position').notNull(),
 });
 
-// Dated, revocable links to share a need card; only the token hash is stored.
+// Dated or not, revocable links to share a need card; only the token hash is stored.
 export const card_links = pgTable('card_links', {
     id: uuid('id').primaryKey().defaultRandom(),
     user_id: uuid('user_id').notNull().references(() => need_cards.user_id, { onDelete: 'cascade' }),
+    name : varchar('name', { length: 100 }).notNull(), 
     token_hash: varchar('token_hash', { length: 64 }).notNull().unique(),
-    expires_at: timestamp('expires_at', {withTimezone: true}).notNull(),
+    expires_at: timestamp('expires_at', {withTimezone: true}),
     active: boolean('active').notNull().default(true),
     created_at: timestamp('created_at', {withTimezone: true}).notNull().defaultNow(),
 });
