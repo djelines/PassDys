@@ -12,7 +12,7 @@ export class ProceduresController{
     constructor(private readonly proceduresService:ProceduresService){}
 
     /**
-     * Returns the procedures of the person who sent a valid token.
+     * Returns the procedures of the person who sent a valid token, then the ones shared with them.
      * @param req - the request, where the JWT guard put the user id
      * @returns the person's procedures, the most recently updated first, each with its number of steps, done and total
      */
@@ -89,7 +89,7 @@ export class ProceduresController{
     }
 
     /**
-     * Returns one procedure of the person who sent a valid token.
+     * Returns one procedure the person who sent a valid token can view.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @returns the procedure with its columns, each holding its steps
@@ -112,7 +112,28 @@ export class ProceduresController{
     }
 
     /**
-     * Returns one step of a procedure of the person who sent a valid token, with its labels and its checklist.
+     * Returns the people who can be responsible for a step of a procedure the person who sent a valid token can edit.
+     * @param req - the request, where the JWT guard put the user id
+     * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
+     * @returns the id and the first name of each person, the owner first
+     */
+    @Get(':id/people')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    findMyProcedurePeople(@Req() req: {user : {userId : string}}, 
+        @ZParam('id', ProcedureIdSchema,{
+                validation: {
+                    exceptionFactory: (error) =>
+                        new BadRequestException({ message: 'Données invalides.', errors: z.flattenError(error) }),
+                },
+            })
+            id: string
+        ){
+        return this.proceduresService.findMyProcedurePeople(req.user.userId, id)
+    }
+
+    /**
+     * Returns one step of a procedure the person who sent a valid token can view, with its labels and its checklist.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
@@ -165,7 +186,7 @@ export class ProceduresController{
     }
 
     /**
-     * Adds a column to a procedure of the person who sent a valid token.
+     * Adds a column to a procedure the person who sent a valid token can edit.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param body - the column's name, validated by CreateColumnSchema
@@ -194,7 +215,7 @@ export class ProceduresController{
         }
 
     /**
-     * Adds a step at the bottom of a column of a procedure of the person who sent a valid token.
+     * Adds a step at the bottom of a column of a procedure the person who sent a valid token can edit.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param body - the step's title, column, description and due date, validated by CreateStepSchema
@@ -223,7 +244,7 @@ export class ProceduresController{
         }
 
     /**
-     * Adds an item at the end of the checklist of a step of a procedure of the person who sent a valid token.
+     * Adds an item at the end of the checklist of a step of a procedure the person who sent a valid token can edit.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
@@ -291,7 +312,7 @@ export class ProceduresController{
     }
 
     /**
-     * Renames a column of a procedure of the person who sent a valid token.
+     * Renames a column of a procedure the person who sent a valid token can edit.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param columnId - the column's uuid, read from the URL and validated by ColumnIdSchema
@@ -328,7 +349,7 @@ export class ProceduresController{
     }
 
     /**
-     * Changes a step of a procedure of the person who sent a valid token.
+     * Changes a step of a procedure the person who sent a valid token can edit.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
@@ -365,7 +386,7 @@ export class ProceduresController{
     }
 
     /**
-     * Moves a step of a procedure of the person who sent a valid token to another place, in its column or another one.
+     * Moves a step of a procedure the person who sent a valid token can edit to another place, in its column or another one.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
@@ -402,7 +423,7 @@ export class ProceduresController{
     }
 
     /**
-     * Checks or unchecks an item of the checklist of a step of a procedure of the person who sent a valid token.
+     * Checks or unchecks an item of the checklist of a step of a procedure the person who sent a valid token can edit.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
@@ -469,7 +490,7 @@ export class ProceduresController{
     }
 
     /**
-     * Deletes a column of a procedure of the person who sent a valid token.
+     * Deletes a column of a procedure the person who sent a valid token can edit.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param columnId - the column's uuid, read from the URL and validated by ColumnIdSchema
@@ -498,7 +519,7 @@ export class ProceduresController{
     }
 
     /**
-     * Deletes a step of a procedure of the person who sent a valid token.
+     * Deletes a step of a procedure the person who sent a valid token can edit.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
@@ -527,7 +548,7 @@ export class ProceduresController{
     }
 
     /**
-     * Puts a label on a step of a procedure of the person who sent a valid token; nothing changes if the step already has it.
+     * Puts a label on a step of a procedure the person who sent a valid token can edit; nothing changes if the step already has it.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
@@ -564,7 +585,7 @@ export class ProceduresController{
     }
 
     /**
-     * Takes a label off a step of a procedure of the person who sent a valid token; nothing changes if the step does not have it.
+     * Takes a label off a step of a procedure the person who sent a valid token can edit; nothing changes if the step does not have it.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema
@@ -601,7 +622,7 @@ export class ProceduresController{
     }
 
     /**
-     * Removes an item from the checklist of a step of a procedure of the person who sent a valid token.
+     * Removes an item from the checklist of a step of a procedure the person who sent a valid token can edit.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema
      * @param stepId - the step's uuid, read from the URL and validated by StepIdSchema

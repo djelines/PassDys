@@ -7,11 +7,11 @@ import { createHash, randomBytes } from "node:crypto";
  * Number of days a shared link works for each duration; null means it never expires.
  */
 const CARD_LINK_DAYS = {
-            '24h': 1,
-            '7d': 7,
-            '30d': 30,
-            'unlimited': null,
-        }
+    '24h': 1,
+    '7d': 7,
+    '30d': 30,
+    'unlimited': null,
+}
 
 @Injectable()
 export class NeedsService{
@@ -98,13 +98,13 @@ export class NeedsService{
      */
     async findSharedCard(token: string){
         const tokenHash = createHash('sha-256').update(token).digest('hex')
-        const share = await this.needsRepository.findSharedCard(tokenHash)
-        if (!share){
+        const sharedCard = await this.needsRepository.findSharedCard(tokenHash)
+        if (!sharedCard){
             throw new NotFoundException("Ce lien n'est plus valable.")
         }
 
-        const needs = await this.needsRepository.findVisibleNeeds(share.user_id)
-        return { first_name: share.first_name, updated_at: share.updated_at, needs}
+        const needs = await this.needsRepository.findVisibleNeeds(sharedCard.user_id)
+        return { first_name: sharedCard.first_name, updated_at: sharedCard.updated_at, needs}
 
     }
 

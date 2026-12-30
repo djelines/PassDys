@@ -2,8 +2,8 @@ import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '../db/schema/index.js';
 import { Inject, Injectable } from '@nestjs/common';
 import { DB } from '../db/db.module.js';
-import { board_columns, procedures, steps, step_labels, labels, checklist_items, procedure_templates, template_steps, template_step_labels } from '../db/schema/index.js';
-import { desc, eq, and, max, asc, count, sql, gt, gte, ne, or, isNull } from 'drizzle-orm';
+import { board_columns, procedures, steps, step_labels, labels, checklist_items, procedure_templates, template_steps, template_step_labels, procedure_members, space_shares, users } from '../db/schema/index.js';
+import { desc, eq, and, max, asc, count, sql, gt, gte, ne, or, isNull, isNotNull, inArray } from 'drizzle-orm';
 import type { CreateChecklistItemSchemaType, CreateLabelSchemaType, CreateProcedureSchemaType, CreateStepSchemaType, UpdateProcedureSchemaType, UpdateStepSchemaType } from '@pass-dys/shared';
 
 const procedureColumns = {
@@ -22,6 +22,7 @@ const stepColumns = {
   title: steps.title,
   description: steps.description,
   due_date: steps.due_date,
+  assignee_id: steps.assignee_id,
   created_at: steps.created_at,
   updated_at: steps.updated_at,
 };
@@ -54,12 +55,52 @@ export class ProceduresRepository{
     }
 
     /**
-     * Returns whether each step of every procedure of a user is in a done column, to count them per procedure.
-     * @param ownerId - the user's uuid, read from the JWT
+     * Returns the procedures other people share with a user, one by one or all at once, only if the invitation is accepted.
+     * @param inviteeId - the user's uuid, read from the JWT
+     * @returns the procedures with their owner's first name, the general permission and the one given on this procedure, the most recently updated first
+     */
+    async findProceduresSharedWith(inviteeId: string){
+        return await this.db.select({...procedureColumns, owner_name: users.first_name, share_procedures: space_shares.share_procedures, general_permission: space_shares.permission, procedure_permission: procedure_members.permission})
+            .from(procedures)
+            .innerJoin(space_shares, eq(space_shares.owner_id, procedures.owner_id))
+            .innerJoin(users, eq(users.id, procedures.owner_id))
+            .leftJoin(procedure_members, and(eq(procedure_members.procedure_id, procedures.id), eq(procedure_members.share_id, space_shares.id)))
+            .where(and(eq(space_shares.invitee_id, inviteeId), isNotNull(space_shares.accepted_at), or(eq(space_shares.share_procedures, true), isNotNull(procedure_members.permission))))
+            .orderBy(desc(procedures.updated_at))
+    }
+
+    /**
+     * Returns the owner of a procedure.
+     * @param procedureId - the procedure's uuid, already checked by the service
+     * @returns the owner's id and first name
+     */
+    async findOwnerByProcedure(procedureId: string){
+        const [owner] = await this.db.select({id: users.id, first_name : users.first_name}).from(procedures).innerJoin(users, eq(procedures.owner_id, users.id)).where(eq(procedures.id, procedureId))
+        return owner
+    }
+
+    /**
+     * Returns the invited people who can edit a procedure, through this procedure or through all of them; an invitation not accepted yet has no account, so it does not appear.
+     * @param procedureId - the procedure's uuid, already checked by the service
+     * @returns the id and the first name of each person, in alphabetical order, empty if there are none
+     */
+    async findEditorsByProcedure(procedureId: string){
+        return await this.db.select({id: users.id, first_name : users.first_name})
+            .from(procedures)
+            .innerJoin(space_shares, eq(space_shares.owner_id, procedures.owner_id))
+            .innerJoin(users, eq(users.id, space_shares.invitee_id))
+            .leftJoin(procedure_members, and(eq(procedure_members.procedure_id, procedures.id), eq(procedure_members.share_id, space_shares.id)))
+            .where(and(eq(procedures.id, procedureId), or(eq(procedure_members.permission, 'edit'), and(eq(space_shares.share_procedures, true), eq(space_shares.permission, 'edit')))))
+            .orderBy(asc(users.first_name))
+    }
+
+    /**
+     * Returns whether each step of the given procedures is in a done column, to count them per procedure.
+     * @param procedureIds - the uuids of the procedures, already checked by the service
      * @returns one row per step, with its procedure and whether it is done; procedures without steps do not appear
      */
-    async findStepsDoneByOwner(ownerId: string){
-        return await this.db.select({procedure_id: steps.procedure_id, done: board_columns.is_done}).from(steps).innerJoin(board_columns, eq(board_columns.id, steps.column_id)).innerJoin(procedures, eq(procedures.id, steps.procedure_id)).where(eq(procedures.owner_id, ownerId))
+    async findStepsDoneByProcedures(procedureIds: string[]){
+        return await this.db.select({procedure_id: steps.procedure_id, done: board_columns.is_done}).from(steps).innerJoin(board_columns, eq(board_columns.id, steps.column_id)).where(inArray(steps.procedure_id, procedureIds))
     }
 
     /**

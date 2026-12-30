@@ -56,8 +56,9 @@ export const MESSAGES = {
     stepDescriptionTooLong : 'La description doit faire au plus 2000 caractères.',
     stepDueDateInvalid : 'Choisis une date valide.',
     stepIdInvalid : 'Cette étape est introuvable.',
-    stepEmpty : "Change au moins le titre, la description ou l'échéance.",
+    stepEmpty : "Change au moins le titre, la description, l'échéance ou le responsable.",
     stepPositionInvalid : 'Choisis une place valide.',
+    stepAssigneeInvalid : 'Choisis une personne dans la liste.',
     labelNameRequired : 'Donne un nom à ton étiquette.',
     labelNameTooLong : 'Le nom doit faire au plus 24 caractères.',
     labelColorInvalid : 'Choisis une couleur dans la liste.',
@@ -65,5 +66,10 @@ export const MESSAGES = {
     checklistTextRequired : "Écris ce qu'il faut faire.",
     checklistTextTooLong : 'Le texte doit faire au plus 255 caractères.',
     checklistItemIdInvalid : 'Cet élément est introuvable.',
-    checklistDoneInvalid : "Indique si l'élément est coché."
+    checklistDoneInvalid : "Indique si l'élément est coché.",
+    invitationPermissionInvalid : 'Choisis un droit : voir ou modifier.',
+    invitationShareInvalid : 'Indique si tu veux partager cet élément.',
+    invitationEmpty : 'Coche au moins une chose à partager.',
+    invitationIdInvalid : 'Cette invitation est introuvable.',
+    invitationUpdateEmpty : 'Change au moins le droit ou ce que tu partages.'
 };

@@ -141,6 +141,20 @@
       "when": 1798454212142,
       "tag": "0019_mixed_hulk",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798638375625,
+      "tag": "0020_certain_skrulls",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1798640833961,
+      "tag": "0021_kind_cammi",
+      "breakpoints": true
     }
   ]
 }

@@ -10,7 +10,7 @@ export const theme = pgEnum('theme', ['light', 'dark', 'auto']);
 export const voice_speed = pgEnum('voice_speed', ['slow', 'normal', 'fast']);
 export const reading_guide = pgEnum('reading_guide', ['none', 'ruler', 'mask']);
 export const difficulty = pgEnum('difficulty', ['read', 'write', 'count', 'speak', 'organize']);
-export const share_role = pgEnum('share_role', ['parent', 'teacher', 'carer', 'guest']);
+export const permission = pgEnum('permission', ['view', 'edit']);
 
 // Accounts of children, adults and parents.
 export const users = pgTable('users', {
@@ -70,7 +70,10 @@ export const space_shares = pgTable('space_shares', {
     owner_id: uuid('owner_id').notNull().references((): AnyPgColumn => users.id, { onDelete: 'cascade' }),
     invitee_id: uuid('invitee_id').references((): AnyPgColumn => users.id, { onDelete: 'cascade' }),
     invitee_email: varchar('invitee_email', { length: 254 }).notNull(),
-    role: share_role('role').notNull(),
+    permission: permission('permission').notNull().default('view'),
+    share_procedures: boolean('share_procedures').notNull().default(false),
+    share_appointments: boolean('share_appointments').notNull().default(false),
+    share_documents: boolean('share_documents').notNull().default(false),
     token_hash: varchar('token_hash', { length: 64 }).notNull().unique(),
     expires_at: timestamp('expires_at', {withTimezone: true}).notNull(),
     accepted_at: timestamp('accepted_at', {withTimezone: true}),

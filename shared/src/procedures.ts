@@ -54,12 +54,13 @@ export const StepIdSchema = z.uuid(MESSAGES.stepIdInvalid);
 
 /**
  * Data a person sends to change a step.
- * Every field is optional: only the fields sent are changed; null clears the description or the due date.
+ * Every field is optional: only the fields sent are changed; null clears the description, the due date or the person responsible.
  */
 export const UpdateStepSchema = z.object({
     title : CreateStepSchema.shape.title.optional(),
     description : CreateStepSchema.shape.description.nullable(),
-    due_date : CreateStepSchema.shape.due_date.nullable()
+    due_date : CreateStepSchema.shape.due_date.nullable(),
+    assignee_id : z.uuid(MESSAGES.stepAssigneeInvalid).nullable().optional()
 }).refine((data) => Object.keys(data).length > 0, MESSAGES.stepEmpty)
 
 /**

@@ -1,6 +1,6 @@
 import type { CreateChecklistItemSchemaType, UpdateChecklistItemSchemaType, CreateColumnSchemaType, CreateProcedureSchemaType, CreateLabelSchemaType, CreateStepSchemaType, MoveStepSchemaType, UpdateProcedureSchemaType, UpdateStepSchemaType } from "@pass-dys/shared";
 import { ProceduresRepository } from "./procedures.repository.js";
-import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+import { ConflictException, ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 
 /**
  * Columns created with every new procedure, from left to right; the steps in "Fait" count as done, even if the column is renamed.
@@ -17,17 +17,32 @@ export class ProceduresService{
     constructor(private readonly proceduresRepository:ProceduresRepository){}
 
     /**
-     * Returns the procedures of the logged-in person, the most recently updated first, each with how many of its steps are done.
+     * Returns the procedures of the logged-in person, then the ones shared with them, each with how many of its steps are done.
      * @param userId - the id read from the JWT by the guard
-     * @returns the person's procedures with their number of steps, done and total, empty if they have none
+     * @returns the procedures with the person's permission, the owner's first name (null for their own) and their number of steps, done and total, empty if there are none
      */
     async findMyProcedures(userId: string){
-        const procedures = await this.proceduresRepository.findProceduresByOwner(userId)
-        const steps = await this.proceduresRepository.findStepsDoneByOwner(userId)
+        const ownProcedures = await this.proceduresRepository.findProceduresByOwner(userId)
+        const sharedProcedures = await this.findProceduresSharedWithMe(userId)
+        const procedures = [...ownProcedures.map((procedure) => ({...procedure, owner_name: null, permission: 'owner'})), ...sharedProcedures]
+        const steps = await this.proceduresRepository.findStepsDoneByProcedures(procedures.map((procedure) => procedure.id))
         return procedures.map((procedure) => ({...procedure, steps: {
             done : steps.filter((row) => row.procedure_id === procedure.id && row.done).length,
             total : steps.filter((row) => row.procedure_id === procedure.id).length
         }}))
+    }
+
+    /**
+     * Returns the procedures shared with the logged-in person; when a procedure has two permissions, the highest one wins.
+     * @param userId - the id read from the JWT by the guard
+     * @returns the procedures with their owner's first name and the person's permission, view or edit
+     */
+    async findProceduresSharedWithMe(userId: string){
+        const sharedProcedures = await this.proceduresRepository.findProceduresSharedWith(userId)
+        return sharedProcedures.map(({share_procedures, general_permission, procedure_permission, ...procedure}) => {
+            const canEdit = procedure_permission === 'edit' || (share_procedures && general_permission === 'edit')
+            return {...procedure, permission: canEdit ? 'edit' : 'view'}
+        })
     }
 
     /**
@@ -45,18 +60,66 @@ export class ProceduresService{
     }
 
     /**
-     * Returns one procedure of the logged-in person with its board: each column holds its own steps, each step its labels and its checklist counter.
+     * Returns one procedure the logged-in person owns or that is shared with them; refused if they can only view it and want to edit it.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
-     * @returns the procedure and its columns from left to right, each with its steps from top to bottom, their labels and how many checklist items are checked out of the total
+     * @param neededPermission - what the person wants to do: view the procedure or edit its content
+     * @returns the procedure with the person's permission and the owner's first name, null if it is their own
+     */
+    async findAllowedProcedure(userId: string, procedureId: string, neededPermission: 'view' | 'edit'){
+        const ownProcedure = await this.proceduresRepository.findProcedureByOwner(userId, procedureId)
+        if (ownProcedure){
+            return {...ownProcedure, owner_name: null, permission: 'owner'}
+        }
+        const sharedProcedures = await this.findProceduresSharedWithMe(userId)
+        const sharedProcedure = sharedProcedures.find((procedure) => procedure.id === procedureId)
+        if (!sharedProcedure){
+            throw new NotFoundException("Démarche introuvable.")
+        }
+        if (neededPermission === 'edit' && sharedProcedure.permission === 'view'){
+            throw new ForbiddenException("Tu peux seulement voir cette démarche.")
+        }
+        return sharedProcedure
+    }
+
+    /**
+     * Returns the people who can be responsible for a step: the procedure's owner, then the invited people who can edit it.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @returns the id and the first name of each person, the owner first
+     */
+    async findMyProcedurePeople(userId: string, procedureId: string){
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
+        return await this.findPeopleByProcedure(procedureId)
+    }
+
+    /**
+     * Returns the owner of a procedure, then the invited people who can edit it; it checks no permission, so findAllowedProcedure must be called before.
+     * @param procedureId - the procedure's uuid, already checked by findAllowedProcedure
+     * @returns the id and the first name of each person, the owner first
+     */
+    async findPeopleByProcedure(procedureId: string){
+        const owner = await this.proceduresRepository.findOwnerByProcedure(procedureId)
+
+        const editors = await this.proceduresRepository.findEditorsByProcedure(procedureId)
+
+        return [owner, ...editors]
+    }
+
+    /**
+     * Returns one procedure the logged-in person can view, with its board: each column holds its own steps, each step its labels and its checklist counter.
+     * @param userId - the id read from the JWT by the guard
+     * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
+     * @returns the procedure and its columns from left to right, each with its steps from top to bottom, the person responsible (null if there is none or if they can no longer edit), their labels and how many checklist items are checked out of the total
      */
     async findMyProcedureWithColumns(userId: string, procedureId: string){
-        const procedure = await this.findMyProcedure(userId, procedureId)
+        const procedure = await this.findAllowedProcedure(userId, procedureId, 'view')
         const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
         const steps = await this.proceduresRepository.findStepsByProcedure(procedureId)
         const labels = await this.proceduresRepository.findLabelsByProcedure(procedureId)
         const items = await this.proceduresRepository.findChecklistByProcedure(procedureId)
-        const cards = steps.map((step)=> ({...step, labels: labels.filter((row)=>row.step_id === step.id).map((row) => ({id: row.id, name: row.name, color: row.color})), 
+        const people = await this.findPeopleByProcedure(procedureId)
+        const cards = steps.map((step)=> ({...step, assignee: people.find((person) => person.id === step.assignee_id) ?? null, labels: labels.filter((row)=>row.step_id === step.id).map((row) => ({id: row.id, name: row.name, color: row.color})), 
         checklist : {
             done : items.filter((row) => row.step_id === step.id && row.done).length,
             total : items.filter((row) => row.step_id === step.id).length
@@ -90,21 +153,23 @@ export class ProceduresService{
     }
 
     /**
-     * Returns one step of a procedure of the logged-in person, with its labels and its checklist.
+     * Returns one step of a procedure the logged-in person can view, with its labels and its checklist.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param stepId - the step's uuid, already validated by StepIdSchema
-     * @returns the step with its labels and its checklist items in order
+     * @returns the step with the person responsible (null if there is none or if they can no longer edit), its labels and its checklist items in order
      */
     async findMyStep(userId: string, procedureId: string, stepId: string){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'view')
         const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
         if (!step){
             throw new NotFoundException("Étape introuvable.")           
         }
         const labels = await this.proceduresRepository.findLabelsByStep(stepId)
         const checklist = await this.proceduresRepository.findChecklistByStep(stepId)
-        return {...step, labels, checklist}
+        const people = await this.findPeopleByProcedure(procedureId)
+        const assignee = people.find((person) => person.id === step.assignee_id) ?? null
+        return {...step, assignee, labels, checklist}
     }
 
 
@@ -143,14 +208,14 @@ export class ProceduresService{
     }
 
     /**
-     * Adds a column at the right of a procedure's board, if the procedure belongs to the logged-in person.
+     * Adds a column at the right of a procedure's board, if the logged-in person can edit it.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param data - the column's name, already validated by CreateColumnSchema
      * @returns the created column
      */
     async createMyColumn(userId: string, procedureId: string, data: CreateColumnSchemaType){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const lastPosition = await this.proceduresRepository.findLastColumnPosition(procedureId)
         const column = await this.proceduresRepository.createColumn(procedureId, data.name, (lastPosition ?? -1) + 1 )
         await this.proceduresRepository.touchProcedure(procedureId)
@@ -159,14 +224,14 @@ export class ProceduresService{
     }
 
     /**
-     * Adds a step at the bottom of a column of a procedure of the logged-in person.
+     * Adds a step at the bottom of a column of a procedure the logged-in person can edit.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param data - the step's title, column, description and due date, already validated by CreateStepSchema
      * @returns the created step
      */
     async createMyStep(userId: string, procedureId: string, data: CreateStepSchemaType){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
         if (!columns.some((column) => column.id === data.column_id)){
             throw new NotFoundException("Colonne introuvable.")
@@ -179,14 +244,14 @@ export class ProceduresService{
     }
 
     /**
-     * Puts a label on a step of a procedure of the logged-in person; nothing changes if the step already has it.
+     * Puts a label on a step of a procedure the logged-in person can edit; nothing changes if the step already has it.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param stepId - the step's uuid, already validated by StepIdSchema
      * @param labelId - the label's uuid, already validated by LabelIdSchema
      */
     async addMyStepLabel(userId: string, procedureId: string, stepId: string, labelId: string){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
         if (!step){
             throw new NotFoundException("Étape introuvable.")
@@ -210,7 +275,7 @@ export class ProceduresService{
     }
 
     /**
-     * Adds an item at the end of the checklist of a step of a procedure of the logged-in person.
+     * Adds an item at the end of the checklist of a step of a procedure the logged-in person can edit.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param stepId - the step's uuid, already validated by StepIdSchema
@@ -218,7 +283,7 @@ export class ProceduresService{
      * @returns the created item, not checked
      */
     async createMyChecklistItem(userId: string, procedureId: string, stepId: string, data: CreateChecklistItemSchemaType){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
         if (!step){
             throw new NotFoundException("Étape introuvable.")
@@ -251,7 +316,7 @@ export class ProceduresService{
     }
 
     /**
-     * Renames a column of a procedure of the logged-in person.
+     * Renames a column of a procedure the logged-in person can edit.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param columnId - the column's uuid, already validated by ColumnIdSchema
@@ -259,7 +324,7 @@ export class ProceduresService{
      * @returns the updated column
      */
     async updateMyColumn(userId: string, procedureId: string, columnId:string , data:CreateColumnSchemaType){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const column = await this.proceduresRepository.updateColumn(procedureId, columnId, data.name)
         if (!column){
             throw new NotFoundException("Colonne introuvable.")
@@ -269,7 +334,7 @@ export class ProceduresService{
     }
 
     /**
-     * Changes a step of a procedure of the logged-in person.
+     * Changes a step of a procedure the logged-in person can edit; the person responsible must be able to edit it too.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param stepId - the step's uuid, already validated by StepIdSchema
@@ -277,7 +342,13 @@ export class ProceduresService{
      * @returns the updated step
      */
     async updateMyStep(userId: string, procedureId: string, stepId: string, data: UpdateStepSchemaType){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
+        if (data.assignee_id){
+            const people = await this.findMyProcedurePeople(userId, procedureId)
+            if (!people.some((person) => person.id === data.assignee_id)){
+                throw new NotFoundException("Cette personne ne peut pas être responsable.")
+            }
+        }
         const step = await this.proceduresRepository.updateStep(procedureId, stepId, data)
         if (!step){
             throw new NotFoundException("Étape introuvable.")
@@ -287,7 +358,7 @@ export class ProceduresService{
     }
 
     /**
-     * Moves a step of a procedure of the logged-in person to another place, in its column or another one, with no gap left.
+     * Moves a step of a procedure the logged-in person can edit to another place, in its column or another one, with no gap left.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param stepId - the step's uuid, already validated by StepIdSchema
@@ -295,7 +366,7 @@ export class ProceduresService{
      * @returns the moved step
      */
     async moveMyStep(userId: string, procedureId: string, stepId: string, data: MoveStepSchemaType){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
         if (!step){
             throw new NotFoundException("Étape introuvable.")
@@ -316,7 +387,7 @@ export class ProceduresService{
     }
 
     /**
-     * Checks or unchecks an item of the checklist of a step of a procedure of the logged-in person.
+     * Checks or unchecks an item of the checklist of a step of a procedure the logged-in person can edit.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param stepId - the step's uuid, already validated by StepIdSchema
@@ -325,7 +396,7 @@ export class ProceduresService{
      * @returns the updated item
      */
     async updateMyChecklistItem(userId: string, procedureId: string, stepId: string, itemId: string, data: UpdateChecklistItemSchemaType){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
         if (!step){
             throw new NotFoundException("Étape introuvable.")
@@ -353,13 +424,13 @@ export class ProceduresService{
     }
 
     /**
-     * Deletes a column of a procedure of the logged-in person, if it is empty and not the last one.
+     * Deletes a column of a procedure the logged-in person can edit, if it is empty and not the last one.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param columnId - the column's uuid, already validated by ColumnIdSchema
      */
     async removeMyColumn(userId: string, procedureId: string, columnId: string){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const columns = await this.proceduresRepository.findColumnsByProcedure(procedureId)
         if (!columns.some((column) => column.id === columnId)){
             throw new NotFoundException("Colonne introuvable.")
@@ -377,13 +448,13 @@ export class ProceduresService{
     }
 
     /**
-     * Deletes a step of a procedure of the logged-in person, then moves up the steps below it in its column.
+     * Deletes a step of a procedure the logged-in person can edit, then moves up the steps below it in its column.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param stepId - the step's uuid, already validated by StepIdSchema
      */
     async removeMyStep(userId: string, procedureId: string, stepId: string){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const step = await this.proceduresRepository.deleteStep(procedureId, stepId)
         if (!step){
             throw new NotFoundException("Étape introuvable.")
@@ -393,14 +464,14 @@ export class ProceduresService{
     }
 
     /**
-     * Takes a label off a step of a procedure of the logged-in person; nothing changes if the step does not have it.
+     * Takes a label off a step of a procedure the logged-in person can edit; nothing changes if the step does not have it.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param stepId - the step's uuid, already validated by StepIdSchema
      * @param labelId - the label's uuid, already validated by LabelIdSchema
      */
     async removeMyStepLabel(userId: string, procedureId: string, stepId: string, labelId: string){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
         if (!step){
             throw new NotFoundException("Étape introuvable.")
@@ -424,14 +495,14 @@ export class ProceduresService{
     }
 
     /**
-     * Removes an item from the checklist of a step of a procedure of the logged-in person.
+     * Removes an item from the checklist of a step of a procedure the logged-in person can edit.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema
      * @param stepId - the step's uuid, already validated by StepIdSchema
      * @param itemId - the item's uuid, already validated by ChecklistItemIdSchema
      */
     async removeMyChecklistItem(userId: string, procedureId: string, stepId: string, itemId: string){
-        await this.findMyProcedure(userId, procedureId)
+        await this.findAllowedProcedure(userId, procedureId, 'edit')
         const step = await this.proceduresRepository.findStepByProcedure(procedureId, stepId)
         if (!step){
             throw new NotFoundException("Étape introuvable.")

@@ -5,6 +5,7 @@ import { ProceduresService } from "./procedures.service.js";
 
 @Module({
     controllers: [ProceduresController],
-    providers: [ProceduresService, ProceduresRepository]
+    providers: [ProceduresService, ProceduresRepository],
+    exports: [ProceduresService]
 })
 export class ProceduresModule{}

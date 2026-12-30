@@ -1,9 +1,8 @@
 import { boolean, date, integer, pgEnum, pgTable, primaryKey, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
-import { life_stage, users , space_shares} from "./users.js";
+import { life_stage, users , space_shares, permission} from "./users.js";
 import { documents } from "./vault.js";
 
 // Procedures schema enumerations
-export const permission = pgEnum('permission', ['view', 'edit']);
 export const label_color = pgEnum('label_color', ['green', 'violet', 'blue', 'gold', 'red', 'coral', 'navy', 'grey']);
 
 // Procedure templates (exams, PAP, PPS, MDPH, RQTH, job), suggested by life stage.
