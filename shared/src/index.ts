@@ -5,4 +5,5 @@ export * from './settings.js';
 export * from './needs.js';
 export * from './procedures.js'
 export * from './sharing.js'
+export * from './calendar.js'
 

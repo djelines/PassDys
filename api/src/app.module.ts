@@ -9,9 +9,10 @@ import { SettingsModule } from './settings/settings.module.js';
 import { NeedsModule } from './needs/needs.module.js';
 import { ProceduresModule } from './procedures/procedures.module.js';
 import { SharingModule } from './sharing/sharing.module.js';
+import { CalendarModule } from './calendar/calendar.module.js';
 
 @Module({
-  imports: [DbModule, AuthModule, SettingsModule, NeedsModule, SharingModule,  ProceduresModule, ThrottlerModule.forRoot({
+  imports: [DbModule, AuthModule, SettingsModule, NeedsModule, SharingModule,  ProceduresModule, CalendarModule, ThrottlerModule.forRoot({
       throttlers: [{ ttl: 60000, limit: 100 }],
       errorMessage: 'Trop de demandes. Réessaie dans une minute.',
     })],

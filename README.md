@@ -6,7 +6,7 @@
 PassDys/
   web/                 front : SvelteKit (SPA) + TypeScript + Tailwind
   api/                 back : NestJS + TypeScript + Drizzle
-    src/db/schema.ts   description des tables
+    src/db/schema/     description des tables
     drizzle/           migrations SQL générées
   shared/              schémas Zod communs à web et api
   Dockerfile           image de développement de web et api
@@ -69,7 +69,7 @@ docker compose restart web api
 
 ## Migrations
 
-1. Modifier `api/src/db/schema.ts`.
+1. Modifier le fichier de la feature dans `api/src/db/schema/`.
 2. Générer la migration, puis relire le fichier SQL créé dans `api/drizzle/` :
 
 ```bash

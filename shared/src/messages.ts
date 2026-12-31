@@ -71,5 +71,11 @@ export const MESSAGES = {
     invitationShareInvalid : 'Indique si tu veux partager cet élément.',
     invitationEmpty : 'Coche au moins une chose à partager.',
     invitationIdInvalid : 'Cette invitation est introuvable.',
-    invitationUpdateEmpty : 'Change au moins le droit ou ce que tu partages.'
+    invitationUpdateEmpty : 'Change au moins le droit ou ce que tu partages.',
+    appointmentTitleRequired : 'Donne un titre à ton rendez-vous.',
+    appointmentTitleTooLong : 'Le titre doit faire au plus 150 caractères.',
+    appointmentStartsAtInvalid : 'Choisis une date et une heure valides.',
+    appointmentLocationTooLong : 'Le lieu doit faire au plus 255 caractères.',
+    appointmentIdInvalid : 'Ce rendez-vous est introuvable.',
+    appointmentEmpty : 'Change au moins le titre, la date ou le lieu.'
 };
