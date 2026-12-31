@@ -2,9 +2,9 @@ import { Inject, Injectable } from "@nestjs/common";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { DB } from "../db/db.module.js";
 import * as schema from "../db/schema/index.js";
-import { appointments, procedures, space_shares, users } from "../db/schema/index.js";
+import { appointments, space_shares, users } from "../db/schema/index.js";
 import type { CreateAppointmentSchemaType, UpdateAppointmentSchemaType } from "@pass-dys/shared";
-import { and, asc, eq, isNotNull, or } from "drizzle-orm";
+import { and, asc, eq, inArray, isNotNull, isNull, or } from "drizzle-orm";
 
 const appointmentColumns = {
     id: appointments.id,
@@ -20,12 +20,13 @@ export class CalendarRepository{
     constructor(@Inject(DB) private readonly db: NodePgDatabase<typeof schema>){}
     
     /**
-     * Returns the appointments a user can see: their own, the ones linked to one of their procedures and the ones of people who share their appointments with them.
+     * Returns the appointments a user can see: their own, the ones linked to a procedure shared with them and, without a procedure, the ones of people who share their appointments with them.
      * @param userId - the user's uuid, read from the JWT
+     * @param sharedProcedureIds - the uuids of the procedures shared with the user, already checked by the service
      * @returns the appointments with the id and the first name of the person each one belongs to and the permission they gave (null if they do not share their appointments), the earliest first, empty if there are none
      */
-    async findVisibleAppointments(userId: string){
-        return await this.db.select({...appointmentColumns, owner_id : users.id, owner_name : users.first_name, share_permission : space_shares.permission}).from(appointments).innerJoin(users, eq(users.id, appointments.user_id)).leftJoin(procedures, eq(procedures.id, appointments.procedure_id)).leftJoin(space_shares, and(eq(space_shares.owner_id, appointments.user_id), eq(space_shares.invitee_id, userId), isNotNull(space_shares.accepted_at), eq(space_shares.share_appointments , true))).where( or(eq(appointments.user_id, userId), eq(procedures.owner_id, userId), isNotNull(space_shares.id))).orderBy(asc(appointments.starts_at))
+    async findVisibleAppointments(userId: string, sharedProcedureIds: string[]){
+        return await this.db.select({...appointmentColumns, owner_id : users.id, owner_name : users.first_name, share_permission : space_shares.permission}).from(appointments).innerJoin(users, eq(users.id, appointments.user_id)).leftJoin(space_shares, and(eq(space_shares.owner_id, appointments.user_id), eq(space_shares.invitee_id, userId), isNotNull(space_shares.accepted_at), eq(space_shares.share_appointments , true))).where( or(eq(appointments.user_id, userId), inArray(appointments.procedure_id, sharedProcedureIds), and(isNull(appointments.procedure_id), isNotNull(space_shares.id)))).orderBy(asc(appointments.starts_at))
     }
 
 
@@ -33,24 +34,13 @@ export class CalendarRepository{
 
     /**
      * Inserts an appointment for a user.
-     * @param userId - the user's uuid, read from the JWT
+     * @param ownerId - the uuid of the person the appointment belongs to, chosen by the service
      * @param data - the appointment's title, date with its time and optional location and procedure, already validated by CreateAppointmentSchema
      * @returns the created appointment
      */
-    async createAppointment(userId: string, data: CreateAppointmentSchemaType){
-        const [appointment] = await this.db.insert(appointments).values({...data, user_id: userId, starts_at: new Date(data.starts_at)}).returning(appointmentColumns)
+    async createAppointment(ownerId: string, data: CreateAppointmentSchemaType){
+        const [appointment] = await this.db.insert(appointments).values({...data, user_id: ownerId, starts_at: new Date(data.starts_at)}).returning(appointmentColumns)
         return appointment
-    }
-
-    /**
-     * Returns the permission a person gives another one on their appointments, only if the invitation is accepted.
-     * @param ownerId - the uuid of the person the appointments belong to
-     * @param inviteeId - the uuid of the invited person, read from the JWT
-     * @returns view or edit, or undefined if the appointments are not shared with this person
-     */
-    async findAppointmentsPermission(ownerId: string, inviteeId: string){
-        const [acceptedShare] = await this.db.select({permission: space_shares.permission}).from(space_shares).where(and(eq(space_shares.owner_id, ownerId), eq(space_shares.invitee_id, inviteeId), isNotNull(space_shares.accepted_at), eq(space_shares.share_appointments, true))).limit(1)
-        return acceptedShare?.permission
     }
 
     /**
