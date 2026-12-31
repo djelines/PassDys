@@ -11,11 +11,11 @@ export class CalendarService{
     /**
      * Returns the appointments the logged-in person can see: their own, the ones linked to one of their procedures and the ones shared with them.
      * @param userId - the id read from the JWT by the guard
-     * @returns the appointments, the earliest first, each with the first name of the person it belongs to (null for their own), empty if there are none
+     * @returns the appointments, the earliest first, each with the first name of the person it belongs to (null for their own) and the permission of the logged-in person (owner, edit or view), empty if there are none
      */
     async findMyAppointments(userId: string){
         const visibleAppointments = await this.calendarRepository.findVisibleAppointments(userId)
-        return visibleAppointments.map(({owner_id, owner_name, ...appointment}) => ({...appointment, owner_name: owner_id === userId ? null : owner_name}))
+        return visibleAppointments.map(({owner_id, owner_name, share_permission, ...appointment}) => ({...appointment, owner_name: owner_id === userId ? null : owner_name, permission: owner_id === userId ? 'owner' : share_permission ?? 'view'}))
     }
 
     /**

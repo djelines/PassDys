@@ -89,6 +89,18 @@ export class ProceduresController{
     }
 
     /**
+     * Returns the steps with a due date in the procedures the person who sent a valid token can view. Declared before GET :id, so "deadlines" is not read as a procedure id.
+     * @param req - the request, where the JWT guard put the user id
+     * @returns the steps with their procedure's id and name and whether they are done, the earliest first
+     */
+    @Get('deadlines')
+    @UseGuards(AuthGuard('jwt'))
+    @ApiBearerAuth()
+    findMyDeadlines(@Req() req: {user : {userId: string}}){
+        return this.proceduresService.findMyDeadlines(req.user.userId)
+    }
+
+    /**
      * Returns one procedure the person who sent a valid token can view.
      * @param req - the request, where the JWT guard put the user id
      * @param id - the procedure's uuid, read from the URL and validated by ProcedureIdSchema

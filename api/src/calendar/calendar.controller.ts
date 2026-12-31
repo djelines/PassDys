@@ -16,7 +16,7 @@ export class CalendarController{
     /**
      * Returns the appointments the person who sent a valid token can see.
      * @param req - the request, where the JWT guard put the user id
-     * @returns the appointments, the earliest first, each with the first name of the person it belongs to (null for their own)
+     * @returns the appointments, the earliest first, each with the first name of the person it belongs to (null for their own) and the permission: owner, edit or view
      */
     @Get()
     @UseGuards(AuthGuard("jwt"))

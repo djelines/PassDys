@@ -46,6 +46,18 @@ export class ProceduresService{
     }
 
     /**
+     * Returns the steps with a due date in the procedures the logged-in person can view, their own and the ones shared with them, for the calendar.
+     * @param userId - the id read from the JWT by the guard
+     * @returns the steps with their procedure's id and name and whether they are done, the earliest first, empty if there are none
+     */
+    async findMyDeadlines(userId: string){
+        const ownProcedures = await this.proceduresRepository.findProceduresByOwner(userId)
+        const sharedProcedures = await this.findProceduresSharedWithMe(userId)
+        const procedureIds = [...ownProcedures, ...sharedProcedures].map((procedure) => procedure.id)
+        return await this.proceduresRepository.findDeadlinesByProcedures(procedureIds)
+    }
+
+    /**
      * Returns one procedure of the logged-in person.
      * @param userId - the id read from the JWT by the guard
      * @param procedureId - the procedure's uuid, already validated by ProcedureIdSchema

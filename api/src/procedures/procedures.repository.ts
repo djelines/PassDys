@@ -104,6 +104,20 @@ export class ProceduresRepository{
     }
 
     /**
+     * Returns the steps of the given procedures that have a due date, the earliest first.
+     * @param procedureIds - the uuids of the procedures, already checked by the service
+     * @returns the steps with their procedure's id and name and whether they are done; steps without a due date do not appear
+     */
+    async findDeadlinesByProcedures(procedureIds: string[]){
+        return await this.db.select({id: steps.id, title: steps.title, due_date: steps.due_date, done: board_columns.is_done, procedure_id: procedures.id, procedure_name: procedures.name})
+            .from(steps)
+            .innerJoin(board_columns, eq(board_columns.id, steps.column_id))
+            .innerJoin(procedures, eq(procedures.id, steps.procedure_id))
+            .where(and(inArray(steps.procedure_id, procedureIds), isNotNull(steps.due_date)))
+            .orderBy(asc(steps.due_date))
+    }
+
+    /**
      * Returns one procedure only if it belongs to the user.
      * @param ownerId - the user's uuid, read from the JWT
      * @param procedureId - the procedure's uuid, read from the URL

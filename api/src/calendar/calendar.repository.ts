@@ -22,10 +22,10 @@ export class CalendarRepository{
     /**
      * Returns the appointments a user can see: their own, the ones linked to one of their procedures and the ones of people who share their appointments with them.
      * @param userId - the user's uuid, read from the JWT
-     * @returns the appointments with the id and the first name of the person each one belongs to, the earliest first, empty if there are none
+     * @returns the appointments with the id and the first name of the person each one belongs to and the permission they gave (null if they do not share their appointments), the earliest first, empty if there are none
      */
     async findVisibleAppointments(userId: string){
-        return await this.db.select({...appointmentColumns, owner_id : users.id, owner_name : users.first_name}).from(appointments).innerJoin(users, eq(users.id, appointments.user_id)).leftJoin(procedures, eq(procedures.id, appointments.procedure_id)).leftJoin(space_shares, and(eq(space_shares.owner_id, appointments.user_id), eq(space_shares.invitee_id, userId), isNotNull(space_shares.accepted_at), eq(space_shares.share_appointments , true))).where( or(eq(appointments.user_id, userId), eq(procedures.owner_id, userId), isNotNull(space_shares.id))).orderBy(asc(appointments.starts_at))
+        return await this.db.select({...appointmentColumns, owner_id : users.id, owner_name : users.first_name, share_permission : space_shares.permission}).from(appointments).innerJoin(users, eq(users.id, appointments.user_id)).leftJoin(procedures, eq(procedures.id, appointments.procedure_id)).leftJoin(space_shares, and(eq(space_shares.owner_id, appointments.user_id), eq(space_shares.invitee_id, userId), isNotNull(space_shares.accepted_at), eq(space_shares.share_appointments , true))).where( or(eq(appointments.user_id, userId), eq(procedures.owner_id, userId), isNotNull(space_shares.id))).orderBy(asc(appointments.starts_at))
     }
 
 
